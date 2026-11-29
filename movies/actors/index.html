@@ -129,7 +129,6 @@
       line-height: 1.5; white-space: nowrap; color: #222; }
     .year-tip[hidden] { display: none; }
     .year-tip b { color: #002868; font-variant-numeric: tabular-nums; }
-    .chart-title .best-year { font-weight: 400; color: #666; }
     .year-axis { position: relative; height: 16px; font-size: 11px; color: #777; }
     .year-axis span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
     @media (max-width: 600px) {
@@ -420,7 +419,7 @@
       let best = honored[0];
       for (const y of honored) if (c.yearTotals.get(y) > c.yearTotals.get(best)) best = y;
       const max = c.yearTotals.get(best), n = y1 - y0 + 1;
-      html += `<p class="chart-title">Points by year <span class="best-year">&middot; best ${fmt(max)} (${best})</span></p><div class="years-chart">`;
+      html += `<p class="chart-title">Points by year</p><div class="years-chart">`;
       for (let y = y0; y <= y1; y++) {
         const v = c.yearTotals.get(y) || 0;
         html += v ? `<div class="year-col" data-year="${y}"><div class="year-bar" style="height:${(v / max * 100).toFixed(1)}%"></div></div>`
