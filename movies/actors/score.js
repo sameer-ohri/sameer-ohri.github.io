@@ -92,7 +92,7 @@ function rateCareers(prep, selected) {
       person, name, gender, films, score, peak, prime,
       primeYears: `${primeStart}-${primeStart + data.prime_years - 1}`,
       bestFilm: best.film, bestYear: best.year, best: best.score,
-      performances: ps.length, honors, wins, yearTotals: yearTot,
+      performances: ps.length, honors, wins, yearTotals: yearTot, perfs: ps,
     });
   }
   careers.sort((x, y) => y.score - x.score);

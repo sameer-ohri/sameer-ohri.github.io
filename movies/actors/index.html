@@ -103,6 +103,33 @@
     /* Narrow screens: best performance and wins / noms go under the name instead */
     .sub { display: none; font-size: 12px; color: #666; margin-top: 2px; line-height: 1.4; }
 
+    /* Click a name: the row opens to show that person's two charts */
+    tbody tr.person { cursor: pointer; }
+    tr.person.open td { background: #eef3fa; }
+    tr.detail td { padding: 14px 12px 16px; text-align: left; background: #fbfcfe; cursor: default; }
+    tr.detail:hover td { background: #fbfcfe; }
+    .chart-title { font-size: 13px; font-weight: 600; color: #333; margin: 0 0 8px; white-space: nowrap; }
+    .perf-chart { --lab: 150px; display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 5px 10px;
+      align-items: center; font-size: 13px; margin-bottom: 18px; }
+    .perf-film { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #222; }
+    .perf-film .yr { color: #777; }
+    .perf-track { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+    .perf-bar { height: 14px; background: #002868; border-radius: 2px; flex: none; min-width: 2px; }
+    .perf-val { font-variant-numeric: tabular-nums; font-weight: 600; color: #002868; }
+    .perf-wn { color: #666; font-size: 12px; }
+    .years-chart { position: relative; height: 120px; display: flex; align-items: flex-end; gap: 1px;
+      border-bottom: 1px solid #bbb; }
+    .year-bar { flex: 1 1 0; min-width: 0; background: #002868; border-radius: 1px 1px 0 0; }
+    .year-bar.none { background: none; }
+    .chart-title .best-year { font-weight: 400; color: #666; }
+    .year-axis { position: relative; height: 16px; font-size: 11px; color: #777; }
+    .year-axis span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+    @media (max-width: 600px) {
+      tr.detail td { padding: 12px 6px 14px; }
+      .perf-chart { --lab: 128px; font-size: 12px; gap: 5px 6px; }
+      .perf-wn { font-size: 11px; }
+    }
+
     /* Page links under the table */
     .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 0; }
     .pager button { font: inherit; font-size: 14px; min-width: 34px; padding: 6px 8px; color: #002868;
@@ -193,7 +220,7 @@
   </div>
 
   <!-- Change ?v= whenever score.js changes, so browsers don't keep the old copy -->
-  <script src="score.js?v=2026-11-28b"></script>
+  <script src="score.js?v=2026-11-29a"></script>
   <script>
     const DATA_URL = "data/honors.json";
     const PAGE_SIZE = 100;
@@ -213,6 +240,8 @@
     let page = 1;  // page of the list shown (back to 1 whenever the list changes)
     const WHO = { actors: "M", actresses: "F" };  // the address's ?show= and the gender it keeps
     let who = "both";
+    let openPerson = null;  // the person whose row is open (one at a time), or null
+    let slugs = [], bySlug = new Map();  // "#meryl-streep" in the address opens her row
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -299,7 +328,8 @@
       if (on.length < boxes().length) params.set("awards", on.join(","));
       if (who !== "both") params.set("show", who);
       const q = params.toString().replace(/%2C/g, ",");
-      history.replaceState(null, "", q ? `?${q}` : location.pathname);
+      const hash = openPerson === null ? "" : "#" + slugs[openPerson];
+      history.replaceState(null, "", (q ? `?${q}` : location.pathname) + hash);
     }
 
     function recalc() {
@@ -314,8 +344,7 @@
 
     function table(list, key) {
       const query = document.getElementById("search").value.trim().toLowerCase();
-      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
-      sorted.forEach((c, i) => { c.rank = i + 1; });
+      const sorted = sortedList(list);
       const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
       const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
       page = Math.min(page, pages);
@@ -326,14 +355,15 @@
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
         <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
       for (const c of rows) {
-        const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-        html += `<tr><td class="rk">${c.rank}</td>
+        const open = c.person === openPerson;
+        html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.rank}</td>
           <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
           <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
           <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
+        if (open) html += `<tr class="detail"><td colspan="7">${charts(c)}</td></tr>`;
       }
       html += "</tbody></table></div>";
       if (pages > 1) {
@@ -353,6 +383,74 @@
       return html;
     }
 
+    function sortedList(list) {
+      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+      sorted.forEach((c, i) => { c.rank = i + 1; });
+      return sorted;
+    }
+    function shown() { return who === "both" ? careers : careers.filter(c => c.gender === WHO[who]); }
+
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+    // The open row's two charts: points by performance (most first), then
+    // points by year across the whole film career (IMDb's first to latest film).
+    function charts(c) {
+      const ps = [...c.perfs].sort((a, b) => b.score - a.score || a.year - b.year);
+      const top = ps[0].score;
+      let html = `<p class="chart-title">Points by performance</p><div class="perf-chart">`;
+      for (const p of ps) {
+        const film = esc(title(p.film));
+        html += `<div class="perf-film" title="${film} (${p.year})"><i>${film}</i> <span class="yr">(${p.year})</span></div>
+          <div class="perf-track"><div class="perf-bar" style="width:calc((100% - var(--lab)) * ${(p.score / top).toFixed(4)})"></div>
+          <span class="perf-val">${fmt(p.score)}</span><span class="perf-wn">${plural(p.wins, "win")} / ${plural(p.honors, "nom")}</span></div>`;
+      }
+      html += `</div>`;
+
+      const [, , , firstFilm, lastFilm] = data.people[c.person];
+      const honored = [...c.yearTotals.keys()];
+      const y0 = Math.min(firstFilm ?? Infinity, ...honored), y1 = Math.max(lastFilm ?? -Infinity, ...honored);
+      let best = honored[0];
+      for (const y of honored) if (c.yearTotals.get(y) > c.yearTotals.get(best)) best = y;
+      const max = c.yearTotals.get(best), n = y1 - y0 + 1;
+      html += `<p class="chart-title">Points by year <span class="best-year">&middot; best ${fmt(max)} (${best})</span></p><div class="years-chart">`;
+      for (let y = y0; y <= y1; y++) {
+        const v = c.yearTotals.get(y) || 0;
+        html += v ? `<div class="year-bar" style="height:${(v / max * 100).toFixed(1)}%" title="${y}: ${fmt(v)}"></div>`
+          : `<div class="year-bar none" title="${y}"></div>`;
+      }
+      // Year labels: every 10 years (every 20 for long careers on phones)
+      const step = n > 60 && innerWidth < 600 ? 20 : 10;
+      html += `</div><div class="year-axis">`;
+      for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step)
+        html += `<span style="left:${((y - y0 + 0.5) / n * 100).toFixed(2)}%">${y}</span>`;
+      return html + `</div>`;
+    }
+
+    // Open a row (or close it if it's open); the address follows
+    function toggle(person) {
+      openPerson = openPerson === person ? null : person;
+      updateAddress();
+      render();
+    }
+
+    // "#name" in the address: open that row, on the page it's on
+    function openFromHash(hash = location.hash) {
+      const person = bySlug.get(decodeURIComponent(hash.slice(1)).toLowerCase());
+      if (person === undefined || !careers.some(c => c.person === person)) return;
+      if (who !== "both" && !shown().some(c => c.person === person)) { who = "both"; syncWho(); }
+      document.getElementById("search").value = "";
+      const i = sortedList(shown()).findIndex(c => c.person === person);
+      page = Math.floor(i / PAGE_SIZE) + 1;
+      openPerson = person;
+      updateAddress();
+      render();
+      // Scroll the row to just under the sticky column headers
+      const row = document.querySelector(`tr.person[data-person="${person}"]`);
+      const head = document.querySelector("#lists thead");
+      if (row) scrollTo({ top: row.getBoundingClientRect().top + scrollY - (head ? head.offsetHeight : 0) });
+    }
+    addEventListener("hashchange", () => openFromHash());
+
     function render() {
       const lists = document.getElementById("lists");
       if (!careers.length) {
@@ -360,8 +458,7 @@
         return;
       }
       // Only the list depends on gender; everyone's points are the same either way
-      lists.innerHTML = who === "both" ? table(careers, who)
-        : table(careers.filter(c => c.gender === WHO[who]), who);
+      lists.innerHTML = table(shown(), who);
       fitBestLines();
     }
 
@@ -396,7 +493,10 @@
         // Back to the top of the table for the new page
         const top = document.getElementById("lists").getBoundingClientRect().top + scrollY - 8;
         if (scrollY > top) scrollTo({ top });
+        return;
       }
+      const row = e.target.closest("tr.person");
+      if (row) toggle(Number(row.dataset.person));
     });
     document.getElementById("search").addEventListener("input", () => { page = 1; render(); });
     function setSort(k) {
@@ -423,9 +523,21 @@
     });
 
     // no-cache: always check for a newer data file (a refresh after each awards season)
+    const startHash = location.hash;  // read before the first list rewrites the address
     fetch(DATA_URL, { cache: "no-cache" }).then(r => r.json()).then(d => {
       data = d;
       prep = prepareHonors(data);
+      // Address names: "Meryl Streep" -> "meryl-streep" (accents dropped; a
+      // repeated name gets -2, -3 ...)
+      const seen = new Map();
+      slugs = data.people.map(([name]) => {
+        const base = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const k = (seen.get(base) || 0) + 1;
+        seen.set(base, k);
+        return k === 1 ? base : `${base}-${k}`;
+      });
+      slugs.forEach((sl, i) => bySlug.set(sl, i));
       document.getElementById("span").textContent =
         `${data.first_year}–${data.first_year + data.years.length - 1}`;
       const [y, m, day] = data.updated.split("-").map(Number);
@@ -433,6 +545,7 @@
         new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
       buildAwards();
       recalc();
+      openFromHash(startHash);
     }).catch(() => {
       document.getElementById("lists").innerHTML = `<p class="empty-line">Couldn&rsquo;t load the ratings. Try refreshing.</p>`;
     });
