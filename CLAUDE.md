@@ -21,4 +21,8 @@ Quick reminders:
   (each page only passes its measure and labels). All three pages share one person's two
   charts from `movies/actors/charts.js` + `charts.css`; when any shared file changes, bump
   `?v=` on every page that loads it.
+- `movies/directors/` (Director Ratings) is fed by Movies' `export_director_site.py --check`
+  (its own `data/honors.json`) and loads `../actors/score.js`, `../actors/charts.js` and
+  `../actors/charts.css`: when those change, bump `?v=` in `movies/directors/index.html` too, and
+  rerun `export_director_site.py --check` after any `score.js` change.
 - Commit only files you changed (never `.claude/`), then push without asking.
