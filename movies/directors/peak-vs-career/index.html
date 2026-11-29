@@ -31,7 +31,9 @@
     <div class="controls">
       <!-- The shared scatter code expects Actors / Actresses / Both buttons; directors have none -->
       <div id="who" hidden></div>
-      <button type="button" class="toggle" id="everyone" aria-pressed="false">Show everyone</button>
+      <div class="seg" role="group" aria-label="Show the top 100 or everyone">
+        <button type="button" id="top100" aria-pressed="true">Top 100</button><button type="button" id="everyone" aria-pressed="false">Everyone</button>
+      </div>
     </div>
 
     <div class="chart-wrap" id="wrap">
@@ -62,6 +64,19 @@
       return sharedCharts(c, data).replace(">Points by performance<", ">Points by film<")
         + (note ? `<p class="footnote">* ${esc(note)}</p>` : "");
     };
+    // Top 100 | Everyone: the shared code has one "Show everyone" toggle
+    // (#everyone); these two buttons drive it, one always on.
+    const top100 = document.getElementById("top100"), everyoneBtn = document.getElementById("everyone");
+    const everyoneOn = () => everyoneBtn.getAttribute("aria-pressed") === "true";
+    let switchingOff = false;
+    // Everyone again while it's on: nothing (only Top 100 turns it off)
+    everyoneBtn.addEventListener("click", e => { if (everyoneOn() && !switchingOff) e.stopImmediatePropagation(); }, true);
+    top100.addEventListener("click", () => {
+      if (!everyoneOn()) return;
+      switchingOff = true; everyoneBtn.click(); switchingOff = false;
+    });
+    // After either click (the group's listener runs after the buttons'): Top 100 follows
+    top100.parentNode.addEventListener("click", () => top100.setAttribute("aria-pressed", !everyoneOn()));
     scatterPage({ key: "peak", label: "Peak (best three films)", tip: c => `Peak ${c.peak.toFixed(1)}` });
   </script>
 </body>
