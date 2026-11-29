@@ -103,7 +103,7 @@
       cursor: pointer; text-decoration: underline; white-space: nowrap;
     }
     tr.has-sims { cursor: pointer; }
-    .caret { display: inline-block; width: 1em; color: #666; text-decoration: none; }
+    .caret { display: inline-block; width: 1.4em; color: #002868; font-size: 0.85em; text-decoration: none; }
     tr.panel > td { padding: 4px 8px 12px; background: #fafbfc; }
     tr.panel:hover > td { background: #fafbfc; }
     table.sim { width: 100%; margin: 0 auto; font-size: 13px; }
@@ -262,7 +262,7 @@
       document.getElementById("body").innerHTML = sortedRows().map(r => {
         const open = OPEN.has(r.conf);
         const name = SIMS[r.conf]
-          ? `<button type="button" class="open-conf" data-conf="${esc(r.conf)}" aria-expanded="${open}"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(r.conf)}</button>`
+          ? `<button type="button" class="open-conf" data-conf="${esc(r.conf)}" aria-expanded="${open}"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(r.conf)}</button>`
           : `<a href="/ncaam/ratings/?conf=${encodeURIComponent(r.conf)}">${esc(r.conf)}</a>`;
         return `<tr${SIMS[r.conf] ? ` class="has-sims" data-conf="${esc(r.conf)}"` : ""}>
           <td class="rk">${r.rk}</td>
