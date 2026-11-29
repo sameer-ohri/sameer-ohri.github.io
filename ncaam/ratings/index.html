@@ -349,8 +349,37 @@
     // Opens or closes a team's row. Enter or Space does the same from the keyboard.
     function toggleTeam(team) {
       openTeam = openTeam === team ? null : team;
+      setHash();
       renderBody();
     }
+
+    // "St. John's" → "st-johns", "Texas Tech" → "texas-tech" (the address hash for a team).
+    function slugOf(name) {
+      return String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    // The open team's name goes in the address (#texas-tech), so a link opens that row.
+    function setHash() {
+      const hash = openTeam ? "#" + slugOf(openTeam) : "";
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    }
+
+    function teamFromHash() {
+      const want = location.hash.slice(1);
+      if (!want || !DATA) return null;
+      const t = DATA.teams.find(x => slugOf(x.team) === want);
+      return t ? t.team : null;
+    }
+
+    // Back and forward, or a pasted link with a new hash, opens that team.
+    window.addEventListener("hashchange", () => {
+      if (!DATA) return;
+      const t = teamFromHash();
+      openTeam = t;
+      renderBody();
+      if (t) document.querySelector(`tr.team-row[data-team="${CSS.escape(t)}"]`)?.scrollIntoView({ block: "start" });
+    });
 
     document.getElementById("body").addEventListener("click", e => {
       const tr = e.target.closest("tr.team-row");
@@ -549,7 +578,10 @@
           sel.value = want;
           STATE.conf = want;
         }
+        // A link with a team in the address opens that team's row.
+        openTeam = teamFromHash();
         render();
+        if (openTeam) document.querySelector(`tr.team-row[data-team="${CSS.escape(openTeam)}"]`)?.scrollIntoView({ block: "start" });
       })
       .catch(() => {
         document.getElementById("subtitle").textContent = "Could not load the ratings.";
