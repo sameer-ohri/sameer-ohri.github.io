@@ -1,0 +1,88 @@
+{
+ "date": "2026-11-29",
+ "updated": "2026-11-29 18:18",
+ "confs": {
+  "Big East": {
+   "date": "2026-11-29",
+   "teams": [
+    {
+     "team": "St. John's",
+     "w": 15,
+     "l": 5,
+     "out": 32.4,
+     "share": 10.2
+    },
+    {
+     "team": "Connecticut",
+     "w": 14,
+     "l": 6,
+     "out": 28.8,
+     "share": 10.0
+    },
+    {
+     "team": "Creighton",
+     "w": 11,
+     "l": 9,
+     "out": 6.0,
+     "share": 3.8
+    },
+    {
+     "team": "Marquette",
+     "w": 11,
+     "l": 9,
+     "out": 4.9,
+     "share": 3.2
+    },
+    {
+     "team": "Xavier",
+     "w": 10,
+     "l": 10,
+     "out": 2.9,
+     "share": 2.2
+    },
+    {
+     "team": "DePaul",
+     "w": 9,
+     "l": 11,
+     "out": 2.1,
+     "share": 1.5
+    },
+    {
+     "team": "Villanova",
+     "w": 9,
+     "l": 11,
+     "out": 1.7,
+     "share": 1.4
+    },
+    {
+     "team": "Providence",
+     "w": 9,
+     "l": 11,
+     "out": 1.8,
+     "share": 1.4
+    },
+    {
+     "team": "Seton Hall",
+     "w": 9,
+     "l": 11,
+     "out": 1.6,
+     "share": 1.2
+    },
+    {
+     "team": "Butler",
+     "w": 7,
+     "l": 13,
+     "out": 0.6,
+     "share": 0.6
+    },
+    {
+     "team": "Georgetown",
+     "w": 7,
+     "l": 13,
+     "out": 0.5,
+     "share": 0.4
+    }
+   ]
+  }
+ }
+}

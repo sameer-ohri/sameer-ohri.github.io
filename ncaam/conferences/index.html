@@ -97,6 +97,30 @@
 
     .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
 
+    /* A conference with title odds opens in place: its teams show right below its row. */
+    button.open-conf {
+      font: inherit; color: #002868; background: none; border: 0; padding: 0;
+      cursor: pointer; text-decoration: underline; white-space: nowrap;
+    }
+    .caret { display: inline-block; width: 1em; color: #666; text-decoration: none; }
+    tr.panel > td { padding: 4px 8px 12px; background: #fafbfc; }
+    tr.panel:hover > td { background: #fafbfc; }
+    table.sim { width: 100%; margin: 0 auto; font-size: 13px; }
+    table.sim th { position: static; cursor: default; background: #eef1f5; }
+    table.sim th, table.sim td { padding: 7px 10px; }
+    table.sim td.team { text-align: left; }
+    table.sim th.team { text-align: left; }
+    table.sim tr:hover td { background: #f1f5fa; }
+    table.sim .short { display: none; }
+    .sim-note { font-size: 12px; color: #666; margin: 8px 0 0; text-align: center; white-space: nowrap; }
+    .sim-note a { color: #002868; }
+    @media (min-width: 768px) { table.sim { font-size: 14px; } }
+    @media (max-width: 480px) {
+      table.sim .full { display: none; }
+      table.sim .short { display: inline; }
+      table.sim th, table.sim td { padding: 7px 6px; }
+    }
+
     /* Phone: tighter cells so all four columns fit without sideways scrolling */
     @media (max-width: 480px) {
       table { width: 100%; font-size: 15px; }
@@ -125,6 +149,9 @@
 
   <script>
     const DATA_URL = "../ratings/data/rankings_latest.json";
+    const SIMS_URL = "data/conference_sims.json";
+    let SIMS = {};          // conference name -> { date, teams: [{ team, short, w, l, out, share }] }
+    const OPEN = new Set(); // conferences whose panel is open
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -195,14 +222,63 @@
       }).join("") + "</tr>";
     }
 
+    // Title chances as whole percents; under 0.5% shows "<1%", over 99.5% shows ">99%".
+    function pct(x) {
+      if (x > 0 && x < 0.5) return "<1%";
+      if (x > 99.5 && x < 100) return ">99%";
+      return `${Math.round(x)}%`;
+    }
+
+    function shortMonthDay(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.",
+        "Sept.", "Oct.", "Nov.", "Dec."];
+      return `${MONTHS[m - 1]} ${d}`;
+    }
+
+    // The open panel: teams in projected finish order, expected conference record,
+    // chance of the regular-season title outright and of a share (tied for first).
+    function panel(conf) {
+      const s = SIMS[conf];
+      const rows = s.teams.map(t => `<tr>
+          <td class="team">${t.short
+            ? `<span class="full">${esc(t.team)}</span><span class="short">${esc(t.short)}</span>`
+            : esc(t.team)}</td>
+          <td>${t.w}&ndash;${t.l}</td>
+          <td>${pct(t.out)}</td>
+          <td>${pct(t.share)}</td>
+        </tr>`).join("");
+      return `<tr class="panel"><td colspan="${COLS.length}">
+          <table class="sim">
+            <thead><tr><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <p class="sim-note">Regular season only &middot; as of ${esc(shortMonthDay(s.date))} &middot; <a href="/ncaam/ratings/?conf=${encodeURIComponent(conf)}">Ratings</a></p>
+        </td></tr>`;
+    }
+
     function renderBody() {
-      document.getElementById("body").innerHTML = sortedRows().map(r => `<tr>
+      document.getElementById("body").innerHTML = sortedRows().map(r => {
+        const open = OPEN.has(r.conf);
+        const name = SIMS[r.conf]
+          ? `<button type="button" class="open-conf" data-conf="${esc(r.conf)}" aria-expanded="${open}"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(r.conf)}</button>`
+          : `<a href="/ncaam/ratings/?conf=${encodeURIComponent(r.conf)}">${esc(r.conf)}</a>`;
+        return `<tr>
           <td class="rk">${r.rk}</td>
-          <td class="conf"><a href="/ncaam/ratings/?conf=${encodeURIComponent(r.conf)}">${esc(r.conf)}</a></td>
+          <td class="conf">${name}</td>
           <td class="avg">${r.avg.toFixed(1)}</td>
           <td class="teams">${r.teams}</td>
-        </tr>`).join("");
+        </tr>` + (open ? panel(r.conf) : "");
+      }).join("");
     }
+
+    document.getElementById("body").addEventListener("click", e => {
+      const b = e.target.closest("button.open-conf");
+      if (!b) return;
+      const conf = b.dataset.conf;
+      if (OPEN.has(conf)) OPEN.delete(conf); else OPEN.add(conf);
+      renderBody();
+    });
 
     function render() {
       renderHead();
@@ -219,9 +295,14 @@
       render();
     });
 
-    fetch(DATA_URL, { cache: "no-cache" })
-      .then(r => r.json())
-      .then(d => {
+    // The odds file is optional: without it every conference links to the ratings page as before.
+    const simsLoaded = fetch(SIMS_URL, { cache: "no-cache" })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(d => { SIMS = (d && d.confs) || {}; })
+      .catch(() => { SIMS = {}; });
+
+    Promise.all([fetch(DATA_URL, { cache: "no-cache" }).then(r => r.json()), simsLoaded])
+      .then(([d]) => {
         const sub = document.getElementById("subtitle");
         sub.textContent = updatedLine(d.updated, d.date);
         if (d.source_date && d.source_date !== d.date) {
