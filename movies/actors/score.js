@@ -58,11 +58,10 @@ function rateCareers(prep, selected) {
     pts.sort((x, y) => y - x);
     let raw = 0;
     pts.forEach((x, i) => { raw += x * decay ** i; });
-    // An honor can come a film year after the performance's year (a later
-    // release in one country). If none of the selected awards existed in the
-    // performance's own year, measure against the awards it actually got.
-    let mask = data.years[year - data.first_year] & selMask;
-    if (!mask) mask = ownMask;
+    // The awards that existed that film year, plus any this one got: an honor
+    // can come a film year later (a later release in one country, e.g. BAFTA
+    // for A Streetcar Named Desire), and a season can't beat perfect.
+    const mask = (data.years[year - data.first_year] & selMask) | ownMask;
     const perf = { film, year, imdb, wiki, score: raw / bestPossible(mask) * data.perfect, honors: pts.length, wins };
     if (!byPerson.has(person)) byPerson.set(person, []);
     byPerson.get(person).push(perf);
