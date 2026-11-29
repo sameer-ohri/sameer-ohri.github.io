@@ -105,6 +105,8 @@
 
     /* Click a name: the row opens to show that person's two charts */
     tbody tr.person { cursor: pointer; }
+    .caret { display: inline-block; width: 15px; color: #888; font-size: 14px; }
+    tr.person.open .caret { color: #002868; }
     tr.person.open td { background: #eef3fa; }
     tr.detail td { padding: 14px 12px 16px; text-align: left; background: #fbfcfe; cursor: default; }
     tr.detail:hover td { background: #fbfcfe; }
@@ -119,8 +121,14 @@
     .perf-wn { color: #666; font-size: 12px; }
     .years-chart { position: relative; height: 120px; display: flex; align-items: flex-end; gap: 1px;
       border-bottom: 1px solid #bbb; }
-    .year-bar { flex: 1 1 0; min-width: 0; background: #002868; border-radius: 1px 1px 0 0; }
-    .year-bar.none { background: none; }
+    .year-col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; }
+    .year-bar { width: 100%; background: #002868; border-radius: 1px 1px 0 0; }
+    .year-col.on .year-bar { background: #3d6bb3; }
+    .year-tip { position: absolute; z-index: 3; pointer-events: none; background: #fff; border: 1px solid #cfd5de;
+      border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); padding: 5px 8px; font-size: 12px;
+      line-height: 1.5; white-space: nowrap; color: #222; }
+    .year-tip[hidden] { display: none; }
+    .year-tip b { color: #002868; font-variant-numeric: tabular-nums; }
     .chart-title .best-year { font-weight: 400; color: #666; }
     .year-axis { position: relative; height: 16px; font-size: 11px; color: #777; }
     .year-axis span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
@@ -357,7 +365,7 @@
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.rank}</td>
-          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
@@ -415,16 +423,46 @@
       html += `<p class="chart-title">Points by year <span class="best-year">&middot; best ${fmt(max)} (${best})</span></p><div class="years-chart">`;
       for (let y = y0; y <= y1; y++) {
         const v = c.yearTotals.get(y) || 0;
-        html += v ? `<div class="year-bar" style="height:${(v / max * 100).toFixed(1)}%" title="${y}: ${fmt(v)}"></div>`
-          : `<div class="year-bar none" title="${y}"></div>`;
+        html += v ? `<div class="year-col" data-year="${y}"><div class="year-bar" style="height:${(v / max * 100).toFixed(1)}%"></div></div>`
+          : `<div class="year-col"></div>`;
       }
       // Year labels: every 10 years (every 20 for long careers on phones)
       const step = n > 60 && innerWidth < 600 ? 20 : 10;
-      html += `</div><div class="year-axis">`;
+      html += `<div class="year-tip" hidden></div></div><div class="year-axis">`;
       for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step)
         html += `<span style="left:${((y - y0 + 0.5) / n * 100).toFixed(2)}%">${y}</span>`;
       return html + `</div>`;
     }
+
+    // Year chart: hover (or tap) a year to list its films: "Sophie's Choice (1982) 9.4"
+    function showYear(col) {
+      const chart = col.closest(".years-chart"), tip = chart.querySelector(".year-tip");
+      chart.querySelectorAll(".year-col.on").forEach(x => x.classList.remove("on"));
+      const c = careers.find(c => c.person === openPerson), y = Number(col.dataset.year);
+      if (!c || !y) { tip.hidden = true; return; }
+      col.classList.add("on");
+      tip.innerHTML = c.perfs.filter(p => p.year === y).sort((a, b) => b.score - a.score)
+        .map(p => `<div><i>${esc(title(p.film))}</i> (${y}) <b>${fmt(p.score)}</b></div>`).join("");
+      tip.hidden = false;
+      // Just above the bar, centered on it, kept inside the chart's width
+      const w = chart.clientWidth, tw = tip.offsetWidth;
+      const mid = col.offsetLeft + col.offsetWidth / 2;
+      tip.style.left = Math.max(0, Math.min(w - tw, mid - tw / 2)) + "px";
+      tip.style.top = col.querySelector(".year-bar").offsetTop - tip.offsetHeight - 6 + "px";
+    }
+    function hideYear(chart) {
+      chart.querySelector(".year-tip").hidden = true;
+      chart.querySelectorAll(".year-col.on").forEach(x => x.classList.remove("on"));
+    }
+    const lists = document.getElementById("lists");
+    lists.addEventListener("mouseover", e => {
+      const col = e.target.closest(".year-col");
+      if (col) showYear(col);
+    });
+    lists.addEventListener("mouseout", e => {
+      const chart = e.target.closest(".years-chart");
+      if (chart && !chart.contains(e.relatedTarget)) hideYear(chart);
+    });
 
     // Open a row (or close it if it's open); the address follows
     function toggle(person) {
@@ -495,6 +533,8 @@
         if (scrollY > top) scrollTo({ top });
         return;
       }
+      const col = e.target.closest(".year-col");
+      if (col) { showYear(col); return; }
       const row = e.target.closest("tr.person");
       if (row) toggle(Number(row.dataset.person));
     });
