@@ -304,11 +304,11 @@
       const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
-        <th class="col-wh">Wins<small>of honors</small></th></tr></thead><tbody>`;
+        <th class="col-wh">Wins<small>of nominations</small></th></tr></thead><tbody>`;
       for (const c of rows) {
         const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
         html += `<tr><td class="rk">${c.rank}</td>
-          <td class="name">${esc(c.name)}<div class="sub">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})<br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
+          <td class="name">${esc(c.name)}<div class="sub">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})<br>${plural(c.wins, "win")} / ${plural(c.honors, "nomination")}</div></td>
           <td class="num${sortKey === "score" ? " main" : ""}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : ""}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : ""}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
