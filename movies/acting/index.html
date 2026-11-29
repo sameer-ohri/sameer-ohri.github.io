@@ -36,13 +36,19 @@
     .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
     .crosslink a, .notes a { color: #002868; }
 
-    /* Controls: awards filter, name search, split */
+    /* Controls: awards filter, name search, who to show */
     .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
     .filters .search { flex-basis: 180px; }
     label { font-size: 14px; white-space: nowrap; cursor: pointer; }
     input[type=checkbox] { accent-color: #002868; margin: 0 6px 0 0; vertical-align: -1px; }
 
     /* Awards filter: a button that opens a list, like a pivot-table filter */
+    /* Actors / Actresses / Both: one button group, one always on */
+    .seg { display: inline-flex; border: 1px solid #cfd5de; border-radius: 8px; overflow: hidden; background: #fff; }
+    .seg button { font: inherit; font-size: 14px; padding: 8px 12px; border: none; background: none;
+      color: #333; cursor: pointer; }
+    .seg button + button { border-left: 1px solid #cfd5de; }
+    .seg button[aria-pressed=true] { background: #002868; color: #fff; font-weight: 600; }
     .filter { position: relative; }
     .filter-btn {
       font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid #cfd5de;
@@ -68,7 +74,6 @@
       padding: 8px 12px; border: 1px solid #cfd5de; border-radius: 8px; background: #fff;
     }
 
-    h2 { font-size: 17px; font-weight: 600; margin: 18px 0 8px; text-align: center; }
 
     .table-wrap { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -133,7 +138,9 @@
         <div class="filter-list" id="awards" hidden></div>
       </div>
       <input class="search" id="search" type="search" placeholder="Find a name" aria-label="Find a name" />
-      <label><input type="checkbox" id="split" />Split actors and actresses</label>
+      <div class="seg" id="who" role="group" aria-label="Show actors, actresses or both">
+        <button type="button" data-who="actors">Actors</button><button type="button" data-who="actresses">Actresses</button><button type="button" data-who="both">Both</button>
+      </div>
     </div>
 
     <div id="lists"></div>
@@ -173,7 +180,9 @@
     const COLS = { score: "Career", peak: "Peak", prime: "Prime" };
 
     let data, prep, careers = [], sortKey = "score";
-    const shown = {};  // rows shown per list ("all", "M", "F")
+    const shown = {};  // rows shown per list
+    const WHO = { actors: "M", actresses: "F" };  // the address's ?show= and the gender it keeps
+    let who = "both";
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -199,7 +208,8 @@
         });
       }
       list.innerHTML = html;
-      document.getElementById("split").checked = params.get("split") === "1";
+      who = WHO[params.get("show")] ? params.get("show") : "both";
+      syncWho();
       syncBoxes();
       list.addEventListener("change", e => {
         if (e.target.id === "allbox") boxes().forEach(b => { b.checked = e.target.checked; });
@@ -255,7 +265,7 @@
       const on = boxes().filter(b => b.checked).map(b => b.dataset.code);
       const params = new URLSearchParams();
       if (on.length < boxes().length) params.set("awards", on.join(","));
-      if (document.getElementById("split").checked) params.set("split", "1");
+      if (who !== "both") params.set("show", who);
       const q = params.toString().replace(/%2C/g, ",");
       history.replaceState(null, "", q ? `?${q}` : location.pathname);
     }
@@ -304,13 +314,9 @@
         lists.innerHTML = `<p class="empty-line">Check at least one award.</p>`;
         return;
       }
-      if (document.getElementById("split").checked) {
-        // Only the split depends on gender; everyone's points are the same either way
-        lists.innerHTML = `<h2>Actresses</h2>${table(careers.filter(c => c.gender === "F"), "F")}
-          <h2>Actors</h2>${table(careers.filter(c => c.gender === "M"), "M")}`;
-      } else {
-        lists.innerHTML = table(careers, "all");
-      }
+      // Only the list depends on gender; everyone's points are the same either way
+      lists.innerHTML = who === "both" ? table(careers, who)
+        : table(careers.filter(c => c.gender === WHO[who]), who);
     }
 
     document.getElementById("lists").addEventListener("click", e => {
@@ -324,7 +330,16 @@
       }
     });
     document.getElementById("search").addEventListener("input", render);
-    document.getElementById("split").addEventListener("change", () => { updateAddress(); render(); });
+    function syncWho() {
+      document.querySelectorAll("#who button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.who === who));
+    }
+    document.getElementById("who").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || b.dataset.who === who) return;
+      who = b.dataset.who;
+      syncWho(); updateAddress(); render();
+    });
 
     fetch(DATA_URL).then(r => r.json()).then(d => {
       data = d;
