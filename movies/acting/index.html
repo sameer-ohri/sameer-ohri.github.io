@@ -301,9 +301,8 @@
       page = Math.min(page, pages);
       const rows = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
-      const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}${
-        k === "peak" ? "<small>best 3</small>" : k === "prime" ? "<small>best 10 yrs</small>" : "<small>total</small>"}</th>`;
-      let html = `<div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Name</th>
+      const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</th>`;
+      let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
         <th class="col-wh">Wins<small>of honors</small></th></tr></thead><tbody>`;
       for (const c of rows) {
