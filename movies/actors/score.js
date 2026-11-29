@@ -6,7 +6,10 @@
 //      the next x0.75, the next x0.75^2 ...
 //   3. Era fix: each performance as a share of the best season possible that
 //      film year (a lead win at every counted award that existed then, with
-//      the same decay), scaled so a perfect season = 10.
+//      the same decay), scaled so a perfect season = 10. Partial since
+//      2026-11-29: the yardstick blends that year's best season with a modern
+//      one (every counted award), best^dial * modern^(1 - dial), dial =
+//      data.era_dial (0.5; 1 = full era fix, the default for older data).
 //   4. Career = sum of performances; peak = best 3; prime = best 10-year stretch.
 // Checked against score.py for every combination of tiers (Movies/site_check.js).
 
@@ -40,6 +43,9 @@ function rateCareers(prep, selected) {
   const lastYear = data.first_year + data.years.length - 1;
   let selMask = 0;
   selected.forEach((on, o) => { if (on) selMask |= 1 << o; });
+  const dial = data.era_dial ?? 1;
+  const modern = bestPossible(selMask);  // a season with every counted award
+  const yardstick = mask => bestPossible(mask) ** dial * modern ** (1 - dial);
 
   // Performances
   const byPerson = new Map();
@@ -62,7 +68,7 @@ function rateCareers(prep, selected) {
     // can come a film year later (a later release in one country, e.g. BAFTA
     // for A Streetcar Named Desire), and a season can't beat perfect.
     const mask = (data.years[year - data.first_year] & selMask) | ownMask;
-    const perf = { film, year, imdb, wiki, score: raw / bestPossible(mask) * data.perfect, honors: pts.length, wins };
+    const perf = { film, year, imdb, wiki, score: raw / yardstick(mask) * data.perfect, honors: pts.length, wins };
     if (!byPerson.has(person)) byPerson.set(person, []);
     byPerson.get(person).push(perf);
   });
