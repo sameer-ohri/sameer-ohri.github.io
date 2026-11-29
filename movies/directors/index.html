@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Director Ratings</title>
+  <meta name="description" content="Directing careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Director Ratings" />
+  <meta property="og:description" content="Directing careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:image" content="https://sameerohri.com/movies/directors/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/movies/directors/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../actors/charts.css?v=2026-11-29c" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px 32px;
+      background: #f7f8fa;
+      color: #111;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+    @media (min-width: 768px) { .container { max-width: 860px; } }
+
+    .accent-bar { height: 5px; background: #002868; border-radius: 3px; margin-bottom: 20px; }
+
+    h1 { font-size: clamp(18px, calc(6.2vw - 3px), 22px); font-weight: 600; margin: 0 0 4px;
+      letter-spacing: -0.3px; text-align: center; text-wrap: balance; }
+    .subtitle { font-size: 13px; color: #666; margin: 0 0 12px; text-align: center; line-height: 1.4; }
+    .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
+    .crosslink a, .notes a { color: #002868; }
+
+    /* Controls: awards filter, name search */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+    .filters .search { flex-basis: 180px; }
+    label { font-size: 14px; white-space: nowrap; cursor: pointer; }
+    input[type=checkbox] { accent-color: #002868; margin: 0 6px 0 0; vertical-align: -1px; }
+
+    /* Awards filter: a button that opens a list, like a pivot-table filter */
+    /* Button groups: one always on */
+    .seg { display: inline-flex; border: 1px solid #cfd5de; border-radius: 8px; overflow: hidden; background: #fff; }
+    .seg button { font: inherit; font-size: 14px; padding: 8px 12px; border: none; background: none;
+      color: #333; cursor: pointer; }
+    .seg button + button { border-left: 1px solid #cfd5de; }
+    .seg button[aria-pressed=true] { background: #002868; color: #fff; font-weight: 600; }
+    /* Total / Peak / Prime buttons: narrow screens only (wide screens sort by the column headers) */
+    .segs { display: flex; gap: 8px; }
+    #measure { display: none; }
+    .filter { position: relative; }
+    .filter-btn {
+      font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid #cfd5de;
+      border-radius: 8px; background: #fff; color: #111; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn::after { content: " \25BE"; color: #666; }
+    .filter-btn b { font-weight: 600; color: #002868; }
+    .filter-list {
+      position: absolute; top: calc(100% + 4px); left: 0; z-index: 5;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); padding: 6px 0; min-width: 240px;
+    }
+    .filter-list[hidden] { display: none; }
+    .filter-list label { display: block; padding: 5px 14px; }
+    .filter-list label:hover { background: #f2f4f7; }
+    .filter-list .all { border-bottom: 1px solid #eef0f3; margin-bottom: 4px; padding-bottom: 8px; }
+    .filter-list .tier-name { font-weight: 600; }
+    .filter-list .award-item { padding-left: 38px; }
+    .filter-list .pts { font-size: 12px; color: #888; font-weight: 400; }
+
+    .search {
+      font: inherit; font-size: 15px; flex: 1 1 0; min-width: 0;
+      padding: 8px 12px; border: 1px solid #cfd5de; border-radius: 8px; background: #fff;
+    }
+
+
+    .table-wrap { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #eef0f3; }
+    tbody tr:last-child td { border-bottom: none; }
+    th {
+      background: #f2f4f7; font-weight: 600; color: #444; white-space: nowrap;
+      position: sticky; top: 0; z-index: 2;
+    }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    th.sort { cursor: pointer; user-select: none; }
+    th.active::after { content: " \25BC"; font-size: 10px; }
+    th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
+    td.rk { color: #666; white-space: nowrap; font-size: 16px; }
+    td.name { text-align: left; font-weight: 500; }
+    sup.fn a { color: #002868; text-decoration: none; padding: 0 2px; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.main { font-weight: 600; color: #002868; }
+    td .yrs { display: block; font-size: 11px; color: #777; }
+    tr:hover td { background: #f7fafd; }
+    td.best { text-align: left; color: #333; }
+    td.best .yr, td.wh { color: #666; }
+    td.wh { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    /* Narrow screens: best film and wins / noms go under the name instead */
+    .sub { display: none; font-size: 12px; font-weight: 400; color: #666; margin-top: 2px; line-height: 1.4; }
+
+    /* Click a name: the row opens to show that person's two charts */
+    tbody tr.person { cursor: pointer; }
+    .caret { display: inline-block; width: 15px; color: #888; font-size: 14px; }
+    tr.person.open .caret { color: #002868; }
+    tr.person.open td { background: #eef3fa; }
+    tr.detail td { padding: 14px 12px 16px; text-align: left; background: #fbfcfe; cursor: default; }
+    tr.detail:hover td { background: #fbfcfe; }
+    @media (max-width: 600px) {
+      tr.detail td { padding: 12px 6px 14px; }
+    }
+
+    /* Page links under the table */
+    /* Under the table: Show [50] of 2,007 */
+    .show-count { font-size: 14px; color: #555; text-align: center; margin: 12px 0 0; white-space: nowrap; }
+    .show-count select { font: inherit; font-size: 14px; padding: 4px 6px; margin: 0 4px; color: #111;
+      border: 1px solid #cfd5de; border-radius: 6px; background: #fff; }
+    .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
+
+    .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
+    .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
+    .notes p { margin: 0 0 10px; }
+
+    @media (min-width: 768px) {
+      table { font-size: 15px; }
+      th, td { padding: 10px 10px; }
+    }
+
+    /* On phones, Total / Peak / Prime first,
+       then the awards filter, then the search box */
+    .filters .segs { order: 1; }
+    .filters .filter { order: 2; }
+    .filters .search { order: 3; }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 24px; }
+      .accent-bar { margin-bottom: 12px; }
+      th, td { padding: 9px 4px; font-size: 14px; }
+      td.rk { font-size: 16px; }
+      th.col-best, td.best, th.col-wh, td.wh { display: none; }
+      /* One number column: the one picked with Total / Peak / Prime */
+      #measure { display: inline-flex; }
+      th.off, td.off { display: none; }
+      .seg button { padding: 8px 8px; }
+      .sub { display: block; }
+      label { font-size: 15px; }
+      .filter-list label { padding: 8px 14px; }
+      .filter-list .award-item { padding-left: 40px; }
+    }
+    /* iPhone SE and smaller: both button groups still fit on one line */
+    @media (max-width: 360px) {
+      .segs { gap: 6px; }
+      .seg button { font-size: 13px; padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h1>Director Ratings</h1>
+    <p class="crosslink"><a href="#how">How It Works</a> · <a href="/">Home</a></p>
+
+    <div class="filters">
+      <div class="filter" id="filter">
+        <button class="filter-btn" id="filter-btn" type="button" aria-haspopup="true" aria-expanded="false">Awards: <b id="filter-label">All</b></button>
+        <div class="filter-list" id="awards" hidden></div>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Find a name" aria-label="Find a name" />
+      <div class="segs">
+      <div class="seg" id="measure" role="group" aria-label="Show and sort by total, peak or prime">
+        <button type="button" data-sort="score">Total</button><button type="button" data-sort="peak">Peak</button><button type="button" data-sort="prime">Prime</button>
+      </div>
+      </div>
+    </div>
+
+    <div id="lists"></div>
+
+    <div class="notes" id="how">
+      <h3>How it works</h3>
+      <p><b>Oscars</b> 5 per nom, +5 for win<br>
+        <b>DGA, BAFTA, Globes, Critics&rsquo; Choice</b> 3 per nom, +3 for win<br>
+        <b>NY, LA, National Society critics</b> 2 per nom, +2 for win (name winners only)<br>
+        <b>Spirit, Gotham</b> 1 per nom, +1 for win</p>
+      <p>A film gets full points for its best honor. Each ensuing award counts less.
+        Adjusted for era; each film is graded against the highest possible score that year (a sweep of all awards).
+        Co-directors each get full points.</p>
+      <p><b>Career</b> adds up every film. <b>Peak</b> is the best three films.
+        <b>Prime</b> is the best 10-year stretch.</p>
+      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
+        <span id="span"></span>.
+        <span id="updated"></span></p>
+      <p id="footnotes"></p>
+    </div>
+  </div>
+
+  <!-- Change ?v= whenever score.js, charts.js or charts.css changes, so browsers don't keep the old copy -->
+  <script src="../actors/score.js?v=2026-11-29f"></script>
+  <script src="../actors/charts.js?v=2026-11-29c"></script>
+  <script>
+    const DATA_URL = "data/honors.json";
+    const SHOW = [50, 100, 200, 500, Infinity];  // the Show dropdown (Infinity = All)
+    // Award names on the page and their short codes for the address (?awards=)
+    const AWARDS = {
+      "Oscars": ["Oscars", "oscars"], "DGA": ["DGA", "dga"], "BAFTA": ["BAFTA", "bafta"],
+      "Golden Globes": ["Golden Globes", "globes"], "Critics' Choice": ["Critics’ Choice", "critics-choice"],
+      "NYFCC": ["New York critics", "nyfcc"], "LAFCA": ["LA critics", "lafca"],
+      "NSFC": ["National Society", "nsfc"], "Spirit": ["Spirit", "spirit"], "Gotham": ["Gotham", "gotham"],
+    };
+    // Drop an original-language title in parentheses at the end:
+    // "A Prophet (Un prophète)" -> "A Prophet". "(500) Days of Summer" keeps its own.
+    const title = t => t.replace(/ \([^)]*\)$/, "");
+    const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
+
+    let data, prep, careers = [], sortKey = "score";
+    let limit = 50;  // how many rows the list shows (the Show dropdown under it)
+    let openPerson = null;  // the person whose row is open (one at a time), or null
+    let slugs = [], bySlug = new Map();  // "#martin-scorsese" in the address opens his row
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
+    function boxes() { return [...document.querySelectorAll("input.award")]; }
+    function selected() { return boxes().map(b => b.checked); }
+
+    function buildAwards() {
+      const list = document.getElementById("awards");
+      const params = new URLSearchParams(location.search);
+      const want = params.get("awards") ? params.get("awards").split(",") : null;
+      let html = `<label class="all"><input type="checkbox" id="allbox" />Select all</label>`;
+      for (const tier of [1, 2, 3, 4]) {
+        const [nom, bonus] = data.points[tier];
+        html += `<label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier} <span class="pts">(win ${nom + bonus})</span></label>`;
+        // Awards within a tier in alphabetical order, by the name shown.
+        const inTier = data.orgs.map((org, o) => o).filter(o => data.tiers[o] === tier)
+          .sort((a, b) => AWARDS[data.orgs[a]][0].localeCompare(AWARDS[data.orgs[b]][0]));
+        inTier.forEach(o => {
+          const [label, code] = AWARDS[data.orgs[o]];
+          const on = !want || want.includes(code);
+          html += `<label class="award-item"><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
+        });
+      }
+      list.innerHTML = html;
+      document.querySelectorAll("#measure button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.sort === sortKey));
+      syncBoxes();
+      list.addEventListener("change", e => {
+        if (e.target.id === "allbox") boxes().forEach(b => { b.checked = e.target.checked; });
+        if (e.target.classList.contains("tierbox")) {
+          const t = e.target.dataset.tier;
+          boxes().filter(b => b.dataset.tier === t).forEach(b => { b.checked = e.target.checked; });
+        }
+        syncBoxes();
+        recalc();
+      });
+
+      // Open and close the list; a click anywhere else or Escape closes it
+      const btn = document.getElementById("filter-btn");
+      const setOpen = open => { list.hidden = !open; btn.setAttribute("aria-expanded", open); };
+      btn.addEventListener("click", () => setOpen(list.hidden));
+      document.addEventListener("click", e => {
+        if (!document.getElementById("filter").contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+    }
+
+    // Select all and each tier: checked if all their awards are, a dash if some are.
+    // The button sums up the choice.
+    function syncBoxes() {
+      const mark = (box, mine) => {
+        const n = mine.filter(b => b.checked).length;
+        box.checked = n === mine.length;
+        box.indeterminate = n > 0 && n < mine.length;
+      };
+      document.querySelectorAll("input.tierbox").forEach(tb =>
+        mark(tb, boxes().filter(b => b.dataset.tier === tb.dataset.tier)));
+      mark(document.getElementById("allbox"), boxes());
+      document.getElementById("filter-label").textContent = summary();
+    }
+
+    function summary() {
+      const on = boxes().filter(b => b.checked);
+      if (on.length === boxes().length) return "All";
+      if (!on.length) return "None";
+      // Whole tiers only: "Tiers 1-2", "Tier 1"
+      const tiers = [1, 2, 3, 4].filter(t => boxes().some(b => b.dataset.tier == t && b.checked));
+      const whole = tiers.every(t => boxes().every(b => b.dataset.tier != t || b.checked));
+      if (on.length === 1) return AWARDS[data.orgs[on[0].dataset.org]][0] + " only";
+      if (whole && tiers.length === 1) return `Tier ${tiers[0]}`;
+      if (whole && tiers[tiers.length - 1] - tiers[0] === tiers.length - 1)
+        return `Tiers ${tiers[0]}–${tiers[tiers.length - 1]}`;
+      if (whole) return `Tiers ${tiers.join(", ")}`;
+      return `${on.length} of ${boxes().length}`;
+    }
+
+    // The address follows the settings, so a link opens the same list
+    function updateAddress() {
+      const on = boxes().filter(b => b.checked).map(b => b.dataset.code);
+      const params = new URLSearchParams();
+      if (on.length < boxes().length) params.set("awards", on.join(","));
+      const q = params.toString().replace(/%2C/g, ",");
+      const hash = openPerson === null ? "" : "#" + slugs[openPerson];
+      history.replaceState(null, "", (q ? `?${q}` : location.pathname) + hash);
+    }
+
+    function recalc() {
+      const sel = selected();
+      careers = sel.some(Boolean) ? rateCareers(prep, sel) : [];
+      updateAddress();
+      render();
+    }
+
+    function fmt(x) { return x.toFixed(1); }
+
+    function table(list, key) {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sorted = sortedList(list);
+      const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
+      const rows = matches.slice(0, limit);
+      if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
+      const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
+        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best film</th>
+        <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
+      for (const c of rows) {
+        const open = c.person === openPerson;
+        html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}${mark(c)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "film") + " directed" : ""}</div></td>
+          <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
+          <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
+          <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
+          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
+          <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
+        if (open) html += `<tr class="detail"><td colspan="7">${chartsHtml(c)}</td></tr>`;
+      }
+      html += "</tbody></table></div>";
+      if (matches.length > SHOW[0]) {
+        const opts = SHOW.map(n => `<option value="${n}"${n === limit ? " selected" : ""}>${n === Infinity ? "All" : n}</option>`).join("");
+        html += `<p class="show-count"><label>Show<select id="show-n" aria-label="How many to show">${opts}</select></label>of ${matches.length.toLocaleString()}</p>`;
+      }
+      return html;
+    }
+
+    function sortedList(list) {
+      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+      // Ties (equal before rounding, allowing for float noise) share a rank,
+      // shown as "t5, t5, 7"
+      const same = (a, b) => Math.abs(a[sortKey] - b[sortKey]) < 1e-9;
+      sorted.forEach((c, i) => { c.rank = i && same(c, sorted[i - 1]) ? sorted[i - 1].rank : i + 1; });
+      sorted.forEach((c, i) => {
+        c.tied = (i > 0 && same(c, sorted[i - 1])) || (i < sorted.length - 1 && same(c, sorted[i + 1]));
+      });
+      return sorted;
+    }
+    function shown() { return careers; }
+    // A footnote marker after a name (Ethan Coen); the notes below spell it out
+    const mark = c => data.footnotes[c.person] ? `<sup class="fn"><a href="#fn-${c.person}">*</a></sup>` : "";
+    // The shared charts call each film a "performance"; here it's a film
+    const chartsHtml = c => PersonCharts.html(c, data).replace(">Points by performance<", ">Points by film<");
+
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+    const careerOf = person => careers.find(c => c.person === person);
+    PersonCharts.attachTips(document.getElementById("lists"), careerOf);
+
+    // Open a row (or close it if it's open); the address follows
+    function toggle(person) {
+      openPerson = openPerson === person ? null : person;
+      updateAddress();
+      render();
+    }
+
+    // "#name" in the address: open that row (showing more rows if it's further down)
+    function openFromHash(hash = location.hash) {
+      const person = bySlug.get(decodeURIComponent(hash.slice(1)).toLowerCase());
+      if (person === undefined || !careers.some(c => c.person === person)) return;
+      document.getElementById("search").value = "";
+      const i = sortedList(shown()).findIndex(c => c.person === person);
+      if (i >= limit) limit = SHOW.find(n => n > i);
+      openPerson = person;
+      updateAddress();
+      render();
+      // Scroll the row to just under the sticky column headers
+      const row = document.querySelector(`tr.person[data-person="${person}"]`);
+      const head = document.querySelector("#lists thead");
+      if (row) scrollTo({ top: row.getBoundingClientRect().top + scrollY - (head ? head.offsetHeight : 0) });
+    }
+    addEventListener("hashchange", () => openFromHash());
+
+    function render() {
+      const lists = document.getElementById("lists");
+      if (!careers.length) {
+        lists.innerHTML = `<p class="empty-line">Check at least one award.</p>`;
+        return;
+      }
+      lists.innerHTML = table(shown());
+      fitBestLines();
+    }
+
+    // Narrow view: a "Best:" line that would break onto two lines gets a smaller
+    // font, half a pixel at a time, down to 9px. Lines that fit keep the normal size.
+    const LINE_FONT = 12, MIN_FONT = 9;
+    function lineCount(el) {
+      return new Set([...el.getClientRects()].map(r => Math.round(r.top))).size;
+    }
+    function fitBestLines() {
+      for (const line of document.querySelectorAll("#lists .best-line")) {
+        line.style.fontSize = "";
+        if (!line.offsetParent) continue;  // wide view: the line isn't shown
+        let size = LINE_FONT;
+        while (lineCount(line) > 1 && size > MIN_FONT) {
+          size -= 0.5;
+          line.style.fontSize = size + "px";
+        }
+      }
+    }
+    // Phone turned sideways or window resized: fit again
+    let fitTimer;
+    addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBestLines, 150); });
+
+    document.getElementById("lists").addEventListener("click", e => {
+      const th = e.target.closest("th.sort");
+      if (th) { setSort(th.dataset.sort); return; }
+      const col = e.target.closest(".year-col");
+      if (col) return;  // a year bar: its tip (charts.js)
+      const row = e.target.closest("tr.person");
+      if (row) toggle(Number(row.dataset.person));
+    });
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("lists").addEventListener("change", e => {
+      if (e.target.id !== "show-n") return;
+      limit = Number(e.target.value);
+      render();
+    });
+    function setSort(k) {
+      sortKey = k;
+      document.querySelectorAll("#measure button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.sort === sortKey));
+      render();
+    }
+    document.getElementById("measure").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (b && b.dataset.sort !== sortKey) setSort(b.dataset.sort);
+    });
+
+    // no-cache: always check for a newer data file (a refresh after each awards season)
+    const startHash = location.hash;  // read before the first list rewrites the address
+    fetch(DATA_URL, { cache: "no-cache" }).then(r => r.json()).then(d => {
+      data = d;
+      prep = prepareHonors(data);
+      // Address names: "Martin Scorsese" -> "martin-scorsese" (accents dropped; a
+      // repeated name gets -2, -3 ...)
+      const seen = new Map();
+      slugs = data.people.map(([name]) => {
+        const base = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const k = (seen.get(base) || 0) + 1;
+        seen.set(base, k);
+        return k === 1 ? base : `${base}-${k}`;
+      });
+      slugs.forEach((sl, i) => bySlug.set(sl, i));
+      document.getElementById("span").textContent =
+        `${data.first_year}–${data.first_year + data.years.length - 1}`;
+      const [y, m, day] = data.updated.split("-").map(Number);
+      document.getElementById("updated").textContent = "Updated " +
+        new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
+      document.getElementById("footnotes").innerHTML = Object.entries(data.footnotes).map(([p, t]) =>
+        `<span id="fn-${p}">* <b>${esc(data.people[p][0])}:</b> ${esc(t)}</span>`).join("<br>");
+      buildAwards();
+      recalc();
+      openFromHash(startHash);
+    }).catch(() => {
+      document.getElementById("lists").innerHTML = `<p class="empty-line">Couldn&rsquo;t load the ratings. Try refreshing.</p>`;
+    });
+  </script>
+</body>
+</html>
