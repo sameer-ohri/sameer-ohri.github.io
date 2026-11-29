@@ -27,7 +27,7 @@
     }
 
     .container { max-width: 480px; margin: 0 auto; }
-    @media (min-width: 768px) { .container { max-width: 860px; } }
+    @media (min-width: 768px) { .container { max-width: 1100px; } }
 
     .accent-bar { height: 5px; background: #002868; border-radius: 3px; margin-bottom: 20px; }
 
@@ -136,6 +136,9 @@
     .filters .segs { order: 1; }
     .filters .filter { order: 2; }
     .filters .search { order: 3; }
+
+    /* Wide screens: names on one line (Mary Elizabeth Mastrantonio, Frances McDormand) */
+    @media (min-width: 1000px) { td.name { white-space: nowrap; } }
 
     @media (max-width: 600px) {
       body { padding: 14px 10px 24px; }
