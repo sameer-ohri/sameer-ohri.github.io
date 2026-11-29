@@ -121,7 +121,8 @@
     /* Click a team: its row opens to show the season chart under it (one at a time) */
     tbody tr.team-row { cursor: pointer; }
     tbody tr.team-row:focus-visible td { outline: 2px solid #002868; outline-offset: -2px; }
-    .caret { display: inline-block; width: 14px; color: #888; font-size: 12px; }
+    /* Same caret as the conferences page: solid triangle at 70% of the name's size */
+    .caret { display: inline-block; width: 1.25em; color: #888; font-size: 0.7em; }
     tr.team-row.open .caret { color: #002868; }
     tr.team-row.open td { background: #eef3fa; }
     tr.detail td { padding: 12px 12px 14px; text-align: left; background: #fbfcfe; white-space: normal; cursor: default; }
@@ -334,7 +335,7 @@
         const open = t.team === openTeam;
         const row = `<tr class="team-row${open ? " open" : ""}" data-team="${esc(t.team)}" tabindex="0" aria-expanded="${open}">
           <td class="rk">${t.rk}</td>
-          <td class="team"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${t.short
+          <td class="team"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${t.short
             ? `<span class="full">${esc(t.team)}</span><span class="short">${esc(t.short)}</span>`
             : esc(t.team)}</td>
           <td class="conf" title="${esc(t.conf)}">${esc(confShort(t.conf))}</td>
