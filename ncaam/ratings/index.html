@@ -363,6 +363,19 @@
         .then(h => { HISTORY = h; return h; });
     }
 
+    // The rank axis spans at least 10 places (ranks lo to hi), centred on the team's own range
+    // and kept within 1 to 365.
+    function axisRange(ranks) {
+      const vals = ranks.filter(v => v != null);
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (hi - lo < 9) {
+        lo = Math.max(1, lo - Math.floor((9 - (hi - lo)) / 2));
+        hi = lo + 9;
+        if (hi > 365) { hi = 365; lo = Math.max(1, hi - 9); }
+      }
+      return { lo, hi };
+    }
+
     // Draws the open team's rank by day. One y-axis per team, fitted to its own range.
     function showTeamChart() {
       const cv = document.getElementById("team-chart");
@@ -398,9 +411,8 @@
             scales: {
               y: {
                 reverse: true,
-                // Always shows at least ranks 1 to 10; a team that falls further gets its own range.
-                min: 1,
-                max: Math.max(10, ...series.rk.filter(v => v != null)),
+                min: axisRange(series.rk).lo,
+                max: axisRange(series.rk).hi,
                 title: { display: true, text: "Rank" },
                 ticks: { stepSize: 1, callback: v => (Number.isInteger(v) ? v : "") },
               },
