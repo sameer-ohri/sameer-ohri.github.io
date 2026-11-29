@@ -118,6 +118,18 @@
     tr:hover td { background: #f7fafd; }
     tr:hover td.team { background: #f7fafd; }
 
+    /* Click a team: its row opens to show the season chart under it (one at a time) */
+    tbody tr.team-row { cursor: pointer; }
+    tbody tr.team-row:focus-visible td { outline: 2px solid #002868; outline-offset: -2px; }
+    .caret { display: inline-block; width: 14px; color: #888; font-size: 12px; }
+    tr.team-row.open .caret { color: #002868; }
+    tr.team-row.open td { background: #eef3fa; }
+    tr.detail td { padding: 12px 12px 14px; text-align: left; background: #fbfcfe; white-space: normal; cursor: default; }
+    tr.detail:hover td { background: #fbfcfe; }
+    .chart-box { position: relative; height: 200px; min-width: 0; }
+    .chart-box canvas { max-width: 100%; }
+    .chart-empty { color: #666; font-size: 13px; margin: 0; }
+
     td.conf { color: #666; }
     /* A team with a phone name (data "short") carries both; phones show the short one. */
     td.team .short { display: none; }
@@ -206,8 +218,13 @@
     <p class="empty-line" id="empty" hidden>No teams match that search.</p>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <script>
     const DATA_URL = "data/rankings_latest.json";
+    const HISTORY_URL = "data/points_history.json";
+    let HISTORY = null;       // each team's daily place from opening day, loaded on first click
+    let openTeam = null;      // the team whose row is open, or null
+    let teamChart = null;     // the Chart.js instance for the open row
 
     // The header row sticks just below the frozen top block, whatever its height.
     const frozen = document.getElementById("frozen");
@@ -299,16 +316,95 @@
       const teams = sortedTeams().filter(t =>
         (!q || t.team.toLowerCase().includes(q) || (t.short || "").toLowerCase().includes(q)) && (!STATE.conf || t.conf === STATE.conf));
       const body = document.getElementById("body");
-      body.innerHTML = teams.map(t => `<tr>
+      if (teamChart) { teamChart.destroy(); teamChart = null; }
+      body.innerHTML = teams.map(t => {
+        const open = t.team === openTeam;
+        const row = `<tr class="team-row${open ? " open" : ""}" data-team="${esc(t.team)}" tabindex="0" aria-expanded="${open}">
           <td class="rk">${t.rk}</td>
-          <td class="team">${t.short
+          <td class="team"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${t.short
             ? `<span class="full">${esc(t.team)}</span><span class="short">${esc(t.short)}</span>`
             : esc(t.team)}</td>
           <td class="conf" title="${esc(t.conf)}">${esc(confShort(t.conf))}</td>
           <td class="rec">${t.w ?? 0}-${t.l ?? 0}</td>
           <td class="pr">${t.pr == null ? "" : t.pr.toFixed(1)}</td>
-        </tr>`).join("");
+        </tr>`;
+        const detail = open
+          ? `<tr class="detail"><td colspan="5"><div class="chart-box"><canvas id="team-chart" role="img" aria-label="${esc(t.team)} rank by day"></canvas></div></td></tr>`
+          : "";
+        return row + detail;
+      }).join("");
       document.getElementById("empty").hidden = teams.length > 0;
+      if (openTeam) showTeamChart();
+    }
+
+    // Opens or closes a team's row. Enter or Space does the same from the keyboard.
+    function toggleTeam(team) {
+      openTeam = openTeam === team ? null : team;
+      renderBody();
+    }
+
+    document.getElementById("body").addEventListener("click", e => {
+      const tr = e.target.closest("tr.team-row");
+      if (tr) toggleTeam(tr.dataset.team);
+    });
+    document.getElementById("body").addEventListener("keydown", e => {
+      const tr = e.target.closest("tr.team-row");
+      if (tr && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleTeam(tr.dataset.team);
+      }
+    });
+
+    // The history file loads the first time a row opens.
+    function loadHistory() {
+      if (HISTORY) return Promise.resolve(HISTORY);
+      return fetch(HISTORY_URL, { cache: "no-cache" })
+        .then(r => r.json())
+        .then(h => { HISTORY = h; return h; });
+    }
+
+    // Draws the open team's rank by day. One y-axis per team, fitted to its own range.
+    function showTeamChart() {
+      const cv = document.getElementById("team-chart");
+      if (!cv) return;
+      loadHistory().then(h => {
+        const box = cv.parentElement;
+        const series = h.teams[openTeam];
+        if (!series || !series.rk.some(v => v != null)) {
+          box.outerHTML = `<p class="chart-empty">No ratings for ${esc(openTeam)} yet.</p>`;
+          return;
+        }
+        if (teamChart) teamChart.destroy();
+        teamChart = new Chart(cv, {
+          type: "line",
+          data: {
+            labels: h.dates.map(d => d.slice(5)),
+            datasets: [{
+              data: series.rk,
+              borderColor: "#002868",
+              backgroundColor: "#002868",
+              pointRadius: 2,
+              borderWidth: 2,
+              tension: 0.25,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: c => "Rank " + c.parsed.y } },
+            },
+            scales: {
+              y: { reverse: true, title: { display: true, text: "Rank" }, ticks: { precision: 0 } },
+              x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }, grid: { display: false } },
+            },
+          },
+        });
+      }).catch(() => {
+        const box = cv.parentElement;
+        if (box) box.outerHTML = `<p class="chart-empty">Could not load the chart.</p>`;
+      });
     }
 
     function render() {
