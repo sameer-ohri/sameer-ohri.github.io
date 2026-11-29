@@ -210,6 +210,9 @@
     const SHORT_TITLES = {
       "Pirates of the Caribbean: The Curse of the Black Pearl": "Pirates: The Curse of the Black Pearl",
     };
+    // Drop an original-language title in parentheses at the end:
+    // "A Prophet (Un prophète)" -> "A Prophet". "(500) Days of Summer" keeps its own.
+    const title = t => t.replace(/ \([^)]*\)$/, "");
     const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
 
     let data, prep, careers = [], sortKey = "score";
@@ -331,11 +334,11 @@
       for (const c of rows) {
         const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
         html += `<tr><td class="rk">${c.rank}</td>
-          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(SHORT_TITLES[c.bestFilm] || c.bestFilm)}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
+          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(SHORT_TITLES[c.bestFilm] || title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
-          <td class="best"><i>${esc(c.bestFilm)}</i> <span class="yr">(${c.bestYear})</span></td>
+          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
           <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
       }
       html += "</tbody></table></div>";
