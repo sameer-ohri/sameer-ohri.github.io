@@ -1,6 +1,7 @@
 // One person's two charts, shared by the ratings page and Peak vs. Career:
 //   1. Points by performance: one horizontal bar per film, most points first,
-//      labeled "3 wins / 4 noms" (noms include the wins). Titles link to IMDb.
+//      labeled "3 wins / 4 noms" (noms include the wins). Click a film (title or
+//      bar) for a small box: Wikipedia · IMDb.
 //   2. Points by year: vertical bars across the whole film career (IMDb's
 //      first to latest film, any credit), empty years shown. Hover or tap a
 //      year to list its films.
@@ -17,16 +18,15 @@ const PersonCharts = (() => {
   function html(c, data) {
     const ps = [...c.perfs].sort((a, b) => b.score - a.score || a.year - b.year);
     const top = ps[0].score;
-    let out = `<p class="chart-title">Points by performance</p><div class="perf-chart">`;
-    for (const p of ps) {
+    let out = `<p class="chart-title">Points by performance</p><div class="perf-chart" data-person="${c.person}">`;
+    ps.forEach((p, i) => {
       const film = esc(title(p.film));
-      // The title links to the film's IMDb page when it's matched (film_links.py)
-      const name = p.imdb ? `<a href="https://www.imdb.com/title/tt${String(p.imdb).padStart(7, "0")}/" target="_blank" rel="noopener">${film}</a>` : film;
-      out += `<div class="perf-film" title="${film} (${p.year})"><i>${name}</i> <span class="yr">(${p.year})</span></div>
-        <div class="perf-track"><div class="perf-bar" style="width:calc((100% - var(--lab)) * ${(p.score / top).toFixed(4)})"></div>
+      const ln = links(p) ? ` data-i="${i}"` : "";
+      out += `<div class="perf-film${ln ? " has-links" : ""}"${ln} title="${film} (${p.year})"><i>${film}</i> <span class="yr">(${p.year})</span></div>
+        <div class="perf-track${ln ? " has-links" : ""}"${ln}><div class="perf-bar" style="width:calc((100% - var(--lab)) * ${(p.score / top).toFixed(4)})"></div>
         <span class="perf-val">${fmt(p.score)}</span><span class="perf-wn">${plural(p.wins, "win")} / ${plural(p.honors, "nom")}</span></div>`;
-    }
-    out += `</div>`;
+    });
+    out += `<div class="film-links" hidden></div></div>`;
 
     const [, , , firstFilm, lastFilm] = data.people[c.person];
     const honored = [...c.yearTotals.keys()];
@@ -46,6 +46,48 @@ const PersonCharts = (() => {
     return out + `</div>`;
   }
 
+  // A film's links: Wikipedia first (Sameer's pick), then IMDb; only the ones
+  // it has. Wikipedia article from the awards tables, IMDb from film_links.py.
+  function links(p) {
+    const out = [];
+    if (p.wiki != null) {
+      const base = p.film;
+      const article = p.wiki === 0 ? base : p.wiki === 1 ? `${base} (film)`
+        : p.wiki === 2 ? `${base} (${p.year} film)` : p.wiki;
+      out.push(["Wikipedia", "https://en.wikipedia.org/wiki/" + encodeURIComponent(article.replace(/ /g, "_"))]);
+    }
+    if (p.imdb) out.push(["IMDb", `https://www.imdb.com/title/tt${String(p.imdb).padStart(7, "0")}/`]);
+    return out.length ? out : null;
+  }
+  // The films in chart order, as html() drew them
+  const ordered = c => [...c.perfs].sort((a, b) => b.score - a.score || a.year - b.year);
+
+  // Click a film: the box opens under its row (click it again, or anywhere
+  // else, to close)
+  function toggleLinks(cell, careerOf) {
+    const chart = cell.closest(".perf-chart"), box = chart.querySelector(".film-links");
+    const i = cell.dataset.i;
+    if (!box.hidden && box.dataset.i === i) { closeLinks(); return; }
+    closeLinks();
+    const p = ordered(careerOf(Number(chart.dataset.person)))[Number(i)];
+    box.innerHTML = links(p).map(([name, url]) =>
+      `<a href="${esc(url)}" target="_blank" rel="noopener">${name}</a>`).join(`<span class="sep">&middot;</span>`);
+    box.dataset.i = i;
+    box.hidden = false;
+    chart.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add("on"));
+    const row = chart.querySelector(`.perf-film[data-i="${i}"]`);
+    box.style.left = row.offsetLeft + "px";
+    box.style.top = row.offsetTop + row.offsetHeight + 2 + "px";
+  }
+  function closeLinks() {
+    document.querySelectorAll(".film-links:not([hidden])").forEach(b => { b.hidden = true; });
+    document.querySelectorAll(".perf-chart .on").forEach(x => x.classList.remove("on"));
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".film-links, .perf-chart .has-links")) closeLinks();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLinks(); });
+
   // Year chart tips: hover (or tap) a year to list its films,
   // "Sophie's Choice (1982) 9.4". careerOf(person) finds the career shown.
   function showYear(col, careerOf) {
@@ -64,7 +106,8 @@ const PersonCharts = (() => {
     tip.style.top = col.querySelector(".year-bar").offsetTop - tip.offsetHeight - 6 + "px";
   }
 
-  // Call once for the element the charts are drawn inside.
+  // Call once for the element the charts are drawn inside: year tips and the
+  // film links box.
   function attachTips(container, careerOf) {
     container.addEventListener("mouseover", e => {
       const col = e.target.closest(".year-col");
@@ -79,6 +122,8 @@ const PersonCharts = (() => {
     container.addEventListener("click", e => {
       const col = e.target.closest(".year-col");
       if (col) showYear(col, careerOf);
+      const film = e.target.closest(".perf-chart .has-links");
+      if (film) toggleLinks(film, careerOf);
     });
   }
 

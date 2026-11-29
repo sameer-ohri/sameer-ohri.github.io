@@ -42,7 +42,7 @@ function rateCareers(prep, selected) {
 
   // Performances
   const byPerson = new Map();
-  data.perfs.forEach(([person, film, year, imdb], pi) => {
+  data.perfs.forEach(([person, film, year, imdb, wiki], pi) => {
     const pts = [];
     let wins = 0, ownMask = 0;
     for (const [org, flags] of perfHonors[pi]) {
@@ -62,7 +62,7 @@ function rateCareers(prep, selected) {
     // performance's own year, measure against the awards it actually got.
     let mask = data.years[year - data.first_year] & selMask;
     if (!mask) mask = ownMask;
-    const perf = { film, year, imdb, score: raw / bestPossible(mask) * data.perfect, honors: pts.length, wins };
+    const perf = { film, year, imdb, wiki, score: raw / bestPossible(mask) * data.perfect, honors: pts.length, wins };
     if (!byPerson.has(person)) byPerson.set(person, []);
     byPerson.get(person).push(perf);
   });

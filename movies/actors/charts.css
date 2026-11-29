@@ -4,8 +4,16 @@
   align-items: center; font-size: 13px; margin-bottom: 30px; }
 .perf-film { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #222; }
 .perf-film .yr { color: #777; }
-.perf-film a { color: inherit; text-decoration: none; }
-.perf-film a:hover { text-decoration: underline; color: #002868; }
+.perf-chart { position: relative; }
+.has-links { cursor: pointer; }
+.perf-film.has-links:hover i, .perf-film.on i { text-decoration: underline; color: #002868; }
+.perf-track.on .perf-bar, .perf-track.has-links:hover .perf-bar { background: #3d6bb3; }
+/* Click a film: Wikipedia · IMDb */
+.film-links { position: absolute; z-index: 4; background: #fff; border: 1px solid #cfd5de; border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+.film-links[hidden] { display: none; }
+.film-links a { color: #002868; font-weight: 600; }
+.film-links .sep { color: #999; margin: 0 8px; }
 .perf-track { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
 .perf-bar { height: 14px; background: #002868; border-radius: 2px; flex: none; min-width: 2px; }
 .perf-val { font-variant-numeric: tabular-nums; font-weight: 600; color: #002868; }
