@@ -1,6 +1,6 @@
 // One person's two charts, shared by the ratings page and Peak vs. Career:
 //   1. Points by performance: one horizontal bar per film, most points first,
-//      labeled "3 wins / 4 noms" (noms include the wins).
+//      labeled "3 wins / 4 noms" (noms include the wins). Titles link to IMDb.
 //   2. Points by year: vertical bars across the whole film career (IMDb's
 //      first to latest film, any credit), empty years shown. Hover or tap a
 //      year to list its films.
@@ -20,7 +20,9 @@ const PersonCharts = (() => {
     let out = `<p class="chart-title">Points by performance</p><div class="perf-chart">`;
     for (const p of ps) {
       const film = esc(title(p.film));
-      out += `<div class="perf-film" title="${film} (${p.year})"><i>${film}</i> <span class="yr">(${p.year})</span></div>
+      // The title links to the film's IMDb page when it's matched (film_links.py)
+      const name = p.imdb ? `<a href="https://www.imdb.com/title/tt${String(p.imdb).padStart(7, "0")}/" target="_blank" rel="noopener">${film}</a>` : film;
+      out += `<div class="perf-film" title="${film} (${p.year})"><i>${name}</i> <span class="yr">(${p.year})</span></div>
         <div class="perf-track"><div class="perf-bar" style="width:calc((100% - var(--lab)) * ${(p.score / top).toFixed(4)})"></div>
         <span class="perf-val">${fmt(p.score)}</span><span class="perf-wn">${plural(p.wins, "win")} / ${plural(p.honors, "nom")}</span></div>`;
     }
