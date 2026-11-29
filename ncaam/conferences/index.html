@@ -102,6 +102,7 @@
       font: inherit; color: #002868; background: none; border: 0; padding: 0;
       cursor: pointer; text-decoration: underline; white-space: nowrap;
     }
+    tr.has-sims { cursor: pointer; }
     .caret { display: inline-block; width: 1em; color: #666; text-decoration: none; }
     tr.panel > td { padding: 4px 8px 12px; background: #fafbfc; }
     tr.panel:hover > td { background: #fafbfc; }
@@ -263,7 +264,7 @@
         const name = SIMS[r.conf]
           ? `<button type="button" class="open-conf" data-conf="${esc(r.conf)}" aria-expanded="${open}"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(r.conf)}</button>`
           : `<a href="/ncaam/ratings/?conf=${encodeURIComponent(r.conf)}">${esc(r.conf)}</a>`;
-        return `<tr>
+        return `<tr${SIMS[r.conf] ? ` class="has-sims" data-conf="${esc(r.conf)}"` : ""}>
           <td class="rk">${r.rk}</td>
           <td class="conf">${name}</td>
           <td class="avg">${r.avg.toFixed(1)}</td>
@@ -272,10 +273,11 @@
       }).join("");
     }
 
+    // A click anywhere on a conference's row (not just its name) opens or closes its panel.
     document.getElementById("body").addEventListener("click", e => {
-      const b = e.target.closest("button.open-conf");
-      if (!b) return;
-      const conf = b.dataset.conf;
+      const row = e.target.closest("tr.has-sims");
+      if (!row) return;
+      const conf = row.dataset.conf;
       if (OPEN.has(conf)) OPEN.delete(conf); else OPEN.add(conf);
       renderBody();
     });
