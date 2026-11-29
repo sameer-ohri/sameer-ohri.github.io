@@ -392,6 +392,7 @@
           return;
         }
         if (teamChart) teamChart.destroy();
+        const { lo: axisLo, hi: axisHi } = axisRange(series.rk);
         teamChart = new Chart(cv, {
           type: "line",
           data: {
@@ -415,10 +416,15 @@
             scales: {
               y: {
                 reverse: true,
-                min: axisRange(series.rk).lo,
-                max: axisRange(series.rk).hi,
+                min: axisLo,
+                max: axisHi,
                 title: { display: true, text: "Rank" },
-                ticks: { stepSize: 1, callback: v => (Number.isInteger(v) ? v : "") },
+                // Labels at multiples of 5 and at both ends of the axis; no auto-skipping.
+                ticks: {
+                  stepSize: 1,
+                  autoSkip: false,
+                  callback: v => (Number.isInteger(v) && (v % 5 === 0 || v === axisLo || v === axisHi) ? v : ""),
+                },
               },
               x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }, grid: { display: false } },
             },
