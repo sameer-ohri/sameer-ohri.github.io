@@ -189,13 +189,12 @@
         <b>Spirit, Gotham</b> 1 per nom, +1 for win</p>
       <p>A film gets full points for its best honor. Each ensuing award counts less.
         Adjusted for era; each film is graded against the highest possible score that year (a sweep of all awards).
-        Co-directors each get full points.</p>
+        Co-directors each get full points. <span id="footnote">(Note: Ethan Coen gets points for <i>Blood Simple</i> (1985) and <i>Fargo</i> (1996) despite only Joel receiving director credit.)</span></p>
       <p><b>Career</b> adds up every film. <b>Peak</b> is the best three films.
         <b>Prime</b> is the best 10-year stretch.</p>
       <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
         <span id="span"></span>.
         <span id="updated"></span></p>
-      <p id="footnotes"></p>
     </div>
   </div>
 
@@ -360,8 +359,8 @@
       return sorted;
     }
     function shown() { return careers; }
-    // A footnote marker after a name (Ethan Coen); the notes below spell it out
-    const mark = c => data.footnotes[c.person] ? `<sup class="fn"><a href="#fn-${c.person}">*</a></sup>` : "";
+    // A footnote marker after a name (Ethan Coen), linking to the note in How it works
+    const mark = c => data.footnotes[c.person] ? `<sup class="fn"><a href="#footnote">*</a></sup>` : "";
     // The shared charts call each film a "performance"; here it's a film
     const chartsHtml = c => PersonCharts.html(c, data).replace(">Points by performance<", ">Points by film<");
 
@@ -471,8 +470,6 @@
       const [y, m, day] = data.updated.split("-").map(Number);
       document.getElementById("updated").textContent = "Updated " +
         new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
-      document.getElementById("footnotes").innerHTML = Object.entries(data.footnotes).map(([p, t]) =>
-        `<span id="fn-${p}">* <b>${esc(data.people[p][0])}:</b> ${esc(t)}</span>`).join("<br>");
       buildAwards();
       recalc();
       openFromHash(startHash);
