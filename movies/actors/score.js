@@ -1,7 +1,7 @@
 // Acting career ratings from awards, recalculated for whichever awards count.
 // The same recipe as score.py in Sameer's Movies repo (rules in its MODEL_PLAN.md):
 //   1. Every nomination earns points by tier; a win adds a bonus. Supporting
-//      roles get 80% of the lead value.
+//      roles get two-thirds of the lead value.
 //   2. A performance (one person in one film) counts its best honor in full,
 //      the next x0.75, the next x0.75^2 ...
 //   3. Era fix: each performance as a share of the best season possible that
