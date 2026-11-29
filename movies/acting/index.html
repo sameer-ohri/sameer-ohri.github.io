@@ -327,7 +327,7 @@
       for (const c of rows) {
         const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
         html += `<tr><td class="rk">${c.rank}</td>
-          <td class="name">${esc(c.name)}<div class="sub">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})<br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
+          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
@@ -361,7 +361,29 @@
       // Only the list depends on gender; everyone's points are the same either way
       lists.innerHTML = who === "both" ? table(careers, who)
         : table(careers.filter(c => c.gender === WHO[who]), who);
+      fitBestLines();
     }
+
+    // Narrow view: a "Best:" line that would break onto two lines gets a smaller
+    // font, half a pixel at a time, down to 9px. Lines that fit keep the normal size.
+    const LINE_FONT = 12, MIN_FONT = 9;
+    function lineCount(el) {
+      return new Set([...el.getClientRects()].map(r => Math.round(r.top))).size;
+    }
+    function fitBestLines() {
+      for (const line of document.querySelectorAll("#lists .best-line")) {
+        line.style.fontSize = "";
+        if (!line.offsetParent) continue;  // wide view: the line isn't shown
+        let size = LINE_FONT;
+        while (lineCount(line) > 1 && size > MIN_FONT) {
+          size -= 0.5;
+          line.style.fontSize = size + "px";
+        }
+      }
+    }
+    // Phone turned sideways or window resized: fit again
+    let fitTimer;
+    addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBestLines, 150); });
 
     document.getElementById("lists").addEventListener("click", e => {
       const th = e.target.closest("th.sort");
