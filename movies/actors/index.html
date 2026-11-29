@@ -116,13 +116,10 @@
     }
 
     /* Page links under the table */
-    .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 0; }
-    .pager button { font: inherit; font-size: 14px; min-width: 34px; padding: 6px 8px; color: #002868;
-      background: #fff; border: 1px solid #cfd5de; border-radius: 6px; cursor: pointer; }
-    .pager button[aria-current=page] { background: #002868; color: #fff; border-color: #002868; font-weight: 600; }
-    .pager button:disabled { color: #bbb; cursor: default; }
-    .pager .gap { color: #888; padding: 0 2px; }
-    .page-count { font-size: 12px; color: #666; text-align: center; margin: 6px 0 0; }
+    /* Under the table: Show [50] of 2,007 */
+    .show-count { font-size: 14px; color: #555; text-align: center; margin: 12px 0 0; white-space: nowrap; }
+    .show-count select { font: inherit; font-size: 14px; padding: 4px 6px; margin: 0 4px; color: #111;
+      border: 1px solid #cfd5de; border-radius: 6px; background: #fff; }
     .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
 
     .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
@@ -153,8 +150,6 @@
       label { font-size: 15px; }
       .filter-list label { padding: 8px 14px; }
       .filter-list .award-item { padding-left: 40px; }
-      .pager { gap: 3px; }
-      .pager button { min-width: 30px; padding: 6px 4px; }
     }
     /* iPhone SE and smaller: both button groups still fit on one line */
     @media (max-width: 360px) {
@@ -209,7 +204,7 @@
   <script src="charts.js?v=2026-11-29c"></script>
   <script>
     const DATA_URL = "data/honors.json";
-    const PAGE_SIZE = 100;
+    const SHOW = [50, 100, 200, 500, Infinity];  // the Show dropdown (Infinity = All)
     // Award names on the page and their short codes for the address (?awards=)
     const AWARDS = {
       "Oscars": ["Oscars", "oscars"], "SAG": ["SAG", "sag"], "BAFTA": ["BAFTA", "bafta"],
@@ -223,7 +218,7 @@
     const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
 
     let data, prep, careers = [], sortKey = "score";
-    let page = 1;  // page of the list shown (back to 1 whenever the list changes)
+    let limit = 50;  // how many rows the list shows (the Show dropdown under it)
     const WHO = { actors: "M", actresses: "F" };  // the address's ?show= and the gender it keeps
     let who = "both";
     let openPerson = null;  // the person whose row is open (one at a time), or null
@@ -321,7 +316,6 @@
     function recalc() {
       const sel = selected();
       careers = sel.some(Boolean) ? rateCareers(prep, sel) : [];
-      page = 1;
       updateAddress();
       render();
     }
@@ -332,9 +326,7 @@
       const query = document.getElementById("search").value.trim().toLowerCase();
       const sorted = sortedList(list);
       const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
-      const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-      page = Math.min(page, pages);
-      const rows = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      const rows = matches.slice(0, limit);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
       const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
@@ -352,19 +344,9 @@
         if (open) html += `<tr class="detail"><td colspan="7">${PersonCharts.html(c, data)}</td></tr>`;
       }
       html += "</tbody></table></div>";
-      if (pages > 1) {
-        html += `<div class="pager"><button data-page="${page - 1}" ${page === 1 ? "disabled" : ""} aria-label="Previous page">&lsaquo;</button>`;
-        let last = 0;
-        for (let n = 1; n <= pages; n++) {
-          // First, last, and the two either side of this page (one on small phones); dots for the rest
-          if (n !== 1 && n !== pages && Math.abs(n - page) > (innerWidth < 420 ? 1 : 2)) continue;
-          if (n - last > 1) html += `<span class="gap">&hellip;</span>`;
-          html += `<button data-page="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`;
-          last = n;
-        }
-        html += `<button data-page="${page + 1}" ${page === pages ? "disabled" : ""} aria-label="Next page">&rsaquo;</button></div>`;
-        const first = (page - 1) * PAGE_SIZE + 1;
-        html += `<p class="page-count">${first.toLocaleString()}&ndash;${(first + rows.length - 1).toLocaleString()} of ${matches.length.toLocaleString()}</p>`;
+      if (matches.length > SHOW[0]) {
+        const opts = SHOW.map(n => `<option value="${n}"${n === limit ? " selected" : ""}>${n === Infinity ? "All" : n}</option>`).join("");
+        html += `<p class="show-count"><label>Show<select id="show-n" aria-label="How many to show">${opts}</select></label>of ${matches.length.toLocaleString()}</p>`;
       }
       return html;
     }
@@ -388,14 +370,14 @@
       render();
     }
 
-    // "#name" in the address: open that row, on the page it's on
+    // "#name" in the address: open that row (showing more rows if it's further down)
     function openFromHash(hash = location.hash) {
       const person = bySlug.get(decodeURIComponent(hash.slice(1)).toLowerCase());
       if (person === undefined || !careers.some(c => c.person === person)) return;
       if (who !== "both" && !shown().some(c => c.person === person)) { who = "both"; syncWho(); }
       document.getElementById("search").value = "";
       const i = sortedList(shown()).findIndex(c => c.person === person);
-      page = Math.floor(i / PAGE_SIZE) + 1;
+      if (i >= limit) limit = SHOW.find(n => n > i);
       openPerson = person;
       updateAddress();
       render();
@@ -441,24 +423,19 @@
     document.getElementById("lists").addEventListener("click", e => {
       const th = e.target.closest("th.sort");
       if (th) { setSort(th.dataset.sort); return; }
-      const btn = e.target.closest(".pager button");
-      if (btn && !btn.disabled) {
-        page = Number(btn.dataset.page);
-        render();
-        // Back to the top of the table for the new page
-        const top = document.getElementById("lists").getBoundingClientRect().top + scrollY - 8;
-        if (scrollY > top) scrollTo({ top });
-        return;
-      }
       const col = e.target.closest(".year-col");
       if (col) return;  // a year bar: its tip (charts.js)
       const row = e.target.closest("tr.person");
       if (row) toggle(Number(row.dataset.person));
     });
-    document.getElementById("search").addEventListener("input", () => { page = 1; render(); });
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("lists").addEventListener("change", e => {
+      if (e.target.id !== "show-n") return;
+      limit = Number(e.target.value);
+      render();
+    });
     function setSort(k) {
       sortKey = k;
-      page = 1;
       document.querySelectorAll("#measure button").forEach(b =>
         b.setAttribute("aria-pressed", b.dataset.sort === sortKey));
       render();
@@ -475,7 +452,6 @@
       const b = e.target.closest("button");
       if (!b || b.dataset.who === who) return;
       who = b.dataset.who;
-      page = 1;
       syncWho(); updateAddress(); render();
     });
 
