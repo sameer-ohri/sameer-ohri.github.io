@@ -100,8 +100,14 @@
     /* On phones, best performance and wins/honors go under the name */
     .sub { display: none; font-size: 12px; color: #666; margin-top: 2px; }
 
-    .more { display: block; margin: 10px auto 0; font: inherit; font-size: 14px; color: #002868;
-      background: #fff; border: 1px solid #cfd5de; border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+    /* Page links under the table */
+    .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 0; }
+    .pager button { font: inherit; font-size: 14px; min-width: 34px; padding: 6px 8px; color: #002868;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 6px; cursor: pointer; }
+    .pager button[aria-current=page] { background: #002868; color: #fff; border-color: #002868; font-weight: 600; }
+    .pager button:disabled { color: #bbb; cursor: default; }
+    .pager .gap { color: #888; padding: 0 2px; }
+    .page-count { font-size: 12px; color: #666; text-align: center; margin: 6px 0 0; }
     .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
 
     .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
@@ -122,6 +128,8 @@
       label { font-size: 15px; }
       .filter-list label { padding: 8px 14px; }
       .filter-list .award-item { padding-left: 40px; }
+      .pager { gap: 3px; }
+      .pager button { min-width: 30px; padding: 6px 4px; }
     }
   </style>
 </head>
@@ -174,7 +182,7 @@
   <script src="score.js"></script>
   <script>
     const DATA_URL = "data/honors.json";
-    const PAGE_SIZE = 50;
+    const PAGE_SIZE = 100;
     // Award names on the page and their short codes for the address (?awards=)
     const AWARDS = {
       "Oscars": ["Oscars", "oscars"], "SAG": ["SAG", "sag"], "BAFTA": ["BAFTA", "bafta"],
@@ -185,7 +193,7 @@
     const COLS = { score: "Career", peak: "Peak", prime: "Prime" };
 
     let data, prep, careers = [], sortKey = "score";
-    const shown = {};  // rows shown per list
+    let page = 1;  // page of the list shown (back to 1 whenever the list changes)
     const WHO = { actors: "M", actresses: "F" };  // the address's ?show= and the gender it keeps
     let who = "both";
 
@@ -278,7 +286,7 @@
     function recalc() {
       const sel = selected();
       careers = sel.some(Boolean) ? rateCareers(prep, sel) : [];
-      for (const k in shown) delete shown[k];
+      page = 1;
       updateAddress();
       render();
     }
@@ -289,8 +297,10 @@
       const query = document.getElementById("search").value.trim().toLowerCase();
       const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
       sorted.forEach((c, i) => { c.rank = i + 1; });
-      const rows = query ? sorted.filter(c => c.name.toLowerCase().includes(query))
-                         : sorted.slice(0, shown[key] || PAGE_SIZE);
+      const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
+      const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+      page = Math.min(page, pages);
+      const rows = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
       const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}${
         k === "peak" ? "<small>best 3</small>" : k === "prime" ? "<small>best 10 yrs</small>" : "<small>total</small>"}</th>`;
@@ -308,8 +318,20 @@
           <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
       }
       html += "</tbody></table></div>";
-      if (!query && rows.length < sorted.length)
-        html += `<button class="more" data-list="${key}">Show more (${sorted.length - rows.length} left)</button>`;
+      if (pages > 1) {
+        html += `<div class="pager"><button data-page="${page - 1}" ${page === 1 ? "disabled" : ""} aria-label="Previous page">&lsaquo;</button>`;
+        let last = 0;
+        for (let n = 1; n <= pages; n++) {
+          // First, last, and the two either side of this page (one on small phones); dots for the rest
+          if (n !== 1 && n !== pages && Math.abs(n - page) > (innerWidth < 420 ? 1 : 2)) continue;
+          if (n - last > 1) html += `<span class="gap">&hellip;</span>`;
+          html += `<button data-page="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`;
+          last = n;
+        }
+        html += `<button data-page="${page + 1}" ${page === pages ? "disabled" : ""} aria-label="Next page">&rsaquo;</button></div>`;
+        const first = (page - 1) * PAGE_SIZE + 1;
+        html += `<p class="page-count">${first.toLocaleString()}&ndash;${(first + rows.length - 1).toLocaleString()} of ${matches.length.toLocaleString()}</p>`;
+      }
       return html;
     }
 
@@ -326,15 +348,17 @@
 
     document.getElementById("lists").addEventListener("click", e => {
       const th = e.target.closest("th.sort");
-      if (th) { sortKey = th.dataset.sort; render(); return; }
-      const more = e.target.closest("button.more");
-      if (more) {
-        const k = more.dataset.list;
-        shown[k] = (shown[k] || PAGE_SIZE) + PAGE_SIZE * 2;
+      if (th) { sortKey = th.dataset.sort; page = 1; render(); return; }
+      const btn = e.target.closest(".pager button");
+      if (btn && !btn.disabled) {
+        page = Number(btn.dataset.page);
         render();
+        // Back to the top of the table for the new page
+        const top = document.getElementById("lists").getBoundingClientRect().top + scrollY - 8;
+        if (scrollY > top) scrollTo({ top });
       }
     });
-    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("search").addEventListener("input", () => { page = 1; render(); });
     function syncWho() {
       document.querySelectorAll("#who button").forEach(b =>
         b.setAttribute("aria-pressed", b.dataset.who === who));
@@ -343,6 +367,7 @@
       const b = e.target.closest("button");
       if (!b || b.dataset.who === who) return;
       who = b.dataset.who;
+      page = 1;
       syncWho(); updateAddress(); render();
     });
 
