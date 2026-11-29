@@ -129,6 +129,12 @@
     .chart-box { position: relative; height: 200px; min-width: 0; }
     .chart-box canvas { max-width: 100%; }
     .chart-empty { color: #666; font-size: 13px; margin: 0; }
+    /* A team's games under its chart: rank entering the game, date, opponent, result */
+    .sched-wrap { overflow-x: auto; margin-top: 14px; }
+    table.sched { width: 100%; font-size: 13px; border-collapse: collapse; }
+    table.sched th, table.sched td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #eef0f3; white-space: nowrap; }
+    table.sched th { background: #f2f4f7; color: #444; font-weight: 600; }
+    table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
 
     td.conf { color: #666; }
     /* A team with a phone name (data "short") carries both; phones show the short one. */
@@ -222,6 +228,8 @@
   <script>
     const DATA_URL = "data/rankings_latest.json";
     const HISTORY_URL = "data/points_history.json";
+    const SCHEDULE_URL = "data/schedule.json";
+    let SCHEDULE = null;      // each team's games since opening day, loaded on first click
     let HISTORY = null;       // each team's daily place from opening day, loaded on first click
     let openTeam = null;      // the team whose row is open, or null
     let teamChart = null;     // the Chart.js instance for the open row
@@ -329,7 +337,7 @@
           <td class="pr">${t.pr == null ? "" : t.pr.toFixed(1)}</td>
         </tr>`;
         const detail = open
-          ? `<tr class="detail"><td colspan="5"><div class="chart-box"><canvas id="team-chart" role="img" aria-label="${esc(t.team)} rank by day"></canvas></div></td></tr>`
+          ? `<tr class="detail"><td colspan="5"><div class="chart-box"><canvas id="team-chart" role="img" aria-label="${esc(t.team)} rank by day"></canvas></div><div id="team-schedule"></div></td></tr>`
           : "";
         return row + detail;
       }).join("");
@@ -356,6 +364,43 @@
     });
 
     // The history file loads the first time a row opens.
+    function loadSchedule() {
+      if (SCHEDULE) return Promise.resolve(SCHEDULE);
+      return fetch(SCHEDULE_URL, { cache: "no-cache" })
+        .then(r => r.json())
+        .then(s => { SCHEDULE = s; return s; });
+    }
+
+    // "2026-11-10" → "Nov. 10"
+    function shortDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+      return `${MONTHS[m - 1]} ${d}`;
+    }
+
+    // The open team's games, oldest first, under its chart.
+    function showTeamSchedule() {
+      const el = document.getElementById("team-schedule");
+      if (!el) return;
+      loadSchedule().then(s => {
+        const games = (s.teams[openTeam] || []);
+        if (!games.length) {
+          el.innerHTML = `<p class="chart-empty">No games yet.</p>`;
+          return;
+        }
+        el.innerHTML = `<div class="sched-wrap"><table class="sched">
+          <thead><tr><th>Rank</th><th>Date</th><th>Opponent</th><th>Result</th></tr></thead>
+          <tbody>${games.map(g => `<tr>
+            <td class="num">${g.rk ?? ""}</td>
+            <td>${esc(shortDate(g.d))}</td>
+            <td>${esc(g.opp)}</td>
+            <td>${esc(g.res)}</td>
+          </tr>`).join("")}</tbody></table></div>`;
+      }).catch(() => {
+        el.innerHTML = `<p class="chart-empty">Could not load the games.</p>`;
+      });
+    }
+
     function loadHistory() {
       if (HISTORY) return Promise.resolve(HISTORY);
       return fetch(HISTORY_URL, { cache: "no-cache" })
@@ -383,6 +428,7 @@
     // Draws the open team's rank by day. One y-axis per team, fitted to its own range.
     function showTeamChart() {
       const cv = document.getElementById("team-chart");
+      showTeamSchedule();
       if (!cv) return;
       loadHistory().then(h => {
         const box = cv.parentElement;
