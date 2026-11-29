@@ -15,4 +15,5 @@ Quick reminders:
   `~/Developer/Movies/README.md` first. Its `score.js` must match Movies' `score.py`
   (`export_site_data.py --check`). IMDb-derived numbers (film counts, IMDb IDs) are OK to
   publish there (Sameer, 2026-11-28: personal, non-commercial site); credit Wikipedia.
+  When `score.js` changes, bump the `?v=` on its script tag in `movies/acting/index.html`.
 - Commit only files you changed (never `.claude/`), then push without asking.

@@ -192,7 +192,8 @@
     </div>
   </div>
 
-  <script src="score.js"></script>
+  <!-- Change ?v= whenever score.js changes, so browsers don't keep the old copy -->
+  <script src="score.js?v=2026-11-28b"></script>
   <script>
     const DATA_URL = "data/honors.json";
     const PAGE_SIZE = 100;
@@ -421,7 +422,8 @@
       syncWho(); updateAddress(); render();
     });
 
-    fetch(DATA_URL).then(r => r.json()).then(d => {
+    // no-cache: always check for a newer data file (a refresh after each awards season)
+    fetch(DATA_URL, { cache: "no-cache" }).then(r => r.json()).then(d => {
       data = d;
       prep = prepareHonors(data);
       document.getElementById("span").textContent =
