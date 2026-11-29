@@ -164,7 +164,7 @@
   <div class="container">
     <div class="accent-bar"></div>
     <h1>Director Ratings</h1>
-    <p class="crosslink"><a href="#how">How It Works</a> · <a href="/">Home</a></p>
+    <p class="crosslink"><a href="#how">How It Works</a> · <a href="../actors/">Actors</a> · <a href="/">Home</a></p>
 
     <div class="filters">
       <div class="filter" id="filter">
@@ -332,7 +332,7 @@
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
-          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}${mark(c)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "film") + " directed" : ""}</div></td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}${mark(c)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "film") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
