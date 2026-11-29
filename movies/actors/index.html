@@ -106,7 +106,7 @@
 
     /* Click a name: the row opens to show that person's two charts */
     tbody tr.person { cursor: pointer; }
-    .caret { display: inline-block; width: 15px; color: #888; font-size: 14px; }
+    .caret { display: inline-block; width: 1.35em; color: #888; font-size: 0.8em; }
     tr.person.open .caret { color: #002868; }
     tr.person.open td { background: #eef3fa; }
     tr.detail td { padding: 14px 12px 16px; text-align: left; background: #fbfcfe; cursor: default; }
@@ -341,7 +341,7 @@
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
-          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
