@@ -94,8 +94,11 @@
     td.main { font-weight: 600; color: #002868; }
     td .yrs { display: block; font-size: 11px; color: #777; }
     tr:hover td { background: #f7fafd; }
-    /* Under each name: best performance, then wins / nominations */
-    .sub { font-size: 12px; color: #666; margin-top: 2px; line-height: 1.4; }
+    td.best { text-align: left; color: #333; }
+    td.best .yr, td.wh { color: #666; }
+    td.wh { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    /* Narrow screens: best performance and wins / noms go under the name instead */
+    .sub { display: none; font-size: 12px; color: #666; margin-top: 2px; line-height: 1.4; }
 
     /* Page links under the table */
     .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 0; }
@@ -120,6 +123,8 @@
       body { padding: 14px 10px 24px; }
       .accent-bar { margin-bottom: 12px; }
       th, td { padding: 9px 4px; font-size: 14px; }
+      th.col-best, td.best, th.col-wh, td.wh { display: none; }
+      .sub { display: block; }
       label { font-size: 15px; }
       .filter-list label { padding: 8px 14px; }
       .filter-list .award-item { padding-left: 40px; }
@@ -298,14 +303,17 @@
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
       const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
-        ${th("score")}${th("peak")}${th("prime")}</tr></thead><tbody>`;
+        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
+        <th class="col-wh">Wins<small>of honors</small></th></tr></thead><tbody>`;
       for (const c of rows) {
         const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
         html += `<tr><td class="rk">${c.rank}</td>
           <td class="name">${esc(c.name)}<div class="sub">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})<br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
           <td class="num${sortKey === "score" ? " main" : ""}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : ""}">${fmt(c.peak)}</td>
-          <td class="num${sortKey === "prime" ? " main" : ""}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td></tr>`;
+          <td class="num${sortKey === "prime" ? " main" : ""}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
+          <td class="best"><i>${esc(c.bestFilm)}</i> <span class="yr">(${c.bestYear})</span></td>
+          <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
       }
       html += "</tbody></table></div>";
       if (pages > 1) {
