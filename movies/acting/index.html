@@ -90,6 +90,7 @@
     th:last-child { border-top-right-radius: 10px; }
     th.sort { cursor: pointer; user-select: none; }
     th.active::after { content: " \25BC"; font-size: 10px; }
+    th small.narrow-only { display: none; }
     th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
     td.rk { color: #666; }
     td.name { text-align: left; }
@@ -130,6 +131,7 @@
       /* One number column: the one picked with Total / Peak / Prime */
       #measure { display: inline-flex; }
       th.off, td.off { display: none; }
+      th small.narrow-only { display: block; }
       .seg button { padding: 8px 8px; }
       .sub { display: block; }
       label { font-size: 15px; }
@@ -180,9 +182,8 @@
       <p>A performance counts its best honor in full. Each ensuing award counts less and less.
         Eras are adjusted for by grading each performance against the highest possible score that year (a sweep of all awards).</p>
       <p><b>Career</b> adds up every performance. <b>Peak</b> is the best 3 performances.
-        <b>Prime</b> is the best 10-year stretch. Years are film release years
-        (the ceremony is the following year).</p>
-      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA), film years
+        <b>Prime</b> is the best 10-year stretch.</p>
+      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
         <span id="span"></span>.
         <span id="updated"></span></p>
     </div>
@@ -316,7 +317,8 @@
       page = Math.min(page, pages);
       const rows = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
-      const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}${
+        k === "peak" ? '<small class="narrow-only">Best 3</small>' : ""}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
         <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
