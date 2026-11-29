@@ -92,7 +92,7 @@
     th.sort { cursor: pointer; user-select: none; }
     th.active::after { content: " \25BC"; font-size: 10px; }
     th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
-    td.rk { color: #666; }
+    td.rk { color: #666; white-space: nowrap; }
     td.name { text-align: left; font-weight: 500; }
     td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     td.main { font-weight: 600; color: #002868; }
@@ -334,7 +334,7 @@
         <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
       for (const c of rows) {
         const open = c.person === openPerson;
-        html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.rank}</td>
+        html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
           <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9662;" : "&#9656;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
@@ -353,7 +353,13 @@
 
     function sortedList(list) {
       const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
-      sorted.forEach((c, i) => { c.rank = i + 1; });
+      // Ties (equal before rounding, allowing for float noise) share a rank,
+      // shown as "t5, t5, 7"
+      const same = (a, b) => Math.abs(a[sortKey] - b[sortKey]) < 1e-9;
+      sorted.forEach((c, i) => { c.rank = i && same(c, sorted[i - 1]) ? sorted[i - 1].rank : i + 1; });
+      sorted.forEach((c, i) => {
+        c.tied = (i > 0 && same(c, sorted[i - 1])) || (i < sorted.length - 1 && same(c, sorted[i + 1]));
+      });
       return sorted;
     }
     function shown() { return who === "both" ? careers : careers.filter(c => c.gender === WHO[who]); }
