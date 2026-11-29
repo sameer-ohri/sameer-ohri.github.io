@@ -25,4 +25,6 @@ Quick reminders:
   (its own `data/honors.json`) and loads `../actors/score.js`, `../actors/charts.js` and
   `../actors/charts.css`: when those change, bump `?v=` in `movies/directors/index.html` too, and
   rerun `export_director_site.py --check` after any `score.js` change.
+  `movies/directors/peak-vs-career/` also loads `../../actors/scatter.js` + `scatter.css`
+  (bump its `?v=` too); it supplies a hidden `#who`, since directors have no gender buttons.
 - Commit only files you changed (never `.claude/`), then push without asking.

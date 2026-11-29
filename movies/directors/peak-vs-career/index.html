@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Directors: Peak vs. Career</title>
+  <meta name="description" content="Directing careers rated by film awards: each director's peak (best three films) against their career total." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Directors: Peak vs. Career" />
+  <meta property="og:description" content="Directing careers rated by film awards: each director's peak (best three films) against their career total." />
+  <meta property="og:image" content="https://sameerohri.com/movies/directors/peak-vs-career/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/movies/directors/peak-vs-career/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../../actors/charts.css?v=2026-11-29c" />
+  <link rel="stylesheet" href="../../actors/scatter.css?v=2026-11-29a" />
+  <style>
+    /* One list, one color (the shared code colors directors as "O") */
+    .dot.O { fill: var(--actors); }
+    .person .footnote { font-size: 12px; color: #555; margin: 12px 0 0; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h1>Directors: Peak vs. Career</h1>
+    <p class="crosslink"><a href="../">Ratings</a> · <a href="/">Home</a></p>
+
+    <div class="controls">
+      <!-- The shared scatter code expects Actors / Actresses / Both buttons; directors have none -->
+      <div id="who" hidden></div>
+      <button type="button" class="toggle" id="everyone" aria-pressed="false">Show everyone</button>
+    </div>
+
+    <div class="chart-wrap" id="wrap">
+      <svg id="chart" role="img" aria-label="Scatter plot: peak across, career total up"></svg>
+      <div class="dot-tip" id="tip" hidden></div>
+    </div>
+
+    <div class="person" id="person" hidden></div>
+
+    <div class="notes">
+      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years from IMDb.
+        <span id="updated"></span></p>
+    </div>
+  </div>
+
+  <!-- Change ?v= whenever score.js, charts.js, charts.css, scatter.js or scatter.css changes, so browsers don't keep the old copy -->
+  <script src="../../actors/score.js?v=2026-11-29f"></script>
+  <script src="../../actors/charts.js?v=2026-11-29c"></script>
+  <script src="../../actors/scatter.js?v=2026-11-29b"></script>
+  <script>
+    // The shared charts call each film a "performance"; here it's a film.
+    // A director with a footnote (Ethan Coen) gets it under the charts.
+    const sharedCharts = PersonCharts.html;
+    PersonCharts.html = (c, data) => {
+      const note = data.footnotes && data.footnotes[c.person];
+      const esc = s => String(s).replace(/[&<>"']/g, ch =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+      return sharedCharts(c, data).replace(">Points by performance<", ">Points by film<")
+        + (note ? `<p class="footnote">* ${esc(note)}</p>` : "");
+    };
+    scatterPage({ key: "peak", label: "Peak (best three films)", tip: c => `Peak ${c.peak.toFixed(1)}` });
+  </script>
+</body>
+</html>
