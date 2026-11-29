@@ -37,6 +37,7 @@ function rateCareers(prep, selected) {
     yearMaxCache.set(mask, tot);
     return tot;
   }
+  const lastYear = data.first_year + data.years.length - 1;
   let selMask = 0;
   selected.forEach((on, o) => { if (on) selMask |= 1 << o; });
 
@@ -87,6 +88,9 @@ function rateCareers(prep, selected) {
       for (const y of yrs) if (y >= y0 && y < y0 + data.prime_years) tot += yearTot.get(y);
       if (tot > prime) { prime = tot; primeStart = y0; }
     }
+    // A stretch that would run past the latest film year slides back to end
+    // there (same total: those later years have no films yet).
+    primeStart = Math.min(primeStart, lastYear - data.prime_years + 1);
     const [name, gender, films] = data.people[person];
     careers.push({
       person, name, gender, films, score, peak, prime,
