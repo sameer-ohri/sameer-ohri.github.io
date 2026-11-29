@@ -363,17 +363,21 @@
         .then(h => { HISTORY = h; return h; });
     }
 
-    // The rank axis spans at least 10 places (ranks lo to hi), centred on the team's own range
-    // and kept within 1 to 365.
+    // Rank axis. A team that stays inside ranks 1 to 10, 1 to 15 or 1 to 20 gets that band.
+    // Beyond 20, the axis runs from a multiple of 5 to a multiple of 5 around the team's
+    // range, and spans at least 10 places (never past 365).
     function axisRange(ranks) {
       const vals = ranks.filter(v => v != null);
-      let lo = Math.min(...vals), hi = Math.max(...vals);
-      if (hi - lo < 9) {
-        lo = Math.max(1, lo - Math.floor((9 - (hi - lo)) / 2));
-        hi = lo + 9;
-        if (hi > 365) { hi = 365; lo = Math.max(1, hi - 9); }
+      const lo0 = Math.min(...vals), hi0 = Math.max(...vals);
+      for (const top of [10, 15, 20]) {
+        if (hi0 <= top) return { lo: 1, hi: top };
       }
-      return { lo, hi };
+      let lo = Math.floor(lo0 / 5) * 5, hi = Math.ceil(hi0 / 5) * 5;
+      if (hi - lo < 10) {
+        if (lo >= 5) lo -= 5; else hi += 5;
+      }
+      if (hi > 365) { hi = 365; lo = Math.max(1, hi - 10); }
+      return { lo: Math.max(1, lo), hi };
     }
 
     // Draws the open team's rank by day. One y-axis per team, fitted to its own range.
