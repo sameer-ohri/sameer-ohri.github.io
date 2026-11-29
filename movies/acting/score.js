@@ -87,9 +87,9 @@ function rateCareers(prep, selected) {
       for (const y of yrs) if (y >= y0 && y < y0 + data.prime_years) tot += yearTot.get(y);
       if (tot > prime) { prime = tot; primeStart = y0; }
     }
-    const [name, gender] = data.people[person];
+    const [name, gender, films] = data.people[person];
     careers.push({
-      person, name, gender, score, peak, prime,
+      person, name, gender, films, score, peak, prime,
       primeYears: `${primeStart}-${primeStart + data.prime_years - 1}`,
       bestFilm: best.film, bestYear: best.year, best: best.score,
       performances: ps.length, honors, wins, yearTotals: yearTot,
