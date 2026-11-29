@@ -122,6 +122,13 @@
       th, td { padding: 10px 10px; }
     }
 
+    /* Wide view: Actors / Actresses / Both first, then the awards filter, then the search box */
+    @media (min-width: 601px) {
+      .filters .segs { order: 1; }
+      .filters .filter { order: 2; }
+      .filters .search { order: 3; }
+    }
+
     @media (max-width: 600px) {
       body { padding: 14px 10px 24px; }
       .accent-bar { margin-bottom: 12px; }
