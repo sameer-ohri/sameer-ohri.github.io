@@ -133,7 +133,8 @@
     .sched-wrap { overflow-x: auto; margin-top: 14px; }
     table.sched { width: 100%; font-size: 13px; border-collapse: collapse; }
     table.sched th, table.sched td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #eef0f3; white-space: nowrap; }
-    table.sched th { background: #f2f4f7; color: #444; font-weight: 600; }
+    /* The page's table header rule (sticky, for the main table) would pin this header to the bottom */
+    table.sched th { background: #f2f4f7; color: #444; font-weight: 600; position: static; cursor: default; user-select: auto; z-index: auto; }
     table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
 
     td.conf { color: #666; }
