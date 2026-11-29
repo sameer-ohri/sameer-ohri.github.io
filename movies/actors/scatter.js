@@ -41,8 +41,11 @@ function scatterPage(X) {
     const m = { top: 10, right: 12, bottom: 40, left: 44 };
     const iw = W - m.left - m.right, ih = H - m.top - m.bottom;
     // Axes start at zero, so distances read honestly; a little headroom at the top
-    const xMax = Math.max(...list.map(c => c[X.key])) * 1.04;
-    const yMax = Math.max(...list.map(c => c.score)) * 1.04;
+    // One scale for Actors, Actresses, Both and Show everyone (Sameer,
+    // 2026-11-29), so dots don't move when the buttons change: fitted to
+    // everyone. Career's top is the actresses' (Streep).
+    const xMax = Math.max(...careers.map(c => c[X.key])) * 1.04;
+    const yMax = Math.max(...careers.map(c => c.score)) * 1.04;
     const sx = v => m.left + v / xMax * iw, sy = v => m.top + ih - v / yMax * ih;
 
     let g = `<g class="grid">`, ax = `<g class="axis">`;
