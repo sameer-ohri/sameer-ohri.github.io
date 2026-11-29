@@ -241,9 +241,11 @@
       for (const tier of [1, 2, 3, 4]) {
         const [nom, bonus] = data.points[tier];
         html += `<label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier} <span class="pts">(lead win ${nom + bonus})</span></label>`;
-        data.orgs.forEach((org, o) => {
-          if (data.tiers[o] !== tier) return;
-          const [label, code] = AWARDS[org];
+        // Awards within a tier in alphabetical order, by the name shown.
+        const inTier = data.orgs.map((org, o) => o).filter(o => data.tiers[o] === tier)
+          .sort((a, b) => AWARDS[data.orgs[a]][0].localeCompare(AWARDS[data.orgs[b]][0]));
+        inTier.forEach(o => {
+          const [label, code] = AWARDS[data.orgs[o]];
           const on = !want || want.includes(code);
           html += `<label class="award-item"><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
         });
