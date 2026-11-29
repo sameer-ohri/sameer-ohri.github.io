@@ -116,14 +116,6 @@
     .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
     .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
     .notes p { margin: 0 0 10px; }
-    /* Points table in How it works */
-    table.points { width: auto; font-size: 13px; margin: -4px 0 10px; background: #fff;
-      border: 1px solid #e3e6eb; border-radius: 8px; border-collapse: separate; border-spacing: 0; }
-    table.points th { position: static; cursor: default; font-size: 13px; padding: 6px 10px; }
-    table.points td { font-size: 13px; padding: 6px 10px; white-space: nowrap; }
-    table.points .aw { text-align: left; }
-    table.points tbody tr:last-child td { border-bottom: none; }
-    table.points tr:hover td { background: none; }
 
     @media (min-width: 768px) {
       table { font-size: 15px; }
@@ -145,7 +137,6 @@
       .filter-list .award-item { padding-left: 40px; }
       .pager { gap: 3px; }
       .pager button { min-width: 30px; padding: 6px 4px; }
-      table.points th, table.points td { font-size: 12px; padding: 6px 6px; }
     }
     /* iPhone SE and smaller: both button groups still fit on one line */
     @media (max-width: 360px) {
@@ -180,18 +171,13 @@
 
     <div class="notes" id="how">
       <h3>How it works</h3>
-      <p><b>Points</b></p>
-      <table class="points">
-        <thead><tr><th>Tier</th><th class="aw">Awards</th><th>Nom</th><th>Win</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td class="aw">Oscars</td><td>5</td><td>+5</td></tr>
-          <tr><td>2</td><td class="aw">SAG, BAFTA, Globes, Critics&rsquo; Choice</td><td>3</td><td>+3</td></tr>
-          <tr><td>3</td><td class="aw">NY, LA, National Society critics</td><td>2</td><td>+2</td></tr>
-          <tr><td>4</td><td class="aw">Spirit, Gotham</td><td>1</td><td>+1</td></tr>
-        </tbody>
-      </table>
-      <p>A win adds its points on top of the nomination&rsquo;s. Supporting roles get 60%.
-        The critics name winners only, plus LA&rsquo;s occasional runner-up.</p>
+      <p><b>Points</b><br>
+        Tier 1 (Oscars): 5 points for a nomination, 5 more for a win<br>
+        Tier 2 (SAG, BAFTA, Globes, Critics&rsquo; Choice): 3 points for a nomination, 3 more for a win<br>
+        Tier 3 (New York, LA and National Society critics): 2 points for a nomination, 2 more for a win
+        (the critics name winners only, plus LA&rsquo;s occasional runner-up)<br>
+        Tier 4 (Spirit, Gotham): 1 point for a nomination, 1 more for a win<br>
+        Supporting roles get 60% of these points.</p>
       <p><b>Diminishing returns.</b> A performance (one person in one film) counts its best honor in full,
         the next at 0.75&times;, the next at 0.75&times; that, and so on. Sweeping the season still counts a lot,
         but awards that mostly echo each other don&rsquo;t count as separate opinions.</p>
