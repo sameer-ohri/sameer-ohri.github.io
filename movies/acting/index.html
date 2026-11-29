@@ -36,24 +36,33 @@
     .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
     .crosslink a, .notes a { color: #002868; }
 
-    /* Which awards count */
-    .panel {
-      background: #fff;
-      border: 1px solid #e3e6eb;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin: 0 0 12px;
-    }
-    .tier { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
-      padding: 7px 0; border-bottom: 1px solid #eef0f3; }
-    .tier:last-of-type { border-bottom: none; }
-    .tier-name { font-weight: 600; min-width: 74px; }
-    label { font-size: 14px; white-space: nowrap; cursor: pointer; }
-    input[type=checkbox] { accent-color: #002868; margin: 0 4px 0 0; vertical-align: -1px; }
-    .tier-points { font-size: 12px; color: #888; white-space: nowrap; }
-
+    /* Controls: awards filter, name search, split */
     .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
-    .filters .search { flex-basis: 200px; }
+    .filters .search { flex-basis: 180px; }
+    label { font-size: 14px; white-space: nowrap; cursor: pointer; }
+    input[type=checkbox] { accent-color: #002868; margin: 0 6px 0 0; vertical-align: -1px; }
+
+    /* Awards filter: a button that opens a list, like a pivot-table filter */
+    .filter { position: relative; }
+    .filter-btn {
+      font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid #cfd5de;
+      border-radius: 8px; background: #fff; color: #111; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn::after { content: " \25BE"; color: #666; }
+    .filter-btn b { font-weight: 600; color: #002868; }
+    .filter-list {
+      position: absolute; top: calc(100% + 4px); left: 0; z-index: 5;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); padding: 6px 0; min-width: 240px;
+    }
+    .filter-list[hidden] { display: none; }
+    .filter-list label { display: block; padding: 5px 14px; }
+    .filter-list label:hover { background: #f2f4f7; }
+    .filter-list .all { border-bottom: 1px solid #eef0f3; margin-bottom: 4px; padding-bottom: 8px; }
+    .filter-list .tier-name { font-weight: 600; }
+    .filter-list .award-item { padding-left: 38px; }
+    .filter-list .pts { font-size: 12px; color: #888; font-weight: 400; }
+
     .search {
       font: inherit; font-size: 15px; flex: 1 1 0; min-width: 0;
       padding: 8px 12px; border: 1px solid #cfd5de; border-radius: 8px; background: #fff;
@@ -105,10 +114,9 @@
       th, td { padding: 9px 4px; font-size: 14px; }
       th.col-best, td.best, th.col-wh, td.wh { display: none; }
       .sub { display: block; }
-      .tier-name { min-width: 0; width: 100%; }
-      .tier { gap: 6px 14px; }
       label { font-size: 15px; }
-      .tier-points { display: none; }
+      .filter-list label { padding: 8px 14px; }
+      .filter-list .award-item { padding-left: 40px; }
     }
   </style>
 </head>
@@ -119,9 +127,11 @@
     <p class="subtitle">Each performance scored out of 10, a perfect awards season for its year.<br>Pick which awards count and the rankings recalculate.</p>
     <p class="crosslink"><a href="#how">How it works</a> · <a href="/">Home</a></p>
 
-    <div class="panel" id="awards"></div>
-
     <div class="filters">
+      <div class="filter" id="filter">
+        <button class="filter-btn" id="filter-btn" type="button" aria-haspopup="true" aria-expanded="false">Awards: <b id="filter-label">All</b></button>
+        <div class="filter-list" id="awards" hidden></div>
+      </div>
       <input class="search" id="search" type="search" placeholder="Find a name" aria-label="Find a name" />
       <label><input type="checkbox" id="split" />Split actors and actresses</label>
     </div>
@@ -174,42 +184,70 @@
     function selected() { return boxes().map(b => b.checked); }
 
     function buildAwards() {
-      const panel = document.getElementById("awards");
+      const list = document.getElementById("awards");
       const params = new URLSearchParams(location.search);
       const want = params.get("awards") ? params.get("awards").split(",") : null;
-      let html = "";
+      let html = `<label class="all"><input type="checkbox" id="allbox" />Select all</label>`;
       for (const tier of [1, 2, 3, 4]) {
         const [nom, bonus] = data.points[tier];
-        html += `<div class="tier"><label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier}</label>`;
+        html += `<label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier} <span class="pts">(lead win ${nom + bonus})</span></label>`;
         data.orgs.forEach((org, o) => {
           if (data.tiers[o] !== tier) return;
           const [label, code] = AWARDS[org];
           const on = !want || want.includes(code);
-          html += `<label><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
+          html += `<label class="award-item"><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
         });
-        html += `<span class="tier-points">lead nom. ${nom}, win ${nom + bonus}</span></div>`;
       }
-      panel.innerHTML = html;
+      list.innerHTML = html;
       document.getElementById("split").checked = params.get("split") === "1";
-      syncTierBoxes();
-      panel.addEventListener("change", e => {
+      syncBoxes();
+      list.addEventListener("change", e => {
+        if (e.target.id === "allbox") boxes().forEach(b => { b.checked = e.target.checked; });
         if (e.target.classList.contains("tierbox")) {
           const t = e.target.dataset.tier;
           boxes().filter(b => b.dataset.tier === t).forEach(b => { b.checked = e.target.checked; });
         }
-        syncTierBoxes();
+        syncBoxes();
         recalc();
       });
+
+      // Open and close the list; a click anywhere else or Escape closes it
+      const btn = document.getElementById("filter-btn");
+      const setOpen = open => { list.hidden = !open; btn.setAttribute("aria-expanded", open); };
+      btn.addEventListener("click", () => setOpen(list.hidden));
+      document.addEventListener("click", e => {
+        if (!document.getElementById("filter").contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
     }
 
-    // A tier's own box: checked if all its awards are, a dash if some are
-    function syncTierBoxes() {
-      document.querySelectorAll("input.tierbox").forEach(tb => {
-        const mine = boxes().filter(b => b.dataset.tier === tb.dataset.tier);
+    // Select all and each tier: checked if all their awards are, a dash if some are.
+    // The button sums up the choice.
+    function syncBoxes() {
+      const mark = (box, mine) => {
         const n = mine.filter(b => b.checked).length;
-        tb.checked = n === mine.length;
-        tb.indeterminate = n > 0 && n < mine.length;
-      });
+        box.checked = n === mine.length;
+        box.indeterminate = n > 0 && n < mine.length;
+      };
+      document.querySelectorAll("input.tierbox").forEach(tb =>
+        mark(tb, boxes().filter(b => b.dataset.tier === tb.dataset.tier)));
+      mark(document.getElementById("allbox"), boxes());
+      document.getElementById("filter-label").textContent = summary();
+    }
+
+    function summary() {
+      const on = boxes().filter(b => b.checked);
+      if (on.length === boxes().length) return "All";
+      if (!on.length) return "None";
+      // Whole tiers only: "Tiers 1-2", "Tier 1"
+      const tiers = [1, 2, 3, 4].filter(t => boxes().some(b => b.dataset.tier == t && b.checked));
+      const whole = tiers.every(t => boxes().every(b => b.dataset.tier != t || b.checked));
+      if (on.length === 1) return AWARDS[data.orgs[on[0].dataset.org]][0] + " only";
+      if (whole && tiers.length === 1) return `Tier ${tiers[0]}`;
+      if (whole && tiers[tiers.length - 1] - tiers[0] === tiers.length - 1)
+        return `Tiers ${tiers[0]}–${tiers[tiers.length - 1]}`;
+      if (whole) return `Tiers ${tiers.join(", ")}`;
+      return `${on.length} of ${boxes().length}`;
     }
 
     // The address follows the settings, so a link opens the same list
