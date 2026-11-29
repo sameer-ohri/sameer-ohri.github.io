@@ -396,7 +396,11 @@
               tooltip: { callbacks: { label: c => "Rank " + c.parsed.y } },
             },
             scales: {
-              y: { reverse: true, title: { display: true, text: "Rank" }, ticks: { precision: 0 } },
+              y: {
+                reverse: true,
+                title: { display: true, text: "Rank" },
+                ticks: { stepSize: 1, callback: v => (Number.isInteger(v) ? v : "") },
+              },
               x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }, grid: { display: false } },
             },
           },
