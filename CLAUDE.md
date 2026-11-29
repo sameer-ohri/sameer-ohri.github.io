@@ -10,4 +10,9 @@ Quick reminders:
 - Test layouts at phone width; Sameer uses Firefox on Mac and iPhone.
 - Data files under `ncaam/*/data/` are written and pushed by the NCAAM pipeline; don't edit
   them by hand.
+- `movies/acting/` (acting careers rated by awards) is fed by the private Movies repo:
+  `~/Developer/Movies/export_site_data.py` writes `movies/acting/data/honors.json`; read
+  `~/Developer/Movies/README.md` first. Its `score.js` must match Movies' `score.py`
+  (`export_site_data.py --check`). Publish only Wikipedia-derived data there: no IMDb film
+  counts, points per film or IMDb IDs.
 - Commit only files you changed (never `.claude/`), then push without asking.

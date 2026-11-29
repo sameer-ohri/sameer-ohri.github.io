@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Acting Careers, Rated by Awards</title>
+  <meta name="description" content="Acting careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Acting Careers, Rated by Awards" />
+  <meta property="og:description" content="Acting careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:image" content="https://sameerohri.com/movies/acting/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/movies/acting/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px 32px;
+      background: #f7f8fa;
+      color: #111;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+    @media (min-width: 768px) { .container { max-width: 860px; } }
+
+    .accent-bar { height: 5px; background: #002868; border-radius: 3px; margin-bottom: 20px; }
+
+    h1 { font-size: clamp(18px, calc(6.2vw - 3px), 22px); font-weight: 600; margin: 0 0 4px;
+      letter-spacing: -0.3px; text-align: center; text-wrap: balance; }
+    .subtitle { font-size: 13px; color: #666; margin: 0 0 12px; text-align: center; line-height: 1.4; }
+    .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
+    .crosslink a, .notes a { color: #002868; }
+
+    /* Which awards count */
+    .panel {
+      background: #fff;
+      border: 1px solid #e3e6eb;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0 0 12px;
+    }
+    .tier { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+      padding: 7px 0; border-bottom: 1px solid #eef0f3; }
+    .tier:last-of-type { border-bottom: none; }
+    .tier-name { font-weight: 600; min-width: 74px; }
+    label { font-size: 14px; white-space: nowrap; cursor: pointer; }
+    input[type=checkbox] { accent-color: #002868; margin: 0 4px 0 0; vertical-align: -1px; }
+    .tier-points { font-size: 12px; color: #888; white-space: nowrap; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+    .filters .search { flex-basis: 200px; }
+    .search {
+      font: inherit; font-size: 15px; flex: 1 1 0; min-width: 0;
+      padding: 8px 12px; border: 1px solid #cfd5de; border-radius: 8px; background: #fff;
+    }
+
+    h2 { font-size: 17px; font-weight: 600; margin: 18px 0 8px; text-align: center; }
+
+    .table-wrap { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #eef0f3; }
+    tbody tr:last-child td { border-bottom: none; }
+    th {
+      background: #f2f4f7; font-weight: 600; color: #444; white-space: nowrap;
+      position: sticky; top: 0; z-index: 2;
+    }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    th.sort { cursor: pointer; user-select: none; }
+    th.active::after { content: " \25BC"; font-size: 10px; }
+    th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
+    td.rk { color: #666; }
+    td.name { text-align: left; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.main { font-weight: 600; color: #002868; }
+    td .yrs { display: block; font-size: 11px; color: #777; }
+    td.best { text-align: left; color: #333; }
+    td.best .yr, td.wh { color: #666; }
+    td.wh { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: #f7fafd; }
+    /* On phones, best performance and wins/honors go under the name */
+    .sub { display: none; font-size: 12px; color: #666; margin-top: 2px; }
+
+    .more { display: block; margin: 10px auto 0; font: inherit; font-size: 14px; color: #002868;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+    .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
+
+    .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
+    .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
+    .notes p { margin: 0 0 10px; }
+
+    @media (min-width: 768px) {
+      table { font-size: 15px; }
+      th, td { padding: 10px 10px; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 24px; }
+      .accent-bar { margin-bottom: 12px; }
+      th, td { padding: 9px 4px; font-size: 14px; }
+      th.col-best, td.best, th.col-wh, td.wh { display: none; }
+      .sub { display: block; }
+      .tier-name { min-width: 0; width: 100%; }
+      .tier { gap: 6px 14px; }
+      label { font-size: 15px; }
+      .tier-points { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h1>Acting Careers, Rated by Awards</h1>
+    <p class="subtitle">Each performance scored out of 10, a perfect awards season for its year.<br>Pick which awards count and the rankings recalculate.</p>
+    <p class="crosslink"><a href="#how">How it works</a> · <a href="/">Home</a></p>
+
+    <div class="panel" id="awards"></div>
+
+    <div class="filters">
+      <input class="search" id="search" type="search" placeholder="Find a name" aria-label="Find a name" />
+      <label><input type="checkbox" id="split" />Split actors and actresses</label>
+    </div>
+
+    <div id="lists"></div>
+
+    <div class="notes" id="how">
+      <h3>How it works</h3>
+      <p><b>Points.</b> Every nomination earns points, and a win adds the same again as a bonus.
+        A lead nomination is worth 5 at the Oscars, 3 at SAG, BAFTA, the Globes and Critics&rsquo; Choice,
+        2 with the critics&rsquo; groups (who name winners only, plus the LA critics&rsquo; occasional runner-up),
+        and 1 at Spirit and Gotham. Supporting roles get 60% of the lead value.</p>
+      <p><b>Diminishing returns.</b> A performance (one person in one film) counts its best honor in full,
+        the next at 0.75&times;, the next at 0.75&times; that, and so on. Sweeping the season still counts a lot,
+        but awards that mostly echo each other don&rsquo;t count as separate opinions.</p>
+      <p><b>Fair across eras.</b> Each performance is measured against the best season possible that film year:
+        a lead win at every checked award that existed then. A perfect season is 10, so an Oscar win in 1940,
+        when few other awards existed, counts as much as a full sweep today.</p>
+      <p><b>Career</b> adds up every performance. <b>Peak</b> is the best 3 performances.
+        <b>Prime</b> is the best 10-year stretch of film years. Years are film release years
+        (the ceremony is the following year).</p>
+      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA), film years
+        <span id="span"></span>. Only acting awards count; ensemble and best-picture honors don&rsquo;t.
+        <span id="updated"></span></p>
+    </div>
+  </div>
+
+  <script src="score.js"></script>
+  <script>
+    const DATA_URL = "data/honors.json";
+    const PAGE_SIZE = 50;
+    // Award names on the page and their short codes for the address (?awards=)
+    const AWARDS = {
+      "Oscars": ["Oscars", "oscars"], "SAG": ["SAG", "sag"], "BAFTA": ["BAFTA", "bafta"],
+      "Golden Globes": ["Golden Globes", "globes"], "Critics' Choice": ["Critics’ Choice", "critics-choice"],
+      "NYFCC": ["New York critics", "nyfcc"], "LAFCA": ["LA critics", "lafca"],
+      "NSFC": ["National Society", "nsfc"], "Spirit": ["Spirit", "spirit"], "Gotham": ["Gotham", "gotham"],
+    };
+    const COLS = { score: "Career", peak: "Peak", prime: "Prime" };
+
+    let data, prep, careers = [], sortKey = "score";
+    const shown = {};  // rows shown per list ("all", "M", "F")
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
+    function boxes() { return [...document.querySelectorAll("input.award")]; }
+    function selected() { return boxes().map(b => b.checked); }
+
+    function buildAwards() {
+      const panel = document.getElementById("awards");
+      const params = new URLSearchParams(location.search);
+      const want = params.get("awards") ? params.get("awards").split(",") : null;
+      let html = "";
+      for (const tier of [1, 2, 3, 4]) {
+        const [nom, bonus] = data.points[tier];
+        html += `<div class="tier"><label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier}</label>`;
+        data.orgs.forEach((org, o) => {
+          if (data.tiers[o] !== tier) return;
+          const [label, code] = AWARDS[org];
+          const on = !want || want.includes(code);
+          html += `<label><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
+        });
+        html += `<span class="tier-points">lead nom. ${nom}, win ${nom + bonus}</span></div>`;
+      }
+      panel.innerHTML = html;
+      document.getElementById("split").checked = params.get("split") === "1";
+      syncTierBoxes();
+      panel.addEventListener("change", e => {
+        if (e.target.classList.contains("tierbox")) {
+          const t = e.target.dataset.tier;
+          boxes().filter(b => b.dataset.tier === t).forEach(b => { b.checked = e.target.checked; });
+        }
+        syncTierBoxes();
+        recalc();
+      });
+    }
+
+    // A tier's own box: checked if all its awards are, a dash if some are
+    function syncTierBoxes() {
+      document.querySelectorAll("input.tierbox").forEach(tb => {
+        const mine = boxes().filter(b => b.dataset.tier === tb.dataset.tier);
+        const n = mine.filter(b => b.checked).length;
+        tb.checked = n === mine.length;
+        tb.indeterminate = n > 0 && n < mine.length;
+      });
+    }
+
+    // The address follows the settings, so a link opens the same list
+    function updateAddress() {
+      const on = boxes().filter(b => b.checked).map(b => b.dataset.code);
+      const params = new URLSearchParams();
+      if (on.length < boxes().length) params.set("awards", on.join(","));
+      if (document.getElementById("split").checked) params.set("split", "1");
+      const q = params.toString().replace(/%2C/g, ",");
+      history.replaceState(null, "", q ? `?${q}` : location.pathname);
+    }
+
+    function recalc() {
+      const sel = selected();
+      careers = sel.some(Boolean) ? rateCareers(prep, sel) : [];
+      for (const k in shown) delete shown[k];
+      updateAddress();
+      render();
+    }
+
+    function fmt(x) { return x.toFixed(1); }
+
+    function table(list, key) {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+      sorted.forEach((c, i) => { c.rank = i + 1; });
+      const rows = query ? sorted.filter(c => c.name.toLowerCase().includes(query))
+                         : sorted.slice(0, shown[key] || PAGE_SIZE);
+      if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
+      const th = k => `<th class="sort${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}${
+        k === "peak" ? "<small>best 3</small>" : k === "prime" ? "<small>best 10 yrs</small>" : "<small>total</small>"}</th>`;
+      let html = `<div class="table-wrap"><table><thead><tr><th>#</th><th style="text-align:left">Name</th>
+        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
+        <th class="col-wh">Wins<small>of honors</small></th></tr></thead><tbody>`;
+      for (const c of rows) {
+        const best = `<i>${esc(c.bestFilm)}</i> <span class="yr">(${c.bestYear})</span>`;
+        html += `<tr><td class="rk">${c.rank}</td>
+          <td class="name">${esc(c.name)}<div class="sub">${best} · ${c.wins} ${c.wins === 1 ? "win" : "wins"} / ${c.honors} ${c.honors === 1 ? "honor" : "honors"}</div></td>
+          <td class="num${sortKey === "score" ? " main" : ""}">${fmt(c.score)}</td>
+          <td class="num${sortKey === "peak" ? " main" : ""}">${fmt(c.peak)}</td>
+          <td class="num${sortKey === "prime" ? " main" : ""}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
+          <td class="best">${best}</td>
+          <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
+      }
+      html += "</tbody></table></div>";
+      if (!query && rows.length < sorted.length)
+        html += `<button class="more" data-list="${key}">Show more (${sorted.length - rows.length} left)</button>`;
+      return html;
+    }
+
+    function render() {
+      const lists = document.getElementById("lists");
+      if (!careers.length) {
+        lists.innerHTML = `<p class="empty-line">Check at least one award.</p>`;
+        return;
+      }
+      if (document.getElementById("split").checked) {
+        // Only the split depends on gender; everyone's points are the same either way
+        lists.innerHTML = `<h2>Actresses</h2>${table(careers.filter(c => c.gender === "F"), "F")}
+          <h2>Actors</h2>${table(careers.filter(c => c.gender === "M"), "M")}`;
+      } else {
+        lists.innerHTML = table(careers, "all");
+      }
+    }
+
+    document.getElementById("lists").addEventListener("click", e => {
+      const th = e.target.closest("th.sort");
+      if (th) { sortKey = th.dataset.sort; render(); return; }
+      const more = e.target.closest("button.more");
+      if (more) {
+        const k = more.dataset.list;
+        shown[k] = (shown[k] || PAGE_SIZE) + PAGE_SIZE * 2;
+        render();
+      }
+    });
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("split").addEventListener("change", () => { updateAddress(); render(); });
+
+    fetch(DATA_URL).then(r => r.json()).then(d => {
+      data = d;
+      prep = prepareHonors(data);
+      document.getElementById("span").textContent =
+        `${data.first_year}–${data.first_year + data.years.length - 1}`;
+      const [y, m, day] = data.updated.split("-").map(Number);
+      document.getElementById("updated").textContent = "Updated " +
+        new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
+      buildAwards();
+      recalc();
+    }).catch(() => {
+      document.getElementById("lists").innerHTML = `<p class="empty-line">Couldn&rsquo;t load the ratings. Try refreshing.</p>`;
+    });
+  </script>
+</body>
+</html>
