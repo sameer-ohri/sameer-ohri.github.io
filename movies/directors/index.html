@@ -376,13 +376,14 @@
       render();
     }
 
-    // "#name" in the address: open that row (showing more rows if it's further down)
+    // "#name" in the address: open that row
     function openFromHash(hash = location.hash) {
       const person = bySlug.get(decodeURIComponent(hash.slice(1)).toLowerCase());
       if (person === undefined || !careers.some(c => c.person === person)) return;
-      document.getElementById("search").value = "";
+      // The Show size never changes on its own (stays 50 unless picked): someone
+      // further down is found by putting their name in the search box instead
       const i = sortedList(shown()).findIndex(c => c.person === person);
-      if (i >= limit) limit = SHOW.find(n => n > i);
+      document.getElementById("search").value = i >= limit ? careers.find(c => c.person === person).name : "";
       openPerson = person;
       updateAddress();
       render();
