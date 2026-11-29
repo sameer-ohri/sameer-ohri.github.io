@@ -136,6 +136,7 @@
     /* The page's table header rule (sticky, for the main table) would pin this header to the bottom */
     table.sched th { background: #f2f4f7; color: #444; font-weight: 600; position: static; cursor: default; user-select: auto; z-index: auto; }
     table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
+    .title-odds { font-size: 13px; color: #444; margin: 10px 0 2px; text-align: center; white-space: nowrap; }
 
     td.conf { color: #666; }
     /* A team with a phone name (data "short") carries both; phones show the short one. */
@@ -193,6 +194,7 @@
       body { padding-left: 6px; padding-right: 6px; }
       th, td { font-size: 14px; padding: 9px 3px; }
       td.team { padding-left: 1px; }
+      .title-odds { font-size: 12px; }
       td.conf { padding-right: 4px; }
     }
   </style>
@@ -231,6 +233,8 @@
     const HISTORY_URL = "data/points_history.json";
     const SCHEDULE_URL = "data/schedule.json";
     let SCHEDULE = null;      // each team's games since opening day, loaded on first click
+    const SIMS_URL = "../conferences/data/conference_sims.json";
+    let TITLE_ODDS = null;    // team -> { out, share }: conference title odds from the sims
     let HISTORY = null;       // each team's daily place from opening day, loaded on first click
     let openTeam = null;      // the team whose row is open, or null
     let teamChart = null;     // the Chart.js instance for the open row
@@ -401,6 +405,34 @@
         .then(s => { SCHEDULE = s; return s; });
     }
 
+    // Conference title odds (written by Conference_Sims/publish_web.py), loaded on first click.
+    // Optional: if the file is missing, the sentence under the games is simply left out.
+    function loadTitleOdds() {
+      if (TITLE_ODDS) return Promise.resolve(TITLE_ODDS);
+      return fetch(SIMS_URL, { cache: "no-cache" })
+        .then(r => (r.ok ? r.json() : { confs: {} }))
+        .catch(() => ({ confs: {} }))
+        .then(d => {
+          TITLE_ODDS = {};
+          for (const c of Object.values(d.confs || {}))
+            for (const t of c.teams) TITLE_ODDS[t.team] = t;
+          return TITLE_ODDS;
+        });
+    }
+
+    // Whole percents, as on the conferences page: under 0.5% is "<1%", over 99.5% is ">99%".
+    function pct(x) {
+      if (x > 0 && x < 0.5) return "<1%";
+      if (x > 99.5 && x < 100) return ">99%";
+      return `${Math.round(x)}%`;
+    }
+
+    // "Outright conference title odds: 32%. Share: 43%" (Share = won or shared).
+    function titleOddsLine(team) {
+      const t = TITLE_ODDS && TITLE_ODDS[team];
+      return t ? `<p class="title-odds">Outright conference title odds: ${pct(t.out)}. Share: ${pct(t.share)}</p>` : "";
+    }
+
     // "2026-11-10" → "Nov. 10"
     function shortDate(iso) {
       const [y, m, d] = iso.split("-").map(Number);
@@ -412,10 +444,10 @@
     function showTeamSchedule() {
       const el = document.getElementById("team-schedule");
       if (!el) return;
-      loadSchedule().then(s => {
+      Promise.all([loadSchedule(), loadTitleOdds()]).then(([s]) => {
         const games = (s.teams[openTeam] || []);
         if (!games.length) {
-          el.innerHTML = `<p class="chart-empty">No games yet.</p>`;
+          el.innerHTML = `<p class="chart-empty">No games yet.</p>` + titleOddsLine(openTeam);
           return;
         }
         el.innerHTML = `<div class="sched-wrap"><table class="sched">
@@ -425,7 +457,7 @@
             <td>${esc(shortDate(g.d))}</td>
             <td>${esc(g.opp)}</td>
             <td>${esc(g.res)}</td>
-          </tr>`).join("")}</tbody></table></div>`;
+          </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
       }).catch(() => {
         el.innerHTML = `<p class="chart-empty">Could not load the games.</p>`;
       });
