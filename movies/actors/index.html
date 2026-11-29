@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Actor Ratings</title>
+  <meta name="description" content="Acting careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Actor Ratings" />
+  <meta property="og:description" content="Acting careers rated by film awards. Pick which awards count and the rankings recalculate." />
+  <meta property="og:image" content="https://sameerohri.com/movies/actors/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/movies/actors/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px 32px;
+      background: #f7f8fa;
+      color: #111;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+    @media (min-width: 768px) { .container { max-width: 860px; } }
+
+    .accent-bar { height: 5px; background: #002868; border-radius: 3px; margin-bottom: 20px; }
+
+    h1 { font-size: clamp(18px, calc(6.2vw - 3px), 22px); font-weight: 600; margin: 0 0 4px;
+      letter-spacing: -0.3px; text-align: center; text-wrap: balance; }
+    .subtitle { font-size: 13px; color: #666; margin: 0 0 12px; text-align: center; line-height: 1.4; }
+    .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
+    .crosslink a, .notes a { color: #002868; }
+
+    /* Controls: awards filter, name search, who to show */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+    .filters .search { flex-basis: 180px; }
+    label { font-size: 14px; white-space: nowrap; cursor: pointer; }
+    input[type=checkbox] { accent-color: #002868; margin: 0 6px 0 0; vertical-align: -1px; }
+
+    /* Awards filter: a button that opens a list, like a pivot-table filter */
+    /* Actors / Actresses / Both: one button group, one always on */
+    .seg { display: inline-flex; border: 1px solid #cfd5de; border-radius: 8px; overflow: hidden; background: #fff; }
+    .seg button { font: inherit; font-size: 14px; padding: 8px 12px; border: none; background: none;
+      color: #333; cursor: pointer; }
+    .seg button + button { border-left: 1px solid #cfd5de; }
+    .seg button[aria-pressed=true] { background: #002868; color: #fff; font-weight: 600; }
+    /* Total / Peak / Prime buttons: narrow screens only (wide screens sort by the column headers) */
+    .segs { display: flex; gap: 8px; }
+    #measure { display: none; }
+    .filter { position: relative; }
+    .filter-btn {
+      font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid #cfd5de;
+      border-radius: 8px; background: #fff; color: #111; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn::after { content: " \25BE"; color: #666; }
+    .filter-btn b { font-weight: 600; color: #002868; }
+    .filter-list {
+      position: absolute; top: calc(100% + 4px); left: 0; z-index: 5;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); padding: 6px 0; min-width: 240px;
+    }
+    .filter-list[hidden] { display: none; }
+    .filter-list label { display: block; padding: 5px 14px; }
+    .filter-list label:hover { background: #f2f4f7; }
+    .filter-list .all { border-bottom: 1px solid #eef0f3; margin-bottom: 4px; padding-bottom: 8px; }
+    .filter-list .tier-name { font-weight: 600; }
+    .filter-list .award-item { padding-left: 38px; }
+    .filter-list .pts { font-size: 12px; color: #888; font-weight: 400; }
+
+    .search {
+      font: inherit; font-size: 15px; flex: 1 1 0; min-width: 0;
+      padding: 8px 12px; border: 1px solid #cfd5de; border-radius: 8px; background: #fff;
+    }
+
+
+    .table-wrap { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #eef0f3; }
+    tbody tr:last-child td { border-bottom: none; }
+    th {
+      background: #f2f4f7; font-weight: 600; color: #444; white-space: nowrap;
+      position: sticky; top: 0; z-index: 2;
+    }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    th.sort { cursor: pointer; user-select: none; }
+    th.active::after { content: " \25BC"; font-size: 10px; }
+    th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
+    td.rk { color: #666; }
+    td.name { text-align: left; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.main { font-weight: 600; color: #002868; }
+    td .yrs { display: block; font-size: 11px; color: #777; }
+    tr:hover td { background: #f7fafd; }
+    td.best { text-align: left; color: #333; }
+    td.best .yr, td.wh { color: #666; }
+    td.wh { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    /* Narrow screens: best performance and wins / noms go under the name instead */
+    .sub { display: none; font-size: 12px; color: #666; margin-top: 2px; line-height: 1.4; }
+
+    /* Page links under the table */
+    .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 12px 0 0; }
+    .pager button { font: inherit; font-size: 14px; min-width: 34px; padding: 6px 8px; color: #002868;
+      background: #fff; border: 1px solid #cfd5de; border-radius: 6px; cursor: pointer; }
+    .pager button[aria-current=page] { background: #002868; color: #fff; border-color: #002868; font-weight: 600; }
+    .pager button:disabled { color: #bbb; cursor: default; }
+    .pager .gap { color: #888; padding: 0 2px; }
+    .page-count { font-size: 12px; color: #666; text-align: center; margin: 6px 0 0; }
+    .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
+
+    .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
+    .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
+    .notes p { margin: 0 0 10px; }
+
+    @media (min-width: 768px) {
+      table { font-size: 15px; }
+      th, td { padding: 10px 10px; }
+    }
+
+    /* Actors / Actresses / Both (and, on phones, Total / Peak / Prime) first,
+       then the awards filter, then the search box */
+    .filters .segs { order: 1; }
+    .filters .filter { order: 2; }
+    .filters .search { order: 3; }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 24px; }
+      .accent-bar { margin-bottom: 12px; }
+      th, td { padding: 9px 4px; font-size: 14px; }
+      th.col-best, td.best, th.col-wh, td.wh { display: none; }
+      /* One number column: the one picked with Total / Peak / Prime */
+      #measure { display: inline-flex; }
+      th.off, td.off { display: none; }
+      .seg button { padding: 8px 8px; }
+      .sub { display: block; }
+      label { font-size: 15px; }
+      .filter-list label { padding: 8px 14px; }
+      .filter-list .award-item { padding-left: 40px; }
+      .pager { gap: 3px; }
+      .pager button { min-width: 30px; padding: 6px 4px; }
+    }
+    /* iPhone SE and smaller: both button groups still fit on one line */
+    @media (max-width: 360px) {
+      .segs { gap: 6px; }
+      .seg button { font-size: 13px; padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h1>Actor Ratings</h1>
+    <p class="crosslink"><a href="#how">How It Works</a> · <a href="/">Home</a></p>
+
+    <div class="filters">
+      <div class="filter" id="filter">
+        <button class="filter-btn" id="filter-btn" type="button" aria-haspopup="true" aria-expanded="false">Awards: <b id="filter-label">All</b></button>
+        <div class="filter-list" id="awards" hidden></div>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Find a name" aria-label="Find a name" />
+      <div class="segs">
+      <div class="seg" id="who" role="group" aria-label="Show actors, actresses or both">
+        <button type="button" data-who="actors">Actors</button><button type="button" data-who="actresses">Actresses</button><button type="button" data-who="both">Both</button>
+      </div>
+      <div class="seg" id="measure" role="group" aria-label="Show and sort by total, peak or prime">
+        <button type="button" data-sort="score">Total</button><button type="button" data-sort="peak">Peak</button><button type="button" data-sort="prime">Prime</button>
+      </div>
+      </div>
+    </div>
+
+    <div id="lists"></div>
+
+    <div class="notes" id="how">
+      <h3>How it works</h3>
+      <p><b>Oscars</b> 5 per nom, +5 for win<br>
+        <b>SAG, BAFTA, Globes, Critics&rsquo; Choice</b> 3 per nom, +3 for win<br>
+        <b>NY, LA, National Society critics</b> 2 per nom, +2 for win (name winners only)<br>
+        <b>Spirit, Gotham</b> 1 per nom, +1 for win</p>
+      <p>Supporting roles get 60%.</p>
+      <p>A performance gets full points for its best award. Each ensuing award counts less and less.
+        Eras are adjusted for by grading each performance against the highest possible score that year (a sweep of all awards).</p>
+      <p><b>Career</b> adds up every performance. <b>Peak</b> is the best 3 performances.
+        <b>Prime</b> is the best 10-year stretch.</p>
+      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
+        <span id="span"></span>.
+        <span id="updated"></span></p>
+    </div>
+  </div>
+
+  <!-- Change ?v= whenever score.js changes, so browsers don't keep the old copy -->
+  <script src="score.js?v=2026-11-28b"></script>
+  <script>
+    const DATA_URL = "data/honors.json";
+    const PAGE_SIZE = 100;
+    // Award names on the page and their short codes for the address (?awards=)
+    const AWARDS = {
+      "Oscars": ["Oscars", "oscars"], "SAG": ["SAG", "sag"], "BAFTA": ["BAFTA", "bafta"],
+      "Golden Globes": ["Golden Globes", "globes"], "Critics' Choice": ["Critics’ Choice", "critics-choice"],
+      "NYFCC": ["New York critics", "nyfcc"], "LAFCA": ["LA critics", "lafca"],
+      "NSFC": ["National Society", "nsfc"], "Spirit": ["Spirit", "spirit"], "Gotham": ["Gotham", "gotham"],
+    };
+    // Drop an original-language title in parentheses at the end:
+    // "A Prophet (Un prophète)" -> "A Prophet". "(500) Days of Summer" keeps its own.
+    const title = t => t.replace(/ \([^)]*\)$/, "");
+    const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
+
+    let data, prep, careers = [], sortKey = "score";
+    let page = 1;  // page of the list shown (back to 1 whenever the list changes)
+    const WHO = { actors: "M", actresses: "F" };  // the address's ?show= and the gender it keeps
+    let who = "both";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
+    function boxes() { return [...document.querySelectorAll("input.award")]; }
+    function selected() { return boxes().map(b => b.checked); }
+
+    function buildAwards() {
+      const list = document.getElementById("awards");
+      const params = new URLSearchParams(location.search);
+      const want = params.get("awards") ? params.get("awards").split(",") : null;
+      let html = `<label class="all"><input type="checkbox" id="allbox" />Select all</label>`;
+      for (const tier of [1, 2, 3, 4]) {
+        const [nom, bonus] = data.points[tier];
+        html += `<label class="tier-name"><input type="checkbox" class="tierbox" data-tier="${tier}" />Tier ${tier} <span class="pts">(lead win ${nom + bonus})</span></label>`;
+        data.orgs.forEach((org, o) => {
+          if (data.tiers[o] !== tier) return;
+          const [label, code] = AWARDS[org];
+          const on = !want || want.includes(code);
+          html += `<label class="award-item"><input type="checkbox" class="award" data-org="${o}" data-tier="${tier}" data-code="${code}" ${on ? "checked" : ""} />${esc(label)}</label>`;
+        });
+      }
+      list.innerHTML = html;
+      who = WHO[params.get("show")] ? params.get("show") : "both";
+      syncWho();
+      document.querySelectorAll("#measure button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.sort === sortKey));
+      syncBoxes();
+      list.addEventListener("change", e => {
+        if (e.target.id === "allbox") boxes().forEach(b => { b.checked = e.target.checked; });
+        if (e.target.classList.contains("tierbox")) {
+          const t = e.target.dataset.tier;
+          boxes().filter(b => b.dataset.tier === t).forEach(b => { b.checked = e.target.checked; });
+        }
+        syncBoxes();
+        recalc();
+      });
+
+      // Open and close the list; a click anywhere else or Escape closes it
+      const btn = document.getElementById("filter-btn");
+      const setOpen = open => { list.hidden = !open; btn.setAttribute("aria-expanded", open); };
+      btn.addEventListener("click", () => setOpen(list.hidden));
+      document.addEventListener("click", e => {
+        if (!document.getElementById("filter").contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+    }
+
+    // Select all and each tier: checked if all their awards are, a dash if some are.
+    // The button sums up the choice.
+    function syncBoxes() {
+      const mark = (box, mine) => {
+        const n = mine.filter(b => b.checked).length;
+        box.checked = n === mine.length;
+        box.indeterminate = n > 0 && n < mine.length;
+      };
+      document.querySelectorAll("input.tierbox").forEach(tb =>
+        mark(tb, boxes().filter(b => b.dataset.tier === tb.dataset.tier)));
+      mark(document.getElementById("allbox"), boxes());
+      document.getElementById("filter-label").textContent = summary();
+    }
+
+    function summary() {
+      const on = boxes().filter(b => b.checked);
+      if (on.length === boxes().length) return "All";
+      if (!on.length) return "None";
+      // Whole tiers only: "Tiers 1-2", "Tier 1"
+      const tiers = [1, 2, 3, 4].filter(t => boxes().some(b => b.dataset.tier == t && b.checked));
+      const whole = tiers.every(t => boxes().every(b => b.dataset.tier != t || b.checked));
+      if (on.length === 1) return AWARDS[data.orgs[on[0].dataset.org]][0] + " only";
+      if (whole && tiers.length === 1) return `Tier ${tiers[0]}`;
+      if (whole && tiers[tiers.length - 1] - tiers[0] === tiers.length - 1)
+        return `Tiers ${tiers[0]}–${tiers[tiers.length - 1]}`;
+      if (whole) return `Tiers ${tiers.join(", ")}`;
+      return `${on.length} of ${boxes().length}`;
+    }
+
+    // The address follows the settings, so a link opens the same list
+    function updateAddress() {
+      const on = boxes().filter(b => b.checked).map(b => b.dataset.code);
+      const params = new URLSearchParams();
+      if (on.length < boxes().length) params.set("awards", on.join(","));
+      if (who !== "both") params.set("show", who);
+      const q = params.toString().replace(/%2C/g, ",");
+      history.replaceState(null, "", q ? `?${q}` : location.pathname);
+    }
+
+    function recalc() {
+      const sel = selected();
+      careers = sel.some(Boolean) ? rateCareers(prep, sel) : [];
+      page = 1;
+      updateAddress();
+      render();
+    }
+
+    function fmt(x) { return x.toFixed(1); }
+
+    function table(list, key) {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+      sorted.forEach((c, i) => { c.rank = i + 1; });
+      const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
+      const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+      page = Math.min(page, pages);
+      const rows = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
+      const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
+        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
+        <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
+      for (const c of rows) {
+        const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+        html += `<tr><td class="rk">${c.rank}</td>
+          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
+          <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
+          <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
+          <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
+          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
+          <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
+      }
+      html += "</tbody></table></div>";
+      if (pages > 1) {
+        html += `<div class="pager"><button data-page="${page - 1}" ${page === 1 ? "disabled" : ""} aria-label="Previous page">&lsaquo;</button>`;
+        let last = 0;
+        for (let n = 1; n <= pages; n++) {
+          // First, last, and the two either side of this page (one on small phones); dots for the rest
+          if (n !== 1 && n !== pages && Math.abs(n - page) > (innerWidth < 420 ? 1 : 2)) continue;
+          if (n - last > 1) html += `<span class="gap">&hellip;</span>`;
+          html += `<button data-page="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`;
+          last = n;
+        }
+        html += `<button data-page="${page + 1}" ${page === pages ? "disabled" : ""} aria-label="Next page">&rsaquo;</button></div>`;
+        const first = (page - 1) * PAGE_SIZE + 1;
+        html += `<p class="page-count">${first.toLocaleString()}&ndash;${(first + rows.length - 1).toLocaleString()} of ${matches.length.toLocaleString()}</p>`;
+      }
+      return html;
+    }
+
+    function render() {
+      const lists = document.getElementById("lists");
+      if (!careers.length) {
+        lists.innerHTML = `<p class="empty-line">Check at least one award.</p>`;
+        return;
+      }
+      // Only the list depends on gender; everyone's points are the same either way
+      lists.innerHTML = who === "both" ? table(careers, who)
+        : table(careers.filter(c => c.gender === WHO[who]), who);
+      fitBestLines();
+    }
+
+    // Narrow view: a "Best:" line that would break onto two lines gets a smaller
+    // font, half a pixel at a time, down to 9px. Lines that fit keep the normal size.
+    const LINE_FONT = 12, MIN_FONT = 9;
+    function lineCount(el) {
+      return new Set([...el.getClientRects()].map(r => Math.round(r.top))).size;
+    }
+    function fitBestLines() {
+      for (const line of document.querySelectorAll("#lists .best-line")) {
+        line.style.fontSize = "";
+        if (!line.offsetParent) continue;  // wide view: the line isn't shown
+        let size = LINE_FONT;
+        while (lineCount(line) > 1 && size > MIN_FONT) {
+          size -= 0.5;
+          line.style.fontSize = size + "px";
+        }
+      }
+    }
+    // Phone turned sideways or window resized: fit again
+    let fitTimer;
+    addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBestLines, 150); });
+
+    document.getElementById("lists").addEventListener("click", e => {
+      const th = e.target.closest("th.sort");
+      if (th) { setSort(th.dataset.sort); return; }
+      const btn = e.target.closest(".pager button");
+      if (btn && !btn.disabled) {
+        page = Number(btn.dataset.page);
+        render();
+        // Back to the top of the table for the new page
+        const top = document.getElementById("lists").getBoundingClientRect().top + scrollY - 8;
+        if (scrollY > top) scrollTo({ top });
+      }
+    });
+    document.getElementById("search").addEventListener("input", () => { page = 1; render(); });
+    function setSort(k) {
+      sortKey = k;
+      page = 1;
+      document.querySelectorAll("#measure button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.sort === sortKey));
+      render();
+    }
+    document.getElementById("measure").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (b && b.dataset.sort !== sortKey) setSort(b.dataset.sort);
+    });
+    function syncWho() {
+      document.querySelectorAll("#who button").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.who === who));
+    }
+    document.getElementById("who").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || b.dataset.who === who) return;
+      who = b.dataset.who;
+      page = 1;
+      syncWho(); updateAddress(); render();
+    });
+
+    // no-cache: always check for a newer data file (a refresh after each awards season)
+    fetch(DATA_URL, { cache: "no-cache" }).then(r => r.json()).then(d => {
+      data = d;
+      prep = prepareHonors(data);
+      document.getElementById("span").textContent =
+        `${data.first_year}–${data.first_year + data.years.length - 1}`;
+      const [y, m, day] = data.updated.split("-").map(Number);
+      document.getElementById("updated").textContent = "Updated " +
+        new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
+      buildAwards();
+      recalc();
+    }).catch(() => {
+      document.getElementById("lists").innerHTML = `<p class="empty-line">Couldn&rsquo;t load the ratings. Try refreshing.</p>`;
+    });
+  </script>
+</body>
+</html>
