@@ -16,7 +16,9 @@ Quick reminders:
   (`export_site_data.py --check`). IMDb-derived numbers (film counts, IMDb IDs) are OK to
   publish there (Sameer, 2026-11-28: personal, non-commercial site); credit Wikipedia.
   When `score.js` changes, bump the `?v=` on its script tag in `movies/actors/index.html`.
-  `movies/actors/peak-vs-career/` (scatter, peak vs career) reads the same data and
-  `score.js`. Both pages share one person's two charts from `movies/actors/charts.js` +
-  `charts.css`; when any of these change, bump `?v=` on both pages.
+  `movies/actors/peak-vs-career/` and `movies/actors/prime-vs-career/` (scatters vs career)
+  read the same data and `score.js`, and share `movies/actors/scatter.js` + `scatter.css`
+  (each page only passes its measure and labels). All three pages share one person's two
+  charts from `movies/actors/charts.js` + `charts.css`; when any shared file changes, bump
+  `?v=` on every page that loads it.
 - Commit only files you changed (never `.claude/`), then push without asking.
