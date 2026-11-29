@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "updated": "2026-11-29 07:18",
+ "updated": "2026-11-29 11:00",
  "source_date": "2026-11-29",
  "teams": [
   {
@@ -1103,18 +1103,18 @@
   },
   {
    "rk": 138,
-   "team": "Columbia",
-   "conf": "Ivy League",
-   "w": 5,
-   "l": 2,
-   "pr": 1.19
-  },
-  {
-   "rk": 139,
    "team": "Central Arkansas",
    "conf": "United Athletic",
    "w": 3,
    "l": 3,
+   "pr": 1.19
+  },
+  {
+   "rk": 139,
+   "team": "Columbia",
+   "conf": "Ivy League",
+   "w": 5,
+   "l": 2,
    "pr": 1.19
   },
   {
