@@ -206,6 +206,10 @@
       "NYFCC": ["New York critics", "nyfcc"], "LAFCA": ["LA critics", "lafca"],
       "NSFC": ["National Society", "nsfc"], "Spirit": ["Spirit", "spirit"], "Gotham": ["Gotham", "gotham"],
     };
+    // Shorter titles for the narrow view's "Best:" line (the wide view shows the full title)
+    const SHORT_TITLES = {
+      "Pirates of the Caribbean: The Curse of the Black Pearl": "Pirates: The Curse of the Black Pearl",
+    };
     const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
 
     let data, prep, careers = [], sortKey = "score";
@@ -327,7 +331,7 @@
       for (const c of rows) {
         const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
         html += `<tr><td class="rk">${c.rank}</td>
-          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(c.bestFilm)}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
+          <td class="name">${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(SHORT_TITLES[c.bestFilm] || c.bestFilm)}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
