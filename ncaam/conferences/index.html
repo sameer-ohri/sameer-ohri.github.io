@@ -104,7 +104,7 @@
     }
     tr.has-sims { cursor: pointer; }
     .caret { display: inline-block; width: 1.4em; color: #002868; font-size: 0.7em; text-decoration: none; }
-    tr.panel > td { padding: 4px 8px 12px; background: #fafbfc; }
+    tr.panel > td { padding: 4px 8px 10px; background: #fafbfc; }
     tr.panel:hover > td { background: #fafbfc; }
     table.sim { width: 100%; margin: 0 auto; font-size: 13px; }
     table.sim th { position: static; cursor: default; background: #eef1f5; }
@@ -113,13 +113,16 @@
     table.sim th.team { text-align: left; }
     table.sim tr:hover td { background: #f1f5fa; }
     table.sim .short { display: none; }
-    .sim-note { font-size: 12px; color: #666; margin: 8px 0 0; text-align: center; white-space: nowrap; }
-    .sim-note a { color: #002868; }
+    table.sim td.nrk { color: #666; }
     @media (min-width: 768px) { table.sim { font-size: 14px; } }
+    /* Phone: the same spacing as the ratings page's table (10px page margins, 10px x 5px cells) */
     @media (max-width: 480px) {
+      body { padding-left: 10px; padding-right: 10px; }
       table.sim .full { display: none; }
       table.sim .short { display: inline; }
-      table.sim th, table.sim td { padding: 7px 6px; }
+      table.sim th, table.sim td { padding: 10px 5px; }
+      table.sim td.team, table.sim th.team { padding-left: 2px; }
+      tr.panel > td { padding: 2px 0 8px; }
     }
 
     /* Phone: tighter cells so all four columns fit without sideways scrolling */
@@ -129,6 +132,15 @@
       .caret { width: 1.2em; }
       th.conf, td.conf { white-space: nowrap; }
       th.avg, td.avg { white-space: normal; }
+    }
+
+    /* Narrowest phones (320px, e.g. iPhone SE): as on the ratings page, smaller margins and
+       tighter cells so every column still fits without sideways scrolling. */
+    @media (max-width: 340px) {
+      body { padding-left: 6px; padding-right: 6px; }
+      th, td { font-size: 14px; padding: 9px 4px; }
+      table.sim th, table.sim td { font-size: 12px; padding: 9px 3px; }
+      table.sim td.team, table.sim th.team { padding-left: 1px; }
     }
   </style>
 </head>
@@ -154,6 +166,7 @@
     const SIMS_URL = "data/conference_sims.json";
     let SIMS = {};          // conference name -> { date, teams: [{ team, short, w, l, out, share }] }
     const OPEN = new Set(); // conferences whose panel is open
+    let NAT_RK = {};        // team -> national place in the points rating (the ratings page's Rk)
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -231,18 +244,12 @@
       return `${Math.round(x)}%`;
     }
 
-    function shortMonthDay(iso) {
-      const [y, m, d] = iso.split("-").map(Number);
-      const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.",
-        "Sept.", "Oct.", "Nov.", "Dec."];
-      return `${MONTHS[m - 1]} ${d}`;
-    }
-
     // The open panel: teams in projected finish order, expected conference record,
     // chance of the regular-season title outright and of a share (tied for first).
     function panel(conf) {
       const s = SIMS[conf];
       const rows = s.teams.map(t => `<tr>
+          <td class="nrk">${NAT_RK[t.team] ?? ""}</td>
           <td class="team">${t.short
             ? `<span class="full">${esc(t.team)}</span><span class="short">${esc(t.short)}</span>`
             : esc(t.team)}</td>
@@ -252,10 +259,9 @@
         </tr>`).join("");
       return `<tr class="panel"><td colspan="${COLS.length}">
           <table class="sim">
-            <thead><tr><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th></tr></thead>
+            <thead><tr><th class="nrk">Rk</th><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
-          <p class="sim-note">Regular season only &middot; as of ${esc(shortMonthDay(s.date))} &middot; <a href="/ncaam/ratings/?conf=${encodeURIComponent(conf)}">Ratings</a></p>
         </td></tr>`;
     }
 
@@ -312,6 +318,7 @@
           document.getElementById("stale").innerHTML =
             `<p class="stale">These ratings are from ${esc(longDate(d.source_date))}. Today's are not in yet.</p>`;
         }
+        NAT_RK = Object.fromEntries(d.teams.map(t => [t.team, t.rk]));
         ROWS = conferenceRows(d.teams);
         if (!ROWS.length) {
           sub.textContent = "No ratings published yet.";
