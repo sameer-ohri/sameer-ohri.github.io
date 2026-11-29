@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "updated": "2026-11-29 18:18",
+ "updated": "2026-11-29 18:22",
  "confs": {
   "Big East": {
    "date": "2026-11-29",
@@ -10,77 +10,77 @@
      "w": 15,
      "l": 5,
      "out": 32.4,
-     "share": 10.2
+     "share": 42.6
     },
     {
      "team": "Connecticut",
      "w": 14,
      "l": 6,
      "out": 28.8,
-     "share": 10.0
+     "share": 38.9
     },
     {
      "team": "Creighton",
      "w": 11,
      "l": 9,
      "out": 6.0,
-     "share": 3.8
+     "share": 9.8
     },
     {
      "team": "Marquette",
      "w": 11,
      "l": 9,
      "out": 4.9,
-     "share": 3.2
+     "share": 8.1
     },
     {
      "team": "Xavier",
      "w": 10,
      "l": 10,
      "out": 2.9,
-     "share": 2.2
+     "share": 5.0
     },
     {
      "team": "DePaul",
      "w": 9,
      "l": 11,
      "out": 2.1,
-     "share": 1.5
+     "share": 3.6
     },
     {
      "team": "Villanova",
      "w": 9,
      "l": 11,
      "out": 1.7,
-     "share": 1.4
+     "share": 3.1
     },
     {
      "team": "Providence",
      "w": 9,
      "l": 11,
      "out": 1.8,
-     "share": 1.4
+     "share": 3.2
     },
     {
      "team": "Seton Hall",
      "w": 9,
      "l": 11,
      "out": 1.6,
-     "share": 1.2
+     "share": 2.8
     },
     {
      "team": "Butler",
      "w": 7,
      "l": 13,
      "out": 0.6,
-     "share": 0.6
+     "share": 1.2
     },
     {
      "team": "Georgetown",
      "w": 7,
      "l": 13,
      "out": 0.5,
-     "share": 0.4
+     "share": 1.0
     }
    ]
   }
