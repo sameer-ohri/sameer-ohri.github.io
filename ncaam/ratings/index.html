@@ -428,10 +428,10 @@
       return `${Math.round(x)}%`;
     }
 
-    // "Outright conference title odds: 32%. Share: 43%" (Share = won or shared).
+    // "Outright conf title odds: 32%. At least a share: 43%" (won or shared; Sameer, 2026-11-29).
     function titleOddsLine(team) {
       const t = TITLE_ODDS && TITLE_ODDS[team];
-      return t ? `<p class="title-odds">Outright conference title odds: ${pct(t.out)}. Share: ${pct(t.share)}</p>` : "";
+      return t ? `<p class="title-odds">Outright conf title odds: ${pct(t.out)}. At least a share: ${pct(t.share)}</p>` : "";
     }
 
     // "2026-11-10" → "Nov. 10"
