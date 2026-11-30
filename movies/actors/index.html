@@ -414,10 +414,10 @@
     }
 
     // Narrow view: a "Most honored:" line that would break onto two lines gets a
-    // smaller font, half a pixel at a time, down to 10.5px. If it still doesn't
+    // smaller font, half a pixel at a time, down to 11px. If it still doesn't
     // fit, it goes back to the normal size and wraps (Sameer: an extra line beats
     // tiny text). Lines that fit keep the normal size.
-    const LINE_FONT = 12, MIN_FONT = 10.5;
+    const LINE_FONT = 12, MIN_FONT = 11;
     function lineCount(el) {
       return new Set([...el.getClientRects()].map(r => Math.round(r.top))).size;
     }
