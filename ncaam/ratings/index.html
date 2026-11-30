@@ -137,7 +137,8 @@
     /* The page's table header rule (sticky, for the main table) would pin this header to the bottom */
     table.sched th { background: #f2f4f7; color: #444; font-weight: 600; position: static; cursor: default; user-select: auto; z-index: auto; }
     table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
-    /* H / A / N (home, away, neutral) before each opponent */
+    /* Opponent cell: their place that day, the name, then H / A / N (home, away, neutral) */
+    table.sched .ork { color: #666; font-variant-numeric: tabular-nums; }
     table.sched .loc { color: #888; }
     table.sched.fit th, table.sched.fit td { font-size: inherit; }
     table.sched.wrap td.opp { white-space: normal; }
@@ -461,7 +462,7 @@
           <tbody>${games.map(g => `<tr>
             <td class="num">${g.rk ?? ""}</td>
             <td>${esc(shortDate(g.d))}</td>
-            <td class="opp">${g.loc ? `<span class="loc">${esc(g.loc)}</span> ` : ""}${esc(g.opp)}</td>
+            <td class="opp">${g.ork != null ? `<span class="ork">${g.ork}</span> ` : ""}${esc(g.opp)}${g.loc ? ` <span class="loc">${esc(g.loc)}</span>` : ""}</td>
             <td>${esc(g.res)}</td>
           </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
         fitSchedule(el);
