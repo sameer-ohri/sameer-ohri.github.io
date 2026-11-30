@@ -101,6 +101,7 @@
     td.best { text-align: left; color: #333; }
     td.best .yr, td.wh { color: #666; }
     td.wh { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.wh.main { font-weight: 600; color: #002868; }
     /* Narrow screens: best performance and wins / noms go under the name instead */
     .sub { display: none; font-size: 12px; font-weight: 400; color: #666; margin-top: 2px; line-height: 1.4; }
 
@@ -220,7 +221,10 @@
     // Drop an original-language title in parentheses at the end:
     // "A Prophet (Un prophète)" -> "A Prophet". "(500) Days of Summer" keeps its own.
     const title = t => t.replace(/ \([^)]*\)$/, "");
-    const COLS = { score: "Total", peak: "Peak", prime: "Prime" };
+    const COLS = { score: "Total", peak: "Peak", prime: "Prime", wins: "Wins", honors: "Noms", films: "Credits" };
+    // Phones show one number column: the sorted one, or Total when sorted by a
+    // wide-view-only column (Wins, Noms, Credits).
+    const phoneKey = () => ["score", "peak", "prime"].includes(sortKey) ? sortKey : "score";
 
     let data, prep, careers = [], sortKey = "score";
     let limit = 50;  // how many rows the list shows (the Show dropdown under it)
@@ -335,20 +339,21 @@
       const matches = query ? sorted.filter(c => c.name.toLowerCase().includes(query)) : sorted;
       const rows = matches.slice(0, limit);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
-      const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      const th = k => `<th class="sort${sortKey === k ? " active" : ""}${phoneKey() === k ? "" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      const thw = k => `<th class="sort col-wh${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Most honored performance</th>
-        <th class="col-wh">Wins / Noms</th><th class="col-wh">Credits</th></tr></thead><tbody>`;
+        ${thw("wins")}${thw("honors")}${thw("films")}</tr></thead><tbody>`;
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
           <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Most honored: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
-          <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
-          <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
-          <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
+          <td class="num${sortKey === "score" ? " main" : ""}${phoneKey() === "score" ? "" : " off"}">${fmt(c.score)}</td>
+          <td class="num${sortKey === "peak" ? " main" : ""}${phoneKey() === "peak" ? "" : " off"}">${fmt(c.peak)}</td>
+          <td class="num${sortKey === "prime" ? " main" : ""}${phoneKey() === "prime" ? "" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
           <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
-          <td class="wh">${c.wins} / ${c.honors}</td><td class="wh">${c.films || ""}</td></tr>`;
-        if (open) html += `<tr class="detail"><td colspan="8">${PersonCharts.html(c, data)}</td></tr>`;
+          ${["wins", "honors", "films"].map(k => `<td class="wh${sortKey === k ? " main" : ""}">${c[k] || (k === "films" ? "" : 0)}</td>`).join("")}</tr>`;
+        if (open) html += `<tr class="detail"><td colspan="9">${PersonCharts.html(c, data)}</td></tr>`;
       }
       html += "</tbody></table></div>";
       if (matches.length > SHOW[0]) {
@@ -359,10 +364,11 @@
     }
 
     function sortedList(list) {
-      const sorted = [...list].sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+      const v = c => c[sortKey] || 0;  // a few people have no film count
+      const sorted = [...list].sort((a, b) => v(b) - v(a) || b.score - a.score);
       // Ties (equal before rounding, allowing for float noise) share a rank,
       // shown as "t5, t5, 7"
-      const same = (a, b) => Math.abs(a[sortKey] - b[sortKey]) < 1e-9;
+      const same = (a, b) => Math.abs(v(a) - v(b)) < 1e-9;
       sorted.forEach((c, i) => { c.rank = i && same(c, sorted[i - 1]) ? sorted[i - 1].rank : i + 1; });
       sorted.forEach((c, i) => {
         c.tied = (i > 0 && same(c, sorted[i - 1])) || (i < sorted.length - 1 && same(c, sorted[i + 1]));
