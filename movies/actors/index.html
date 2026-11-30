@@ -188,6 +188,7 @@
 
     <div class="notes" id="how">
       <h3>How it works</h3>
+      <p>These rank careers by how much awards recognition they got, not by judgment of quality.</p>
       <p><b>Oscars</b> 5 per nom, +5 for win<br>
         <b>SAG, BAFTA, Globes, Critics&rsquo; Choice</b> 3 per nom, +3 for win<br>
         <b>NY, LA, National Society critics</b> 2 per nom, +2 for win (name winners only)<br>
@@ -195,8 +196,8 @@
       <p>A performance gets full points for its best honor. Each ensuing award counts less.
         Partly adjusted for era; each performance is graded against a blend of the highest possible score that year (a sweep of all awards) and a sweep today.
         Supporting roles get two-thirds the value of leading roles.</p>
-      <p><b>Career</b> adds up every performance. <b>Peak</b> is the best three performances.
-        <b>Prime</b> is the best 10-year stretch.</p>
+      <p><b>Career</b> adds up every performance. <b>Peak</b> is the three most honored performances.
+        <b>Prime</b> is the most honored 10-year stretch.</p>
       <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
         <span id="span"></span>.
         <span id="updated"></span></p>
@@ -336,12 +337,12 @@
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
       const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
-        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Best performance</th>
+        ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Most honored performance</th>
         <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
-          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Best: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}<div class="sub"><span class="best-line">Most honored: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "total credit") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>

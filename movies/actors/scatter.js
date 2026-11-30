@@ -4,7 +4,7 @@
 // clicking a dot opens that person's two charts (charts.js) under the scatter.
 // Needs score.js, charts.js, scatter.css and the page's markup (#chart, #tip,
 // #person, #who, #everyone, #wrap, #updated).
-//   scatterPage({ key: "peak", label: "Peak (best three performances)",
+//   scatterPage({ key: "peak", label: "Peak (three most honored performances)",
 //                 tip: c => `Peak ${c.peak.toFixed(1)}` })
 
 function scatterPage(X) {
