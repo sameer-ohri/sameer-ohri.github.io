@@ -146,7 +146,7 @@
 
     td.conf { color: #666; }
     /* A team with a phone name (data "short") carries both; phones show the short one. */
-    td.team .short { display: none; }
+    td.team .short, td.opp .short { display: none; }
     td.rec { color: #444; }
     td.pr { font-variant-numeric: tabular-nums; font-weight: 600; color: #002868; }
 
@@ -192,8 +192,8 @@
       td.pr { padding-left: 4px; padding-right: 4px; }
       td.team { white-space: normal; padding-left: 2px; }
       td.conf { padding-right: 8px; }
-      td.team .full { display: none; }
-      td.team .short { display: inline; }
+      td.team .full, td.opp .full { display: none; }
+      td.team .short, td.opp .short { display: inline; }
     }
 
     /* Narrowest phones (320px, e.g. iPhone SE): slightly smaller text and tighter cells so
@@ -441,6 +441,14 @@
       return t ? `<p class="title-odds">Outright conf title odds: ${pct(t.out)}. At least a share: ${pct(t.share)}</p>` : "";
     }
 
+    // An opponent's name, with the same phone short name the main table uses ("UTRGV").
+    function oppName(team) {
+      const t = DATA && DATA.teams.find(x => x.team === team);
+      return t && t.short
+        ? `<span class="full">${esc(team)}</span><span class="short">${esc(t.short)}</span>`
+        : esc(team);
+    }
+
     // "2026-11-10" → "Nov. 10"
     function shortDate(iso) {
       const [y, m, d] = iso.split("-").map(Number);
@@ -463,7 +471,7 @@
           <tbody>${games.map(g => `<tr>
             <td class="num">${g.rk ?? ""}</td>
             <td>${esc(shortDate(g.d))}</td>
-            <td class="opp">${g.ork != null ? `<span class="ork">${g.ork}</span> ` : ""}${esc(g.opp)}${g.loc ? ` <span class="loc">${esc(g.loc)}</span>` : ""}</td>
+            <td class="opp">${g.ork != null ? `<span class="ork">${g.ork}</span> ` : ""}${oppName(g.opp)}${g.loc ? ` <span class="loc">${esc(g.loc)}</span>` : ""}</td>
             <td>${esc(g.res)}</td>
           </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
         fitSchedule(el);
