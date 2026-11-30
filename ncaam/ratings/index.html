@@ -137,6 +137,9 @@
     /* The page's table header rule (sticky, for the main table) would pin this header to the bottom */
     table.sched th { background: #f2f4f7; color: #444; font-weight: 600; position: static; cursor: default; user-select: auto; z-index: auto; }
     table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
+    /* H / A / N (home, away, neutral) before each opponent */
+    table.sched .loc { color: #888; }
+    table.sched.fit th, table.sched.fit td { font-size: inherit; }
     .title-odds { font-size: 13px; color: #444; margin: 10px 0 2px; text-align: center; white-space: nowrap; }
 
     td.conf { color: #666; }
@@ -170,6 +173,7 @@
     /* Phone: bigger text (15px), narrower page edges and cells, so all four columns fit
        without sideways scrolling; the few longest team names wrap on the narrowest phones. */
     @media (max-width: 480px) {
+      table.sched th, table.sched td { padding: 6px 3px; }
       /* Tighter top so more rows fit below the frozen part */
       body { padding: 0 10px 10px; }
       .frozen { padding-top: 12px; }
@@ -195,7 +199,7 @@
       body { padding-left: 6px; padding-right: 6px; }
       th, td { font-size: 14px; padding: 9px 3px; }
       td.team { padding-left: 1px; }
-      .title-odds { font-size: 12px; }
+      .title-odds { font-size: 11px; }
       td.conf { padding-right: 4px; }
     }
   </style>
@@ -452,16 +456,34 @@
           return;
         }
         el.innerHTML = `<div class="sched-wrap"><table class="sched">
-          <thead><tr><th>Rank</th><th>Date</th><th>Opponent</th><th>Result</th></tr></thead>
+          <thead><tr><th>Rk</th><th>Date</th><th>Opponent</th><th>Result</th></tr></thead>
           <tbody>${games.map(g => `<tr>
             <td class="num">${g.rk ?? ""}</td>
             <td>${esc(shortDate(g.d))}</td>
-            <td>${esc(g.opp)}</td>
+            <td>${g.loc ? `<span class="loc">${esc(g.loc)}</span> ` : ""}${esc(g.opp)}</td>
             <td>${esc(g.res)}</td>
           </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
+        fitSchedule(el);
       }).catch(() => {
         el.innerHTML = `<p class="chart-empty">Could not load the games.</p>`;
       });
+    }
+
+    // A schedule with very long opponent names can be wider than a phone: shrink its text half a
+    // pixel at a time (down to 10px) until the ratings table fits the screen again.
+    function fitSchedule(el) {
+      const sched = el.querySelector("table.sched");
+      const main = el.closest("table");
+      if (!sched || !main) return;
+      const box = main.parentElement; // the table's frame (.table-wrap): fixed width, inside its border
+      // On phones the cells take their size from the page's own th/td rule (15px), so the
+      // shrink goes on the cells (class "fit" makes them follow the table's size).
+      let size = parseFloat(getComputedStyle(sched.querySelector("td") || sched).fontSize);
+      while (main.offsetWidth > box.clientWidth && size > 10) {
+        size -= 0.5;
+        sched.classList.add("fit");
+        sched.style.fontSize = `${size}px`;
+      }
     }
 
     function loadHistory() {
