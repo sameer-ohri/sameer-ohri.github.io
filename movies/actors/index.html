@@ -129,7 +129,9 @@
     .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
     .notes p { margin: 0 0 10px; }
     /* Points table in How it works */
-    .points { border-collapse: collapse; margin: 0 0 4px; font-size: 13px; color: #555; }
+    .points { width: auto; border-collapse: collapse; margin: 0 0 4px; font-size: 13px; color: #555; background: none; }
+    .points th, .points td, .points tr:hover td { background: none; position: static; border-radius: 0; }
+    .points tbody tr:last-child td, .points tbody tr:last-child th { border-bottom: 1px solid #eee; }
     .points th, .points td { padding: 3px 12px 3px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid #eee; }
     .points thead th { font-weight: 600; color: #333; border-bottom: 1px solid #ccc; }
     .points tbody th { font-weight: 600; color: #333; }
