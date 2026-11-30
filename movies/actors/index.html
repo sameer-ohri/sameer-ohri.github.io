@@ -372,7 +372,7 @@
           <td class="num${sortKey === "score" ? " main" : ""}${phoneKey() === "score" ? "" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : ""}${phoneKey() === "peak" ? "" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : ""}${phoneKey() === "prime" ? "" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
-          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})${tied(c)}</span></td>
+          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})${tiedWide(c)}</span></td>
           ${["wins", "honors", "films"].map(k => `<td class="wh${sortKey === k ? " main" : ""}">${c[k] || (k === "films" ? "" : 0)}</td>`).join("")}</tr>`;
         if (open) html += `<tr class="detail"><td colspan="9">${PersonCharts.html(c, data)}</td></tr>`;
       }
@@ -400,6 +400,7 @@
 
     // "+2" after the most honored film: how many other films tied it (Sameer)
     const tied = c => c.bestTies ? ` +${c.bestTies}` : "";
+    const tiedWide = c => c.bestTies ? ` +${c.bestTies} other${c.bestTies === 1 ? "" : "s"}` : "";  // wide view spells it out
     const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
     const careerOf = person => careers.find(c => c.person === person);
