@@ -140,6 +140,7 @@
     /* H / A / N (home, away, neutral) before each opponent */
     table.sched .loc { color: #888; }
     table.sched.fit th, table.sched.fit td { font-size: inherit; }
+    table.sched.wrap td.opp { white-space: normal; }
     .title-odds { font-size: 13px; color: #444; margin: 10px 0 2px; text-align: center; white-space: nowrap; }
 
     td.conf { color: #666; }
@@ -199,7 +200,7 @@
       body { padding-left: 6px; padding-right: 6px; }
       th, td { font-size: 14px; padding: 9px 3px; }
       td.team { padding-left: 1px; }
-      .title-odds { font-size: 11px; }
+      .title-odds { font-size: 12px; white-space: normal; }
       td.conf { padding-right: 4px; }
     }
   </style>
@@ -460,7 +461,7 @@
           <tbody>${games.map(g => `<tr>
             <td class="num">${g.rk ?? ""}</td>
             <td>${esc(shortDate(g.d))}</td>
-            <td>${g.loc ? `<span class="loc">${esc(g.loc)}</span> ` : ""}${esc(g.opp)}</td>
+            <td class="opp">${g.loc ? `<span class="loc">${esc(g.loc)}</span> ` : ""}${esc(g.opp)}</td>
             <td>${esc(g.res)}</td>
           </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
         fitSchedule(el);
@@ -470,7 +471,8 @@
     }
 
     // A schedule with very long opponent names can be wider than a phone: shrink its text half a
-    // pixel at a time (down to 10px) until the ratings table fits the screen again.
+    // pixel at a time, no smaller than 13px, until the ratings table fits the screen again. If it
+    // still doesn't fit (the smallest phones), long opponent names wrap to a second line instead.
     function fitSchedule(el) {
       const sched = el.querySelector("table.sched");
       const main = el.closest("table");
@@ -479,11 +481,12 @@
       // On phones the cells take their size from the page's own th/td rule (15px), so the
       // shrink goes on the cells (class "fit" makes them follow the table's size).
       let size = parseFloat(getComputedStyle(sched.querySelector("td") || sched).fontSize);
-      while (main.offsetWidth > box.clientWidth && size > 10) {
+      while (main.offsetWidth > box.clientWidth && size > 13) {
         size -= 0.5;
         sched.classList.add("fit");
         sched.style.fontSize = `${size}px`;
       }
+      if (main.offsetWidth > box.clientWidth) sched.classList.add("wrap");
     }
 
     function loadHistory() {
