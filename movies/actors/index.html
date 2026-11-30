@@ -338,7 +338,7 @@
       const th = k => `<th class="sort${sortKey === k ? " active" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Most honored performance</th>
-        <th class="col-wh">Wins / Noms</th></tr></thead><tbody>`;
+        <th class="col-wh">Wins / Noms</th><th class="col-wh">Credits</th></tr></thead><tbody>`;
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
@@ -347,8 +347,8 @@
           <td class="num${sortKey === "peak" ? " main" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
           <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
-          <td class="wh">${c.wins} / ${c.honors}</td></tr>`;
-        if (open) html += `<tr class="detail"><td colspan="7">${PersonCharts.html(c, data)}</td></tr>`;
+          <td class="wh">${c.wins} / ${c.honors}</td><td class="wh">${c.films || ""}</td></tr>`;
+        if (open) html += `<tr class="detail"><td colspan="8">${PersonCharts.html(c, data)}</td></tr>`;
       }
       html += "</tbody></table></div>";
       if (matches.length > SHOW[0]) {
