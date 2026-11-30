@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "updated": "2026-11-30 06:50",
+ "updated": "2026-11-30 11:53",
  "source_date": "2026-11-30",
  "teams": [
   {
@@ -2230,17 +2230,17 @@
   },
   {
    "rk": 278,
-   "team": "Southeast Missouri",
-   "short": "SE Missouri",
-   "conf": "Ohio Valley",
+   "team": "Jacksonville",
+   "conf": "ASUN",
    "w": 1,
    "l": 5,
    "pr": -7.57
   },
   {
    "rk": 279,
-   "team": "Jacksonville",
-   "conf": "ASUN",
+   "team": "Southeast Missouri",
+   "short": "SE Missouri",
+   "conf": "Ohio Valley",
    "w": 1,
    "l": 5,
    "pr": -7.57
