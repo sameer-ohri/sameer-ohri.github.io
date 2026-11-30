@@ -136,7 +136,9 @@
     .points thead th { font-weight: 600; color: #333; border-bottom: 1px solid #ccc; }
     .points tbody th { font-weight: 600; color: #333; }
     .points td:nth-child(3), .points td:nth-child(4), .points thead th:nth-child(3), .points thead th:nth-child(4) { text-align: center; padding-right: 8px; }
-    .points tr.tier-start th, .points tr.tier-start td { border-bottom: none; }
+    .points tr.tier-start td { border-bottom: none; }
+    .points th[rowspan] { vertical-align: middle; }
+    .points tr.tier-cont td:nth-child(2) { text-align: center; padding-right: 8px; }  /* the merged Tier 3 cell shifts this row */
     .notes p.points-note { font-size: 12px; color: #777; }
 
     @media (min-width: 768px) {
@@ -207,8 +209,8 @@
         <tbody>
           <tr><th>Tier 1</th><td>Oscars</td><td>5</td><td>10</td></tr>
           <tr><th>Tier 2</th><td>SAG, BAFTA, Globes, Critics&rsquo; Choice</td><td>3</td><td>6</td></tr>
-          <tr class="tier-start"><th>Tier 3</th><td>NY Critics, National Society Critics</td><td>&ndash;</td><td>4</td></tr>
-          <tr class="tier-cont"><th></th><td>LA Critics</td><td>2*</td><td>4</td></tr>
+          <tr class="tier-start"><th rowspan="2">Tier 3</th><td>NY Critics, National Society Critics</td><td>&ndash;</td><td>4</td></tr>
+          <tr class="tier-cont"><td>LA Critics</td><td>2*</td><td>4</td></tr>
           <tr><th>Tier 4</th><td>Spirit, Gotham</td><td>1</td><td>2</td></tr>
         </tbody>
       </table>
