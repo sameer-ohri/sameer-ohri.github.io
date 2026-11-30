@@ -176,6 +176,7 @@
        without sideways scrolling; the few longest team names wrap on the narrowest phones. */
     @media (max-width: 480px) {
       table.sched th, table.sched td { padding: 6px 3px; }
+      tr.detail td { padding-left: 4px; padding-right: 4px; } /* chart and games use the full row width */
       /* Tighter top so more rows fit below the frozen part */
       body { padding: 0 10px 10px; }
       .frozen { padding-top: 12px; }
