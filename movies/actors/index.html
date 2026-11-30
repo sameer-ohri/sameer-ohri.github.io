@@ -90,7 +90,9 @@
     th:first-child { border-top-left-radius: 10px; }
     th:last-child { border-top-right-radius: 10px; }
     th.sort { cursor: pointer; user-select: none; }
-    th.active::after { content: " \25BC"; font-size: 10px; }
+    th.active::after, .sort-part.active::after { content: " \25BC"; font-size: 10px; }
+    .sort-part { cursor: pointer; }
+    td.wh .main-part { font-weight: 600; color: #002868; }
     th small { display: block; font-weight: 400; font-size: 11px; color: #777; }
     td.rk { color: #666; white-space: nowrap; font-size: 16px; }
     td.name { text-align: left; font-weight: 500; }
@@ -340,10 +342,12 @@
       const rows = matches.slice(0, limit);
       if (!rows.length) return `<p class="empty-line">${query ? "No one matches that search." : "No one to show."}</p>`;
       const th = k => `<th class="sort${sortKey === k ? " active" : ""}${phoneKey() === k ? "" : " off"}" data-sort="${k}">${COLS[k]}</th>`;
+      // Wins / Noms: one column, each half sorts on its own
+      const part = k => `<span class="sort-part${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</span>`;
       const thw = k => `<th class="sort col-wh${sortKey === k ? " active" : ""}" data-sort="${k}">${COLS[k]}</th>`;
       let html = `<div class="table-wrap"><table><thead><tr><th></th><th style="text-align:left">Name</th>
         ${th("score")}${th("peak")}${th("prime")}<th class="col-best" style="text-align:left">Most honored performance</th>
-        ${thw("wins")}${thw("honors")}${thw("films")}</tr></thead><tbody>`;
+        <th class="col-wh">${part("wins")} / ${part("honors")}</th>${thw("films")}</tr></thead><tbody>`;
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
@@ -352,8 +356,8 @@
           <td class="num${sortKey === "peak" ? " main" : ""}${phoneKey() === "peak" ? "" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : ""}${phoneKey() === "prime" ? "" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
           <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
-          ${["wins", "honors", "films"].map(k => `<td class="wh${sortKey === k ? " main" : ""}">${c[k] || (k === "films" ? "" : 0)}</td>`).join("")}</tr>`;
-        if (open) html += `<tr class="detail"><td colspan="9">${PersonCharts.html(c, data)}</td></tr>`;
+          <td class="wh">${["wins", "honors"].map(k => sortKey === k ? `<span class="main-part">${c[k]}</span>` : c[k]).join(" / ")}</td><td class="wh${sortKey === "films" ? " main" : ""}">${c.films || ""}</td></tr>`;
+        if (open) html += `<tr class="detail"><td colspan="8">${PersonCharts.html(c, data)}</td></tr>`;
       }
       html += "</tbody></table></div>";
       if (matches.length > SHOW[0]) {
@@ -444,7 +448,7 @@
     addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBestLines, 150); });
 
     document.getElementById("lists").addEventListener("click", e => {
-      const th = e.target.closest("th.sort");
+      const th = e.target.closest("th.sort, .sort-part");
       if (th) { setSort(th.dataset.sort); return; }
       const col = e.target.closest(".year-col");
       if (col) return;  // a year bar: its tip (charts.js)
