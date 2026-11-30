@@ -136,6 +136,7 @@
     table.sched th, table.sched td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #eef0f3; white-space: nowrap; }
     /* The page's table header rule (sticky, for the main table) would pin this header to the bottom */
     table.sched th { background: #f2f4f7; color: #444; font-weight: 600; position: static; cursor: default; user-select: auto; z-index: auto; }
+    table.sched .c { text-align: center; }
     table.sched td.num { text-align: center; color: #666; font-variant-numeric: tabular-nums; }
     /* Opponent cell: their place that day, the name, then H / A / N (home, away, neutral) */
     table.sched .ork { color: #666; font-variant-numeric: tabular-nums; }
@@ -467,12 +468,12 @@
           return;
         }
         el.innerHTML = `<div class="sched-wrap"><table class="sched">
-          <thead><tr><th>Rk</th><th>Date</th><th>Opponent</th><th>Result</th></tr></thead>
+          <thead><tr><th>Rk</th><th>Date</th><th class="c">Opponent</th><th class="c">Result</th></tr></thead>
           <tbody>${games.map(g => `<tr>
             <td class="num">${g.rk ?? ""}</td>
             <td>${esc(shortDate(g.d))}</td>
-            <td class="opp">${g.ork != null ? `<span class="ork">${g.ork}</span> ` : ""}${oppName(g.opp)}${g.loc ? ` <span class="loc">${esc(g.loc)}</span>` : ""}</td>
-            <td>${esc(g.res)}</td>
+            <td class="opp c">${g.ork != null ? `<span class="ork">${g.ork}</span> ` : ""}${oppName(g.opp)}${g.loc ? ` <span class="loc">${esc(g.loc)}</span>` : ""}</td>
+            <td class="c">${esc(g.res)}</td>
           </tr>`).join("")}</tbody></table></div>` + titleOddsLine(openTeam);
         fitSchedule(el);
       }).catch(() => {
