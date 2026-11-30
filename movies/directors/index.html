@@ -221,7 +221,7 @@
   </div>
 
   <!-- Change ?v= whenever score.js, charts.js or charts.css changes, so browsers don't keep the old copy -->
-  <script src="../actors/score.js?v=2026-11-29h"></script>
+  <script src="../actors/score.js?v=2026-11-30a"></script>
   <script src="../actors/charts.js?v=2026-11-29c"></script>
   <script>
     const DATA_URL = "data/honors.json";
@@ -358,11 +358,11 @@
       for (const c of rows) {
         const open = c.person === openPerson;
         html += `<tr class="person${open ? " open" : ""}" data-person="${c.person}" aria-expanded="${open}"><td class="rk">${c.tied ? "t" : ""}${c.rank}</td>
-          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}${mark(c)}<div class="sub"><span class="best-line">Most honored: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "film") : ""}</div></td>
+          <td class="name"><span class="caret" aria-hidden="true">${open ? "&#9660;" : "&#9654;&#xFE0E;"}</span>${esc(c.name)}${mark(c)}<div class="sub"><span class="best-line">Most honored: <i>${esc(title(c.bestFilm))}</i> (${c.bestYear})${tied(c)}</span><br>${plural(c.wins, "win")} / ${plural(c.honors, "nom")}${c.films ? " / " + plural(c.films, "film") : ""}</div></td>
           <td class="num${sortKey === "score" ? " main" : ""}${phoneKey() === "score" ? "" : " off"}">${fmt(c.score)}</td>
           <td class="num${sortKey === "peak" ? " main" : ""}${phoneKey() === "peak" ? "" : " off"}">${fmt(c.peak)}</td>
           <td class="num${sortKey === "prime" ? " main" : ""}${phoneKey() === "prime" ? "" : " off"}">${fmt(c.prime)}<span class="yrs">${c.primeYears}</span></td>
-          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})</span></td>
+          <td class="best"><i>${esc(title(c.bestFilm))}</i> <span class="yr">(${c.bestYear})${tied(c)}</span></td>
           ${["wins", "honors", "films"].map(k => `<td class="wh${sortKey === k ? " main" : ""}">${c[k] || (k === "films" ? "" : 0)}</td>`).join("")}</tr>`;
         if (open) html += `<tr class="detail"><td colspan="9">${chartsHtml(c)}</td></tr>`;
       }
@@ -392,6 +392,8 @@
     // The shared charts call each film a "performance"; here it's a film
     const chartsHtml = c => PersonCharts.html(c, data).replace(">Points by performance<", ">Points by film<");
 
+    // "+2" after the most honored film: how many other films tied it (Sameer)
+    const tied = c => c.bestTies ? ` +${c.bestTies}` : "";
     const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
     const careerOf = person => careers.find(c => c.person === person);

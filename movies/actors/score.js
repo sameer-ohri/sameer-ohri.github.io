@@ -68,7 +68,8 @@ function rateCareers(prep, selected) {
     // can come a film year later (a later release in one country, e.g. BAFTA
     // for A Streetcar Named Desire), and a season can't beat perfect.
     const mask = (data.years[year - data.first_year] & selMask) | ownMask;
-    const perf = { film, year, imdb, wiki, score: raw / yardstick(mask) * data.perfect, honors: pts.length, wins };
+    const perf = { film, year, imdb, wiki, score: raw / yardstick(mask) * data.perfect, honors: pts.length, wins,
+      allHonors: perfHonors[pi].length };  // every award, for breaking ties
     if (!byPerson.has(person)) byPerson.set(person, []);
     byPerson.get(person).push(perf);
   });
@@ -79,8 +80,13 @@ function rateCareers(prep, selected) {
     let score = 0, honors = 0, wins = 0, best = ps[0];
     for (const p of ps) {
       score += p.score; honors += p.honors; wins += p.wins;
-      if (p.score > best.score) best = p;
+      // Most honored: ties on score go to more honors across all awards, then
+      // the earlier film, then list order (Sameer, 2026-11-30; same as score.py)
+      const tie = Math.abs(p.score - best.score) <= 1e-9;
+      if ((!tie && p.score > best.score) ||
+          (tie && (p.allHonors > best.allHonors || (p.allHonors === best.allHonors && p.year < best.year)))) best = p;
     }
+    const bestTies = ps.filter(p => p !== best && Math.abs(p.score - best.score) <= 1e-9).length;
     const peak = ps.map(p => p.score).sort((x, y) => y - x)
       .slice(0, data.peak_performances).reduce((x, y) => x + y, 0);
     // Prime: best run of consecutive film years (earliest start wins a tie)
@@ -100,7 +106,7 @@ function rateCareers(prep, selected) {
     careers.push({
       person, name, gender, films, score, peak, prime,
       primeYears: `${primeStart}-${primeStart + data.prime_years - 1}`,
-      bestFilm: best.film, bestYear: best.year, best: best.score,
+      bestFilm: best.film, bestYear: best.year, best: best.score, bestTies,
       performances: ps.length, honors, wins, yearTotals: yearTot, perfs: ps,
     });
   }
