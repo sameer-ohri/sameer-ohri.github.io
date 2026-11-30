@@ -405,9 +405,11 @@
       fitBestLines();
     }
 
-    // Narrow view: a "Best:" line that would break onto two lines gets a smaller
-    // font, half a pixel at a time, down to 9px. Lines that fit keep the normal size.
-    const LINE_FONT = 12, MIN_FONT = 9;
+    // Narrow view: a "Most honored:" line that would break onto two lines gets a
+    // smaller font, half a pixel at a time, down to 11px. If it still doesn't
+    // fit, it goes back to the normal size and wraps (Sameer: an extra line beats
+    // tiny text). Lines that fit keep the normal size.
+    const LINE_FONT = 12, MIN_FONT = 11;
     function lineCount(el) {
       return new Set([...el.getClientRects()].map(r => Math.round(r.top))).size;
     }
@@ -420,6 +422,7 @@
           size -= 0.5;
           line.style.fontSize = size + "px";
         }
+        if (lineCount(line) > 1) line.style.fontSize = "";  // wraps anyway: full size
       }
     }
     // Phone turned sideways or window resized: fit again
