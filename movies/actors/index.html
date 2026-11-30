@@ -128,6 +128,14 @@
     .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
     .notes h3 { font-size: 14px; color: #333; margin: 0 0 4px; }
     .notes p { margin: 0 0 10px; }
+    /* Points table in How it works */
+    .points { border-collapse: collapse; margin: 0 0 4px; font-size: 13px; color: #555; }
+    .points th, .points td { padding: 3px 12px 3px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid #eee; }
+    .points thead th { font-weight: 600; color: #333; border-bottom: 1px solid #ccc; }
+    .points tbody th { font-weight: 600; color: #333; }
+    .points td:nth-child(3), .points td:nth-child(4), .points thead th:nth-child(3), .points thead th:nth-child(4) { text-align: center; padding-right: 8px; }
+    .points tr.tier-start th, .points tr.tier-start td { border-bottom: none; }
+    .notes p.points-note { font-size: 12px; color: #777; }
 
     @media (min-width: 768px) {
       table { font-size: 15px; }
@@ -192,13 +200,20 @@
     <div class="notes" id="how">
       <h3>How it works</h3>
       <p>Rankings based solely on awards recognition. Not a judgment of the quality of their work.</p>
-      <p><b>Oscars</b> 5 per nom, +5 for win<br>
-        <b>SAG, BAFTA, Globes, Critics&rsquo; Choice</b> 3 per nom, +3 for win<br>
-        <b>NY, LA, National Society critics</b> 2 per nom, +2 for win (name winners only)<br>
-        <b>Spirit, Gotham</b> 1 per nom, +1 for win</p>
-      <p>A performance gets full points for its best honor. Each ensuing award counts less.
-        Partially adjusted for era to adjust for number of modern awards.
-        Supporting roles get two-thirds the value of leading roles.</p>
+      <table class="points">
+        <thead><tr><th></th><th>Awards</th><th>Nom</th><th>Win</th></tr></thead>
+        <tbody>
+          <tr><th>Tier 1</th><td>Oscars</td><td>5</td><td>10</td></tr>
+          <tr><th>Tier 2</th><td>SAG, BAFTA, Globes, Critics&rsquo; Choice</td><td>3</td><td>6</td></tr>
+          <tr class="tier-start"><th>Tier 3</th><td>NY, National Society critics</td><td>&ndash;</td><td>4</td></tr>
+          <tr class="tier-cont"><th></th><td>LA critics</td><td>2*</td><td>4</td></tr>
+          <tr><th>Tier 4</th><td>Spirit, Gotham</td><td>1</td><td>2</td></tr>
+        </tbody>
+      </table>
+      <p class="points-note">*LA&rsquo;s runner-up counts as a nomination.</p>
+      <p>Supporting roles get two-thirds the value of leading roles.
+        A performance gets full points for its best honor. Each ensuing award counts less.
+        Partially adjusted for era to account for number of modern awards.</p>
       <p><b>Career</b> adds up every performance. <b>Peak</b> is the three most honored performances.
         <b>Prime</b> is the most honored 10-year stretch.</p>
       <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
