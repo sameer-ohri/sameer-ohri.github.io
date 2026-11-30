@@ -138,7 +138,7 @@
     .points td:nth-child(3), .points td:nth-child(4), .points thead th:nth-child(3), .points thead th:nth-child(4) { text-align: center; padding-right: 8px; }
     .points tr.tier-start td { border-bottom: none; }
     .points th[rowspan] { vertical-align: middle; }
-    .points tbody th { padding-right: 8px; }  /* room for "Tier 3*" at phone width */
+    .points tbody th { padding-right: 6px; }  /* room for "Tier 3*" at phone width */
     .points tr.tier-cont td:nth-child(2) { text-align: center; padding-right: 8px; }  /* the merged Tier 3 cell shifts this row */
     .notes p.points-note { font-size: 12px; color: #777; }
 
@@ -182,6 +182,7 @@
   <div class="container">
     <div class="accent-bar"></div>
     <h1>Actor Ratings</h1>
+    <p class="subtitle" id="updated"></p>
     <p class="crosslink"><a href="#how">How It Works</a> · <a href="peak-vs-career/">Peak vs. Career</a> · <a href="../directors/">Directors</a> · <a href="/">Home</a></p>
 
     <div class="filters">
@@ -222,8 +223,7 @@
       <p><b>Career</b> adds up every performance. <b>Peak</b> is the three most honored performances.
         <b>Prime</b> is the most honored 10-year stretch.</p>
       <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
-        <span id="span"></span>. Film credits from <a href="https://www.imdb.com/">IMDb</a>.
-        <span id="updated"></span></p>
+        <span id="span"></span>. Film credits from <a href="https://www.imdb.com/">IMDb</a>.</p>
     </div>
   </div>
 
@@ -521,8 +521,10 @@
       document.getElementById("span").textContent =
         `${data.first_year}–${data.first_year + data.years.length - 1}`;
       const [y, m, day] = data.updated.split("-").map(Number);
-      document.getElementById("updated").textContent = "Updated " +
-        new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ".";
+      // Top of the page, as on the hoops and MLB pages: "Updated Sunday, Nov. 29" (AP-style month, no time)
+      const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+      const weekday = new Date(y, m - 1, day).toLocaleDateString("en-US", { weekday: "long" });
+      document.getElementById("updated").textContent = `Updated ${weekday}, ${MONTHS[m - 1]} ${day}`;
       buildAwards();
       recalc();
       openFromHash(startHash);
