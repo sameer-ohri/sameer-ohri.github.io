@@ -164,7 +164,7 @@
   <script>
     const DATA_URL = "../ratings/data/rankings_latest.json";
     const SIMS_URL = "data/conference_sims.json";
-    let SIMS = {};          // conference name -> { date, teams: [{ team, short, w, l, out, share }] }
+    let SIMS = {};          // conference name -> { date, teams: [{ team, short, w, l, out, share, tourney? }] }
     const OPEN = new Set(); // conferences whose panel is open
     let NAT_RK = {};        // team -> national place in the points rating (the ratings page's Rk)
 
@@ -245,9 +245,11 @@
     }
 
     // The open panel: teams in projected finish order, expected conference record,
-    // chance of the regular-season title outright and of a share (tied for first).
+    // chance of the regular-season title outright and of a share (tied for first), and of
+    // winning the conference tournament where the sims have its bracket ("Tourney").
     function panel(conf) {
       const s = SIMS[conf];
+      const tourney = s.teams.some(t => t.tourney !== undefined);
       const rows = s.teams.map(t => `<tr>
           <td class="nrk">${NAT_RK[t.team] ?? ""}</td>
           <td class="team">${t.short
@@ -255,11 +257,12 @@
             : esc(t.team)}</td>
           <td>${t.w}&ndash;${t.l}</td>
           <td>${pct(t.out)}</td>
-          <td>${pct(t.share)}</td>
+          <td>${pct(t.share)}</td>${tourney ? `
+          <td>${pct(t.tourney ?? 0)}</td>` : ""}
         </tr>`).join("");
       return `<tr class="panel"><td colspan="${COLS.length}">
           <table class="sim">
-            <thead><tr><th class="nrk">Rk</th><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th></tr></thead>
+            <thead><tr><th class="nrk">Rk</th><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th>${tourney ? "<th>Tourney</th>" : ""}</tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </td></tr>`;
