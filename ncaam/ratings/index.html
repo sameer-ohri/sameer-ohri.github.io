@@ -143,6 +143,14 @@
     table.sched .loc { color: #888; }
     table.sched.fit th, table.sched.fit td { font-size: inherit; }
     table.sched.wrap td.opp { white-space: normal; }
+    /* Wider than a phone: set column shares so Opponent sits in the middle of the panel
+       (Rk + Date = Result = 25%). Phones keep the content-sized columns. */
+    @media (min-width: 481px) {
+      table.sched th:nth-child(1) { width: 10%; }
+      table.sched th:nth-child(2) { width: 15%; }
+      table.sched th:nth-child(3) { width: 50%; }
+      table.sched th:nth-child(4) { width: 25%; }
+    }
     .title-odds { font-size: 13px; color: #444; margin: 10px 0 2px; text-align: center; white-space: nowrap; }
 
     td.conf { color: #666; }
