@@ -246,7 +246,7 @@
 
     // The open panel: teams in projected finish order, expected conference record,
     // chance of the regular-season title outright and of a share (tied for first), and of
-    // winning the conference tournament where the sims have its bracket ("Tourney").
+    // winning the conference tournament where the sims have its bracket ("Tourn").
     function panel(conf) {
       const s = SIMS[conf];
       const tourney = s.teams.some(t => t.tourney !== undefined);
@@ -262,7 +262,7 @@
         </tr>`).join("");
       return `<tr class="panel"><td colspan="${COLS.length}">
           <table class="sim">
-            <thead><tr><th class="nrk">Rk</th><th class="team">Team</th><th>Proj. Rec.</th><th>Outright</th><th>Share</th>${tourney ? "<th>Tourney</th>" : ""}</tr></thead>
+            <thead><tr><th class="nrk">Rk</th><th class="team">Team</th><th>Proj.<br>Rec.</th><th>Solo</th><th>Share</th>${tourney ? "<th>Tourn</th>" : ""}</tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </td></tr>`;
