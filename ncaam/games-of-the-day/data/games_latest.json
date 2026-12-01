@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "updated": "2026-12-01 06:53",
+ "updated": "2026-12-01 12:17",
  "games": [
   {
    "time": "11:00 AM",
@@ -312,6 +312,20 @@
   },
   {
    "time": "7:00 PM",
+   "tv": "BTN",
+   "tv_url": "https://www.bigtenplus.com/en-int/page/home",
+   "visitor": "362 Mississippi Valley St.",
+   "home": "33 Michigan",
+   "venue": "Crisler Center (Ann Arbor, MI)",
+   "prediction": "Michigan, 99-59 (99%)",
+   "qual": 19.7,
+   "big": false,
+   "uconn": false,
+   "visitor_conf": "SWAC",
+   "home_conf": "B10"
+  },
+  {
+   "time": "7:00 PM",
    "tv": "ESPN+",
    "tv_url": "https://www.espn.com/watch",
    "visitor": "320 Mercyhurst",
@@ -491,20 +505,6 @@
    "uconn": false,
    "visitor_conf": "UAC",
    "home_conf": "BE"
-  },
-  {
-   "time": "8:00 PM",
-   "tv": "BTN",
-   "tv_url": "https://www.bigtenplus.com/en-int/page/home",
-   "visitor": "362 Mississippi Valley St.",
-   "home": "33 Michigan",
-   "venue": "Crisler Center (Ann Arbor, MI)",
-   "prediction": "Michigan, 99-59 (99%)",
-   "qual": 19.7,
-   "big": false,
-   "uconn": false,
-   "visitor_conf": "SWAC",
-   "home_conf": "B10"
   },
   {
    "time": "8:00 PM",
