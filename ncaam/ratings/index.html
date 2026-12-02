@@ -585,7 +585,8 @@
       const cv = document.getElementById("team-chart");
       showTeamSchedule();
       if (!cv) return;
-      loadHistory().then(h => {
+      // The games are only for the dots; if they fail to load, the line still draws.
+      Promise.all([loadHistory(), loadSchedule().catch(() => null)]).then(([h, sched]) => {
         const box = cv.parentElement;
         const series = h.teams[openTeam];
         if (!series || !series.rk.some(v => v != null)) {
@@ -594,6 +595,14 @@
         }
         if (teamChart) teamChart.destroy();
         const { lo: axisLo, hi: axisHi } = axisRange(series.rk);
+        // Dots only on the days the team played (the rank that day is from before the game,
+        // as in the games table); hovering or tapping one shows the game.
+        const gameOn = {};
+        for (const g of (sched && sched.teams[openTeam]) || []) gameOn[g.d] = g;
+        const game = i => gameOn[h.dates[i]];
+        const gameLine = g =>
+          `${g.res} ${g.loc === "A" ? "at" : "vs."} ${g.ork != null ? "No. " + g.ork + " " : ""}${g.opp}` +
+          (g.loc === "N" ? " (neutral)" : "");
         teamChart = new Chart(cv, {
           type: "line",
           data: {
@@ -602,7 +611,9 @@
               data: series.rk,
               borderColor: "#002868",
               backgroundColor: "#002868",
-              pointRadius: 2,
+              pointRadius: c => (game(c.dataIndex) ? 3 : 0),
+              pointHoverRadius: c => (game(c.dataIndex) ? 5 : 0),
+              pointHitRadius: c => (game(c.dataIndex) ? 10 : 0),
               borderWidth: 2,
               tension: 0.25,
             }],
@@ -612,7 +623,14 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: { callbacks: { label: c => "Rank " + c.parsed.y } },
+              tooltip: {
+                filter: item => !!game(item.dataIndex),
+                displayColors: false,
+                callbacks: {
+                  title: items => shortDate(h.dates[items[0].dataIndex]),
+                  label: c => [gameLine(game(c.dataIndex)), "Rank going in: " + c.parsed.y],
+                },
+              },
             },
             scales: {
               y: {
