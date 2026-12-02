@@ -628,7 +628,7 @@
                 displayColors: false,
                 callbacks: {
                   title: items => shortDate(h.dates[items[0].dataIndex]),
-                  label: c => [gameLine(game(c.dataIndex)), "Rank going in: " + c.parsed.y],
+                  label: c => ["Rank going in: " + c.parsed.y, gameLine(game(c.dataIndex))],
                 },
               },
             },
