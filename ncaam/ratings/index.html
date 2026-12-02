@@ -533,20 +533,30 @@
     }
 
     // Label spacing on the rank axis comes from the axis's height in pixels, so labels never
-    // overlap: every 5 places when there is room, else every 10, 25, 50 or 100. Outside the
+    // overlap: every 5 places when there is room, else every 10, 20, 50 or 100. Outside the
     // 1-to-10/15/20 bands, the axis ends are widened to that step so the labels are evenly
-    // spaced (Columbia, about 130 to 235, becomes 125 to 250 labelled every 25). Runs on
-    // every layout, so it follows the chart's size.
-    const RANK_STEPS = [5, 10, 25, 50, 100], LABEL_GAP_PX = 20, GRID_GAP_PX = 10;
-    function fitRankAxis(scale, lo0, hi0) {
+    // spaced, and both ends finish in the same digit, 0 or 5 (Sameer's rule, 2026-12-01):
+    // Columbia, about 130 to 235, becomes 120 to 240 labelled every 20. Runs on every
+    // layout, so it follows the chart's size.
+    const RANK_STEPS = [5, 10, 20, 50, 100], LABEL_GAP_PX = 20, GRID_GAP_PX = 10;
+    function fitRankAxis(scale, lo0, hi0, ranks) {
       // Chart.js calls this before the date labels under the chart take their ~27px of
       // height, so plan for 30px less than the axis has right now.
       const px = scale.height - 30;
       let lo = lo0, hi = hi0, step = 5;
       if (!(lo0 === 1 && hi0 <= 20)) {
+        const vals = ranks.filter(v => v != null);
+        const best = Math.min(...vals), worst = Math.max(...vals);
         for (step of RANK_STEPS) {
           lo = Math.max(1, Math.floor(lo0 / step) * step);
           hi = Math.min(365, Math.ceil(hi0 / step) * step);
+          // Steps of 10 or more already give two ends finishing in 0. With steps of 5,
+          // stretch one end by 5 so both match, on the side where the line is closest
+          // to the edge (or the only side with room, near rank 1 or 365).
+          if ((hi - lo) % 10 === 5) {
+            const downOk = lo - 5 >= 1, upOk = hi + 5 <= 365;
+            if (downOk && (!upOk || best - lo <= hi - worst)) lo -= 5; else if (upOk) hi += 5;
+          }
           if (step * px / (hi - lo) >= LABEL_GAP_PX) break;
         }
       }
@@ -565,7 +575,7 @@
       for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
         if ((v - lo) * pxPer >= LABEL_GAP_PX && (hi - v) * pxPer >= LABEL_GAP_PX) labels.add(v);
       }
-      const finer = { 5: [5], 10: [5], 25: [5], 50: [10, 25], 100: [25, 50] }[step];
+      const finer = { 5: [5], 10: [5], 20: [5, 10], 50: [10, 25], 100: [25, 50] }[step];
       const gridStep = finer.find(s => s * pxPer >= GRID_GAP_PX) || step;
       return { labels, isGrid: v => labels.has(v) || v % gridStep === 0 };
     }
@@ -608,7 +618,7 @@
               y: {
                 reverse: true,
                 title: { display: true, text: "Rank" },
-                afterDataLimits: s => fitRankAxis(s, axisLo, axisHi),
+                afterDataLimits: s => fitRankAxis(s, axisLo, axisHi, series.rk),
                 // Only the ranks rankMarks() picks get a label or a gridline; it reruns
                 // whenever the chart is laid out, so it follows the chart's height.
                 ticks: {
