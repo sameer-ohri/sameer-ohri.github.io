@@ -532,6 +532,22 @@
       return { lo: Math.max(1, lo), hi };
     }
 
+    // Which ranks on the rank axis get a label and which get a gridline, chosen from the
+    // axis's height in pixels so labels never overlap. Labels go every 5 places when there
+    // is room, else every 10, 25, 50 or 100; both ends are always labelled, and a label too
+    // close to an end is dropped. Gridlines go every 5 places unless that is crowded too.
+    const LABEL_GAP_PX = 20, GRID_GAP_PX = 10;
+    function rankMarks(scale) {
+      const lo = scale.min, hi = scale.max, pxPer = scale.height / Math.max(1, hi - lo);
+      const pick = gap => [5, 10, 25, 50, 100].find(s => s * pxPer >= gap) || 100;
+      const step = pick(LABEL_GAP_PX), gridStep = pick(GRID_GAP_PX);
+      const labels = new Set([lo, hi]);
+      for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+        if ((v - lo) * pxPer >= LABEL_GAP_PX && (hi - v) * pxPer >= LABEL_GAP_PX) labels.add(v);
+      }
+      return { labels, isGrid: v => labels.has(v) || v % gridStep === 0 };
+    }
+
     // Draws the open team's rank by day. One y-axis per team, fitted to its own range.
     function showTeamChart() {
       const cv = document.getElementById("team-chart");
@@ -546,7 +562,6 @@
         }
         if (teamChart) teamChart.destroy();
         const { lo: axisLo, hi: axisHi } = axisRange(series.rk);
-        const isLabelled = v => Number.isInteger(v) && (v % 5 === 0 || v === axisLo || v === axisHi);
         teamChart = new Chart(cv, {
           type: "line",
           data: {
@@ -573,14 +588,15 @@
                 min: axisLo,
                 max: axisHi,
                 title: { display: true, text: "Rank" },
-                // Only the labelled ranks get a tick and a gridline: multiples of 5 and the ends.
+                // Only the ranks rankMarks() picks get a label or a gridline; it reruns
+                // whenever the chart is laid out, so it follows the chart's height.
                 ticks: {
                   stepSize: 1,
                   autoSkip: false,
-                  callback: v => (isLabelled(v) ? v : ""),
+                  callback(v) { return rankMarks(this).labels.has(v) ? v : ""; },
                 },
                 grid: {
-                  color: ctx => (isLabelled(ctx.tick.value) ? "#e3e6eb" : "transparent"),
+                  color: ctx => (rankMarks(ctx.scale).isGrid(ctx.tick.value) ? "#e3e6eb" : "transparent"),
                   tickLength: 0,
                 },
               },
