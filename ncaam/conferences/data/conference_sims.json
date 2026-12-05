@@ -1,25 +1,25 @@
 {
- "date": "2026-12-04",
- "updated": "2026-12-04 06:52",
+ "date": "2026-12-05",
+ "updated": "2026-12-05 06:54",
  "confs": {
   "Atlantic 10": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Saint Louis",
      "w": 13,
      "l": 5,
      "out": 24.3,
-     "share": 35.5,
-     "tourney": 23.5
+     "share": 35.6,
+     "tourney": 23.6
     },
     {
      "team": "VCU",
-     "w": 12,
-     "l": 6,
-     "out": 20.3,
-     "share": 30.4,
-     "tourney": 23.2
+     "w": 13,
+     "l": 5,
+     "out": 21.4,
+     "share": 31.7,
+     "tourney": 24.1
     },
     {
      "team": "George Washington",
@@ -27,30 +27,30 @@
      "w": 11,
      "l": 7,
      "out": 8.8,
-     "share": 15.3,
-     "tourney": 10.9
+     "share": 15.1,
+     "tourney": 10.8
     },
     {
      "team": "Davidson",
      "w": 11,
      "l": 7,
-     "out": 7.0,
-     "share": 12.5,
-     "tourney": 8.8
+     "out": 6.7,
+     "share": 12.0,
+     "tourney": 8.5
     },
     {
      "team": "George Mason",
      "w": 10,
      "l": 8,
-     "out": 5.3,
-     "share": 9.5,
-     "tourney": 9.1
+     "out": 4.9,
+     "share": 9.0,
+     "tourney": 8.7
     },
     {
      "team": "Dayton",
      "w": 9,
      "l": 9,
-     "out": 3.1,
+     "out": 3.0,
      "share": 5.9,
      "tourney": 6.0
     },
@@ -58,16 +58,16 @@
      "team": "St. Bonaventure",
      "w": 9,
      "l": 9,
-     "out": 2.8,
-     "share": 5.5,
-     "tourney": 5.2
+     "out": 2.6,
+     "share": 5.2,
+     "tourney": 5.0
     },
     {
      "team": "Rhode Island",
      "w": 9,
      "l": 9,
      "out": 1.7,
-     "share": 3.7,
+     "share": 3.6,
      "tourney": 3.1
     },
     {
@@ -76,7 +76,7 @@
      "l": 10,
      "out": 1.2,
      "share": 2.5,
-     "tourney": 2.6
+     "tourney": 2.5
     },
     {
      "team": "Fordham",
@@ -91,23 +91,23 @@
      "w": 7,
      "l": 11,
      "out": 0.8,
-     "share": 1.7,
-     "tourney": 2.1
+     "share": 1.8,
+     "tourney": 2.2
     },
     {
      "team": "Duquesne",
      "w": 7,
      "l": 11,
-     "out": 0.7,
-     "share": 1.5,
-     "tourney": 1.6
+     "out": 0.6,
+     "share": 1.4,
+     "tourney": 1.5
     },
     {
      "team": "Loyola Chicago",
      "w": 7,
      "l": 11,
      "out": 0.7,
-     "share": 1.6,
+     "share": 1.5,
      "tourney": 1.8
     },
     {
@@ -121,55 +121,55 @@
    ]
   },
   "ACC": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Duke",
-     "w": 15,
-     "l": 3,
-     "out": 34.1,
-     "share": 48.5,
-     "tourney": 32.9
+     "w": 14,
+     "l": 4,
+     "out": 33.6,
+     "share": 48.0,
+     "tourney": 32.6
     },
     {
      "team": "Miami FL",
      "w": 13,
      "l": 5,
-     "out": 14.5,
-     "share": 24.4,
-     "tourney": 19.8
+     "out": 14.8,
+     "share": 24.9,
+     "tourney": 20.1
     },
     {
      "team": "Louisville",
      "w": 13,
      "l": 5,
      "out": 12.6,
-     "share": 22.0,
-     "tourney": 15.1
+     "share": 21.9,
+     "tourney": 15.0
     },
     {
      "team": "Virginia",
      "w": 12,
      "l": 6,
      "out": 7.4,
-     "share": 13.5,
-     "tourney": 11.7
+     "share": 13.4,
+     "tourney": 11.6
     },
     {
      "team": "Pittsburgh",
      "w": 11,
      "l": 7,
-     "out": 3.0,
-     "share": 6.2,
-     "tourney": 6.3
+     "out": 2.9,
+     "share": 6.1,
+     "tourney": 6.2
     },
     {
      "team": "N.C. State",
      "w": 9,
      "l": 9,
-     "out": 1.0,
-     "share": 2.3,
-     "tourney": 2.4
+     "out": 1.1,
+     "share": 2.5,
+     "tourney": 2.5
     },
     {
      "team": "Notre Dame",
@@ -200,7 +200,7 @@
      "w": 9,
      "l": 9,
      "out": 0.9,
-     "share": 1.9,
+     "share": 2.0,
      "tourney": 2.5
     },
     {
@@ -224,7 +224,7 @@
      "w": 7,
      "l": 11,
      "out": 0.2,
-     "share": 0.6,
+     "share": 0.5,
      "tourney": 0.8
     },
     {
@@ -240,7 +240,7 @@
      "w": 7,
      "l": 11,
      "out": 0.1,
-     "share": 0.3,
+     "share": 0.4,
      "tourney": 0.4
     },
     {
@@ -256,7 +256,7 @@
      "w": 6,
      "l": 12,
      "out": 0.0,
-     "share": 0.1,
+     "share": 0.2,
      "tourney": 0.2
     },
     {
@@ -270,63 +270,63 @@
    ]
   },
   "America East": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "UMass Lowell",
      "w": 12,
      "l": 4,
-     "out": 38.2,
+     "out": 38.3,
      "share": 50.4,
-     "tourney": 39.5
+     "tourney": 39.4
     },
     {
      "team": "Vermont",
      "w": 10,
      "l": 6,
-     "out": 13.9,
-     "share": 21.7,
-     "tourney": 17.4
+     "out": 14.1,
+     "share": 22.0,
+     "tourney": 17.7
     },
     {
      "team": "New Hampshire",
      "w": 9,
      "l": 7,
-     "out": 7.5,
-     "share": 12.7,
-     "tourney": 10.7
+     "out": 8.0,
+     "share": 13.5,
+     "tourney": 11.3
     },
     {
      "team": "Bryant",
-     "w": 9,
-     "l": 7,
-     "out": 7.5,
-     "share": 12.7,
-     "tourney": 10.4
+     "w": 8,
+     "l": 8,
+     "out": 6.4,
+     "share": 10.9,
+     "tourney": 9.0
     },
     {
      "team": "Binghamton",
      "w": 8,
      "l": 8,
-     "out": 4.4,
-     "share": 8.0,
-     "tourney": 6.9
+     "out": 4.8,
+     "share": 8.6,
+     "tourney": 7.4
     },
     {
      "team": "UMBC",
      "w": 8,
      "l": 8,
-     "out": 4.5,
-     "share": 7.9,
-     "tourney": 6.8
+     "out": 4.3,
+     "share": 7.7,
+     "tourney": 6.6
     },
     {
      "team": "Maine",
      "w": 7,
      "l": 9,
-     "out": 3.1,
-     "share": 5.8,
-     "tourney": 5.0
+     "out": 3.3,
+     "share": 6.0,
+     "tourney": 5.1
     },
     {
      "team": "Albany",
@@ -340,29 +340,29 @@
      "team": "NJIT",
      "w": 5,
      "l": 11,
-     "out": 0.6,
-     "share": 1.4,
-     "tourney": 1.3
+     "out": 0.7,
+     "share": 1.5,
+     "tourney": 1.4
     }
    ]
   },
   "ASUN": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Queens",
      "w": 9,
      "l": 5,
-     "out": 22.4,
-     "share": 33.1,
-     "tourney": 23.6
+     "out": 22.0,
+     "share": 32.6,
+     "tourney": 23.3
     },
     {
      "team": "Florida Gulf Coast",
      "short": "Fla. Gulf Coast",
      "w": 9,
      "l": 5,
-     "out": 21.6,
+     "out": 21.7,
      "share": 32.2,
      "tourney": 22.9
     },
@@ -370,40 +370,40 @@
      "team": "Bellarmine",
      "w": 7,
      "l": 7,
-     "out": 10.3,
-     "share": 17.2,
-     "tourney": 13.8
+     "out": 10.1,
+     "share": 16.9,
+     "tourney": 13.6
     },
     {
      "team": "Lipscomb",
      "w": 7,
      "l": 7,
-     "out": 8.9,
-     "share": 15.2,
-     "tourney": 12.3
+     "out": 9.4,
+     "share": 15.9,
+     "tourney": 12.8
     },
     {
      "team": "Jacksonville",
      "w": 6,
      "l": 8,
      "out": 4.8,
-     "share": 8.9,
+     "share": 9.0,
      "tourney": 8.1
-    },
-    {
-     "team": "North Florida",
-     "w": 6,
-     "l": 8,
-     "out": 4.1,
-     "share": 7.8,
-     "tourney": 7.3
     },
     {
      "team": "Stetson",
      "w": 6,
      "l": 8,
-     "out": 4.0,
-     "share": 7.4,
+     "out": 4.3,
+     "share": 7.8,
+     "tourney": 7.4
+    },
+    {
+     "team": "North Florida",
+     "w": 6,
+     "l": 8,
+     "out": 3.8,
+     "share": 7.2,
      "tourney": 7.0
     },
     {
@@ -411,43 +411,43 @@
      "w": 5,
      "l": 9,
      "out": 2.3,
-     "share": 4.6,
+     "share": 4.7,
      "tourney": 5.0
     }
    ]
   },
   "American Athletic": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Wichita St.",
      "w": 13,
      "l": 5,
-     "out": 27.3,
-     "share": 38.9,
-     "tourney": 31.3
+     "out": 26.4,
+     "share": 37.8,
+     "tourney": 30.5
     },
     {
      "team": "Memphis",
      "w": 13,
      "l": 5,
-     "out": 24.8,
-     "share": 36.2,
-     "tourney": 26.8
+     "out": 24.7,
+     "share": 36.0,
+     "tourney": 26.7
     },
     {
      "team": "South Florida",
      "w": 12,
      "l": 6,
-     "out": 13.8,
-     "share": 22.2,
-     "tourney": 18.4
+     "out": 13.6,
+     "share": 22.0,
+     "tourney": 18.0
     },
     {
      "team": "Tulsa",
      "w": 11,
      "l": 7,
-     "out": 6.3,
+     "out": 6.4,
      "share": 11.5,
      "tourney": 9.4
     },
@@ -455,40 +455,40 @@
      "team": "Charlotte",
      "w": 10,
      "l": 8,
-     "out": 2.9,
-     "share": 5.6,
-     "tourney": 5.4
+     "out": 2.8,
+     "share": 5.5,
+     "tourney": 5.3
     },
     {
      "team": "North Texas",
-     "w": 9,
-     "l": 9,
-     "out": 1.7,
-     "share": 3.6,
-     "tourney": 3.3
-    },
-    {
-     "team": "Florida Atlantic",
-     "w": 8,
-     "l": 10,
-     "out": 1.2,
-     "share": 2.5,
-     "tourney": 2.1
+     "w": 10,
+     "l": 8,
+     "out": 2.6,
+     "share": 5.0,
+     "tourney": 4.4
     },
     {
      "team": "Rice",
      "w": 8,
      "l": 10,
-     "out": 0.6,
-     "share": 1.5,
-     "tourney": 1.0
+     "out": 0.8,
+     "share": 1.8,
+     "tourney": 1.2
+    },
+    {
+     "team": "Florida Atlantic",
+     "w": 8,
+     "l": 10,
+     "out": 1.1,
+     "share": 2.4,
+     "tourney": 2.0
     },
     {
      "team": "Temple",
      "w": 8,
      "l": 10,
-     "out": 0.4,
-     "share": 1.1,
+     "out": 0.5,
+     "share": 1.2,
      "tourney": 0.8
     },
     {
@@ -521,92 +521,92 @@
      "l": 14,
      "out": 0.0,
      "share": 0.1,
-     "tourney": 0.0
+     "tourney": 0.1
     }
    ]
   },
   "Big Ten": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Illinois",
      "w": 18,
      "l": 2,
-     "out": 62.2,
-     "share": 75.3,
-     "tourney": 49.4
+     "out": 67.5,
+     "share": 79.7,
+     "tourney": 53.4
     },
     {
      "team": "UCLA",
      "w": 14,
      "l": 6,
-     "out": 5.6,
-     "share": 10.8,
-     "tourney": 10.1
+     "out": 4.7,
+     "share": 9.4,
+     "tourney": 9.3
     },
     {
      "team": "Michigan St.",
-     "w": 14,
-     "l": 6,
-     "out": 4.6,
-     "share": 9.0,
-     "tourney": 9.9
+     "w": 13,
+     "l": 7,
+     "out": 3.8,
+     "share": 7.7,
+     "tourney": 9.1
     },
     {
      "team": "Indiana",
      "w": 13,
      "l": 7,
-     "out": 4.0,
-     "share": 7.7,
-     "tourney": 6.2
+     "out": 3.1,
+     "share": 6.3,
+     "tourney": 5.5
     },
     {
      "team": "Iowa",
      "w": 12,
      "l": 8,
-     "out": 2.0,
-     "share": 4.4,
-     "tourney": 5.0
+     "out": 1.8,
+     "share": 3.9,
+     "tourney": 4.8
     },
     {
      "team": "USC",
      "w": 12,
      "l": 8,
-     "out": 2.0,
-     "share": 4.3,
-     "tourney": 4.9
+     "out": 1.7,
+     "share": 3.7,
+     "tourney": 4.5
     },
     {
      "team": "Ohio St.",
-     "w": 12,
-     "l": 8,
-     "out": 1.0,
-     "share": 2.4,
-     "tourney": 2.9
+     "w": 11,
+     "l": 9,
+     "out": 0.8,
+     "share": 2.0,
+     "tourney": 2.7
     },
     {
      "team": "Nebraska",
      "w": 11,
      "l": 9,
-     "out": 1.0,
-     "share": 2.4,
-     "tourney": 5.1
+     "out": 0.8,
+     "share": 2.1,
+     "tourney": 4.8
     },
     {
      "team": "Michigan",
      "w": 10,
      "l": 10,
-     "out": 0.5,
-     "share": 1.2,
-     "tourney": 1.9
+     "out": 0.4,
+     "share": 1.0,
+     "tourney": 1.7
     },
     {
      "team": "Minnesota",
      "w": 10,
      "l": 10,
      "out": 0.2,
-     "share": 0.6,
-     "tourney": 1.3
+     "share": 0.5,
+     "tourney": 1.2
     },
     {
      "team": "Wisconsin",
@@ -622,7 +622,7 @@
      "l": 12,
      "out": 0.1,
      "share": 0.3,
-     "tourney": 1.0
+     "tourney": 0.9
     },
     {
      "team": "Oregon",
@@ -637,7 +637,7 @@
      "w": 8,
      "l": 12,
      "out": 0.1,
-     "share": 0.3,
+     "share": 0.2,
      "tourney": 0.5
     },
     {
@@ -675,47 +675,47 @@
    ]
   },
   "Big 12": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Houston",
      "w": 15,
      "l": 3,
-     "out": 39.6,
-     "share": 54.4,
-     "tourney": 37.1
+     "out": 39.8,
+     "share": 54.5,
+     "tourney": 37.2
     },
     {
      "team": "Kansas",
      "w": 13,
      "l": 5,
-     "out": 11.0,
-     "share": 19.7,
-     "tourney": 15.1
+     "out": 10.7,
+     "share": 19.2,
+     "tourney": 14.9
     },
     {
      "team": "Arizona",
      "w": 13,
      "l": 5,
-     "out": 11.4,
-     "share": 19.9,
-     "tourney": 16.8
+     "out": 10.7,
+     "share": 18.8,
+     "tourney": 15.9
     },
     {
      "team": "Texas Tech",
      "w": 11,
      "l": 7,
-     "out": 4.8,
-     "share": 9.4,
-     "tourney": 7.7
+     "out": 5.1,
+     "share": 10.0,
+     "tourney": 8.1
     },
     {
      "team": "BYU",
      "w": 10,
      "l": 8,
-     "out": 1.9,
-     "share": 4.2,
-     "tourney": 3.8
+     "out": 2.0,
+     "share": 4.3,
+     "tourney": 3.9
     },
     {
      "team": "West Virginia",
@@ -729,9 +729,17 @@
      "team": "Oklahoma St.",
      "w": 10,
      "l": 8,
-     "out": 1.5,
+     "out": 1.6,
      "share": 3.6,
-     "tourney": 3.3
+     "tourney": 3.4
+    },
+    {
+     "team": "Iowa St.",
+     "w": 10,
+     "l": 8,
+     "out": 1.8,
+     "share": 3.9,
+     "tourney": 4.2
     },
     {
      "team": "TCU",
@@ -742,28 +750,20 @@
      "tourney": 2.9
     },
     {
-     "team": "Iowa St.",
-     "w": 10,
-     "l": 8,
-     "out": 1.7,
-     "share": 3.7,
-     "tourney": 3.9
-    },
-    {
      "team": "Baylor",
      "w": 9,
      "l": 9,
-     "out": 1.1,
-     "share": 2.6,
-     "tourney": 2.4
+     "out": 1.2,
+     "share": 2.7,
+     "tourney": 2.5
     },
     {
      "team": "Cincinnati",
      "w": 9,
      "l": 9,
-     "out": 1.2,
-     "share": 2.7,
-     "tourney": 2.6
+     "out": 1.3,
+     "share": 2.8,
+     "tourney": 2.7
     },
     {
      "team": "Arizona St.",
@@ -808,218 +808,218 @@
    ]
   },
   "Big East": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "St. John's",
      "w": 15,
      "l": 5,
-     "out": 36.6,
-     "share": 47.6,
-     "tourney": 34.1
+     "out": 38.4,
+     "share": 49.3,
+     "tourney": 34.7
     },
     {
      "team": "Connecticut",
-     "w": 15,
-     "l": 5,
-     "out": 31.7,
-     "share": 42.3,
-     "tourney": 30.6
+     "w": 14,
+     "l": 6,
+     "out": 27.7,
+     "share": 37.7,
+     "tourney": 27.5
     },
     {
      "team": "Marquette",
      "w": 11,
      "l": 9,
-     "out": 4.1,
-     "share": 7.2,
-     "tourney": 7.7
+     "out": 4.9,
+     "share": 8.2,
+     "tourney": 8.5
     },
     {
      "team": "Creighton",
      "w": 11,
      "l": 9,
-     "out": 3.9,
-     "share": 6.8,
-     "tourney": 7.3
+     "out": 4.3,
+     "share": 7.4,
+     "tourney": 7.7
     },
     {
      "team": "DePaul",
      "w": 10,
      "l": 10,
-     "out": 2.1,
-     "share": 3.8,
-     "tourney": 4.7
+     "out": 2.3,
+     "share": 4.1,
+     "tourney": 4.9
     },
     {
      "team": "Xavier",
      "w": 10,
      "l": 10,
-     "out": 2.0,
-     "share": 3.6,
-     "tourney": 4.6
+     "out": 2.2,
+     "share": 3.9,
+     "tourney": 4.8
     },
     {
      "team": "Seton Hall",
      "w": 9,
      "l": 11,
-     "out": 1.1,
-     "share": 2.1,
-     "tourney": 3.0
+     "out": 1.3,
+     "share": 2.4,
+     "tourney": 3.3
     },
     {
      "team": "Villanova",
      "w": 8,
      "l": 12,
-     "out": 0.9,
-     "share": 1.8,
-     "tourney": 2.7
+     "out": 1.1,
+     "share": 2.0,
+     "tourney": 2.9
     },
     {
      "team": "Providence",
      "w": 8,
      "l": 12,
-     "out": 0.8,
-     "share": 1.6,
-     "tourney": 2.4
+     "out": 0.9,
+     "share": 1.8,
+     "tourney": 2.6
     },
     {
      "team": "Butler",
      "w": 7,
      "l": 13,
-     "out": 0.4,
-     "share": 0.9,
-     "tourney": 1.6
+     "out": 0.5,
+     "share": 1.0,
+     "tourney": 1.7
     },
     {
      "team": "Georgetown",
      "w": 7,
      "l": 13,
      "out": 0.4,
-     "share": 0.7,
+     "share": 0.8,
      "tourney": 1.4
     }
    ]
   },
   "Big Sky": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Montana St.",
      "w": 15,
      "l": 5,
-     "out": 46.7,
+     "out": 46.6,
      "share": 57.9,
-     "tourney": 39.3
+     "tourney": 39.4
     },
     {
      "team": "Portland St.",
      "w": 14,
      "l": 6,
-     "out": 20.6,
-     "share": 29.4,
-     "tourney": 21.7
+     "out": 20.5,
+     "share": 29.3,
+     "tourney": 21.6
     },
     {
      "team": "Montana",
-     "w": 11,
-     "l": 9,
-     "out": 5.9,
-     "share": 9.9,
-     "tourney": 8.6
+     "w": 12,
+     "l": 8,
+     "out": 6.4,
+     "share": 10.6,
+     "tourney": 9.2
     },
     {
      "team": "Idaho St.",
      "w": 10,
      "l": 10,
-     "out": 2.4,
-     "share": 4.4,
-     "tourney": 4.5
+     "out": 2.6,
+     "share": 4.8,
+     "tourney": 4.9
+    },
+    {
+     "team": "Utah Tech",
+     "w": 10,
+     "l": 10,
+     "out": 2.3,
+     "share": 4.2,
+     "tourney": 4.8
     },
     {
      "team": "Eastern Washington",
      "short": "E. Washington",
      "w": 10,
      "l": 10,
-     "out": 2.0,
-     "share": 3.9,
-     "tourney": 5.7
+     "out": 1.9,
+     "share": 3.7,
+     "tourney": 5.6
     },
     {
      "team": "Idaho",
-     "w": 10,
-     "l": 10,
-     "out": 2.0,
-     "share": 3.7,
-     "tourney": 6.2
-    },
-    {
-     "team": "Utah Tech",
-     "w": 10,
-     "l": 10,
-     "out": 2.2,
-     "share": 4.0,
-     "tourney": 4.7
+     "w": 9,
+     "l": 11,
+     "out": 1.7,
+     "share": 3.3,
+     "tourney": 5.6
     },
     {
      "team": "Northern Colorado",
-     "w": 8,
-     "l": 12,
-     "out": 0.9,
-     "share": 1.8,
-     "tourney": 2.5
+     "w": 9,
+     "l": 11,
+     "out": 1.0,
+     "share": 1.9,
+     "tourney": 2.6
     },
     {
      "team": "Northern Arizona",
      "w": 8,
      "l": 12,
-     "out": 0.8,
-     "share": 1.5,
-     "tourney": 3.2
+     "out": 0.6,
+     "share": 1.2,
+     "tourney": 2.8
     },
     {
      "team": "Southern Utah",
      "w": 8,
      "l": 12,
-     "out": 0.6,
-     "share": 1.2,
-     "tourney": 2.7
+     "out": 0.5,
+     "share": 1.1,
+     "tourney": 2.5
     },
     {
      "team": "Weber St.",
      "w": 6,
      "l": 14,
      "out": 0.1,
-     "share": 0.4,
-     "tourney": 1.0
+     "share": 0.3,
+     "tourney": 0.9
     }
    ]
   },
   "Big South": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "High Point",
      "w": 15,
      "l": 1,
-     "out": 88.8,
-     "share": 94.5,
+     "out": 88.7,
+     "share": 94.4,
      "tourney": 78.5
     },
     {
      "team": "Radford",
      "w": 10,
      "l": 6,
-     "out": 2.6,
-     "share": 5.6,
-     "tourney": 7.8
+     "out": 2.8,
+     "share": 5.9,
+     "tourney": 8.1
     },
     {
      "team": "Longwood",
      "w": 8,
      "l": 8,
-     "out": 0.9,
-     "share": 2.0,
-     "tourney": 3.7
+     "out": 0.8,
+     "share": 1.9,
+     "tourney": 3.6
     },
     {
      "team": "Presbyterian",
@@ -1035,14 +1035,14 @@
      "w": 8,
      "l": 8,
      "out": 0.5,
-     "share": 1.3,
-     "tourney": 2.7
+     "share": 1.2,
+     "tourney": 2.6
     },
     {
      "team": "UNC Asheville",
      "w": 7,
      "l": 9,
-     "out": 0.4,
+     "out": 0.3,
      "share": 0.8,
      "tourney": 2.1
     },
@@ -1052,7 +1052,7 @@
      "l": 9,
      "out": 0.2,
      "share": 0.4,
-     "tourney": 1.4
+     "tourney": 1.3
     },
     {
      "team": "Gardner Webb",
@@ -1073,64 +1073,64 @@
    ]
   },
   "Big West": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "UC Santa Barbara",
-     "w": 17,
-     "l": 5,
-     "out": 39.8,
-     "share": 51.3,
-     "tourney": 42.1
+     "w": 16,
+     "l": 6,
+     "out": 36.9,
+     "share": 47.9,
+     "tourney": 39.8
     },
     {
      "team": "UC Irvine",
      "w": 15,
      "l": 7,
-     "out": 22.7,
-     "share": 31.6,
-     "tourney": 21.9
+     "out": 24.4,
+     "share": 33.5,
+     "tourney": 23.1
     },
     {
      "team": "Cal St. Fullerton",
      "w": 13,
      "l": 9,
-     "out": 8.5,
-     "share": 13.4,
-     "tourney": 10.3
+     "out": 8.8,
+     "share": 13.8,
+     "tourney": 10.6
     },
     {
      "team": "Utah Valley",
      "w": 12,
      "l": 10,
-     "out": 4.6,
-     "share": 8.2,
-     "tourney": 9.0
+     "out": 4.3,
+     "share": 7.5,
+     "tourney": 8.3
     },
     {
      "team": "CSUN",
      "w": 11,
      "l": 11,
-     "out": 2.2,
-     "share": 3.9,
-     "tourney": 3.6
-    },
-    {
-     "team": "UC Riverside",
-     "w": 10,
-     "l": 12,
-     "out": 1.3,
-     "share": 2.5,
-     "tourney": 3.0
+     "out": 2.6,
+     "share": 4.5,
+     "tourney": 4.0
     },
     {
      "team": "Cal St. Bakersfield",
      "short": "CS Bakersfield",
      "w": 10,
      "l": 12,
-     "out": 1.1,
-     "share": 2.1,
-     "tourney": 2.0
+     "out": 1.4,
+     "share": 2.6,
+     "tourney": 2.4
+    },
+    {
+     "team": "UC Riverside",
+     "w": 10,
+     "l": 12,
+     "out": 1.4,
+     "share": 2.7,
+     "tourney": 3.1
     },
     {
      "team": "UC San Diego",
@@ -1138,68 +1138,68 @@
      "l": 12,
      "out": 1.2,
      "share": 2.3,
-     "tourney": 3.4
+     "tourney": 3.2
+    },
+    {
+     "team": "Long Beach St.",
+     "w": 9,
+     "l": 13,
+     "out": 1.0,
+     "share": 1.9,
+     "tourney": 1.8
     },
     {
      "team": "Cal Poly",
      "w": 9,
      "l": 13,
      "out": 0.8,
-     "share": 1.7,
+     "share": 1.6,
      "tourney": 2.2
-    },
-    {
-     "team": "Long Beach St.",
-     "w": 9,
-     "l": 13,
-     "out": 0.7,
-     "share": 1.4,
-     "tourney": 1.4
     },
     {
      "team": "Sacramento St.",
      "w": 8,
      "l": 14,
-     "out": 0.2,
-     "share": 0.5,
-     "tourney": 0.8
+     "out": 0.3,
+     "share": 0.6,
+     "tourney": 0.9
     },
     {
      "team": "Cal Baptist",
-     "w": 7,
-     "l": 15,
-     "out": 0.2,
-     "share": 0.4,
-     "tourney": 0.4
+     "w": 8,
+     "l": 14,
+     "out": 0.3,
+     "share": 0.5,
+     "tourney": 0.5
     }
    ]
   },
   "Coastal Athletic": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "UNC Wilmington",
      "w": 13,
      "l": 5,
-     "out": 28.4,
-     "share": 39.6,
-     "tourney": 28.0
+     "out": 27.7,
+     "share": 38.8,
+     "tourney": 27.6
     },
     {
      "team": "Charleston",
      "w": 12,
      "l": 6,
-     "out": 15.6,
-     "share": 24.1,
-     "tourney": 16.9
+     "out": 16.1,
+     "share": 24.7,
+     "tourney": 17.3
     },
     {
      "team": "Towson",
      "w": 11,
      "l": 7,
-     "out": 9.5,
-     "share": 15.8,
-     "tourney": 11.3
+     "out": 9.2,
+     "share": 15.4,
+     "tourney": 11.1
     },
     {
      "team": "Stony Brook",
@@ -1210,20 +1210,20 @@
      "tourney": 7.1
     },
     {
-     "team": "William & Mary",
+     "team": "Elon",
      "w": 10,
      "l": 8,
-     "out": 4.6,
-     "share": 8.3,
-     "tourney": 7.9
+     "out": 4.3,
+     "share": 8.0,
+     "tourney": 6.6
     },
     {
-     "team": "Elon",
+     "team": "William & Mary",
      "w": 9,
      "l": 9,
-     "out": 3.7,
-     "share": 7.0,
-     "tourney": 6.1
+     "out": 4.3,
+     "share": 7.8,
+     "tourney": 7.5
     },
     {
      "team": "Drexel",
@@ -1238,8 +1238,16 @@
      "w": 9,
      "l": 9,
      "out": 2.6,
-     "share": 5.0,
+     "share": 5.1,
      "tourney": 4.8
+    },
+    {
+     "team": "Monmouth",
+     "w": 8,
+     "l": 10,
+     "out": 2.1,
+     "share": 4.2,
+     "tourney": 3.8
     },
     {
      "team": "Campbell",
@@ -1250,19 +1258,11 @@
      "tourney": 4.4
     },
     {
-     "team": "Monmouth",
-     "w": 8,
-     "l": 10,
-     "out": 2.0,
-     "share": 4.1,
-     "tourney": 3.7
-    },
-    {
      "team": "Northeastern",
      "w": 8,
      "l": 10,
-     "out": 1.8,
-     "share": 3.6,
+     "out": 1.9,
+     "share": 3.7,
      "tourney": 3.9
     },
     {
@@ -1285,130 +1285,130 @@
    ]
   },
   "Conference USA": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Western Kentucky",
      "w": 13,
      "l": 5,
-     "out": 31.9,
-     "share": 42.9,
-     "tourney": 29.6
-    },
-    {
-     "team": "Sam Houston St.",
-     "w": 11,
-     "l": 7,
-     "out": 17.3,
-     "share": 25.7,
-     "tourney": 19.3
+     "out": 32.6,
+     "share": 43.6,
+     "tourney": 29.8
     },
     {
      "team": "Liberty",
      "w": 11,
      "l": 7,
-     "out": 13.7,
-     "share": 21.0,
-     "tourney": 16.6
+     "out": 14.8,
+     "share": 22.3,
+     "tourney": 17.4
+    },
+    {
+     "team": "Sam Houston St.",
+     "w": 11,
+     "l": 7,
+     "out": 14.7,
+     "share": 22.2,
+     "tourney": 17.2
     },
     {
      "team": "Kennesaw St.",
      "w": 10,
      "l": 8,
-     "out": 6.4,
-     "share": 10.7,
-     "tourney": 9.7
+     "out": 6.7,
+     "share": 11.2,
+     "tourney": 10.0
     },
     {
      "team": "Middle Tennessee",
-     "w": 8,
-     "l": 10,
-     "out": 3.1,
-     "share": 5.7,
+     "w": 9,
+     "l": 9,
+     "out": 3.3,
+     "share": 5.9,
      "tourney": 6.0
     },
     {
      "team": "Delaware",
      "w": 8,
      "l": 10,
-     "out": 2.8,
-     "share": 5.2,
-     "tourney": 5.4
+     "out": 3.0,
+     "share": 5.5,
+     "tourney": 5.6
     },
     {
      "team": "FIU",
      "w": 8,
      "l": 10,
-     "out": 2.4,
-     "share": 4.5,
-     "tourney": 4.9
+     "out": 2.6,
+     "share": 4.8,
+     "tourney": 5.1
     },
     {
      "team": "Jacksonville St.",
      "w": 8,
      "l": 10,
-     "out": 1.9,
-     "share": 3.6,
-     "tourney": 4.3
+     "out": 2.0,
+     "share": 3.8,
+     "tourney": 4.4
     },
     {
      "team": "New Mexico St.",
      "w": 7,
      "l": 11,
-     "out": 1.2,
-     "share": 2.5,
-     "tourney": 3.2
+     "out": 1.3,
+     "share": 2.7,
+     "tourney": 3.3
     },
     {
      "team": "Missouri St.",
      "w": 5,
      "l": 13,
      "out": 0.3,
-     "share": 0.7,
+     "share": 0.6,
      "tourney": 1.1
     }
    ]
   },
   "Horizon League": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Wright St.",
      "w": 17,
      "l": 3,
-     "out": 72.4,
-     "share": 81.7,
-     "tourney": 56.7
+     "out": 72.8,
+     "share": 82.0,
+     "tourney": 57.1
     },
     {
      "team": "Northern Illinois",
      "w": 13,
      "l": 7,
-     "out": 7.9,
-     "share": 12.8,
+     "out": 7.7,
+     "share": 12.7,
      "tourney": 12.2
     },
     {
      "team": "Youngstown St.",
      "w": 11,
      "l": 9,
-     "out": 2.4,
-     "share": 4.5,
-     "tourney": 5.0
+     "out": 2.3,
+     "share": 4.4,
+     "tourney": 4.9
     },
     {
      "team": "Milwaukee",
      "w": 11,
      "l": 9,
-     "out": 1.6,
-     "share": 3.3,
-     "tourney": 6.5
+     "out": 1.5,
+     "share": 3.1,
+     "tourney": 6.2
     },
     {
      "team": "Northern Kentucky",
      "w": 10,
      "l": 10,
-     "out": 1.2,
+     "out": 1.3,
      "share": 2.4,
      "tourney": 3.1
     },
@@ -1418,7 +1418,7 @@
      "l": 11,
      "out": 0.9,
      "share": 1.9,
-     "tourney": 4.3
+     "tourney": 4.2
     },
     {
      "team": "IU Indy",
@@ -1426,7 +1426,7 @@
      "l": 11,
      "out": 0.9,
      "share": 1.8,
-     "tourney": 2.8
+     "tourney": 2.7
     },
     {
      "team": "Green Bay",
@@ -1442,7 +1442,7 @@
      "l": 11,
      "out": 0.5,
      "share": 1.1,
-     "tourney": 2.7
+     "tourney": 2.8
     },
     {
      "team": "Oakland",
@@ -1450,7 +1450,7 @@
      "l": 12,
      "out": 0.4,
      "share": 0.9,
-     "tourney": 2.2
+     "tourney": 2.1
     },
     {
      "team": "Cleveland St.",
@@ -1462,8 +1462,8 @@
     },
     {
      "team": "Detroit Mercy",
-     "w": 6,
-     "l": 14,
+     "w": 7,
+     "l": 13,
      "out": 0.1,
      "share": 0.2,
      "tourney": 0.4
@@ -1471,122 +1471,122 @@
    ]
   },
   "Ivy League": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
-    {
-     "team": "Princeton",
-     "w": 9,
-     "l": 5,
-     "out": 18.2,
-     "share": 28.1,
-     "tourney": 21.7
-    },
     {
      "team": "Columbia",
      "w": 9,
      "l": 5,
+     "out": 19.9,
+     "share": 30.3,
+     "tourney": 23.2
+    },
+    {
+     "team": "Princeton",
+     "w": 9,
+     "l": 5,
      "out": 17.8,
-     "share": 27.6,
+     "share": 27.5,
      "tourney": 21.3
     },
     {
      "team": "Yale",
      "w": 8,
      "l": 6,
-     "out": 15.4,
-     "share": 24.5,
-     "tourney": 19.0
+     "out": 14.9,
+     "share": 23.8,
+     "tourney": 18.6
     },
     {
      "team": "Penn",
      "w": 8,
      "l": 6,
-     "out": 12.3,
-     "share": 20.0,
-     "tourney": 16.0
+     "out": 11.9,
+     "share": 19.5,
+     "tourney": 15.5
     },
     {
      "team": "Cornell",
-     "w": 8,
-     "l": 6,
-     "out": 9.6,
-     "share": 16.4,
-     "tourney": 13.2
+     "w": 7,
+     "l": 7,
+     "out": 9.0,
+     "share": 15.6,
+     "tourney": 12.7
     },
     {
      "team": "Harvard",
      "w": 6,
      "l": 8,
-     "out": 3.0,
-     "share": 5.9,
-     "tourney": 5.1
+     "out": 2.8,
+     "share": 5.6,
+     "tourney": 4.9
     },
     {
      "team": "Dartmouth",
      "w": 5,
      "l": 9,
-     "out": 1.2,
+     "out": 1.1,
      "share": 2.4,
-     "tourney": 2.2
+     "tourney": 2.1
     },
     {
      "team": "Brown",
      "w": 4,
      "l": 10,
-     "out": 0.7,
-     "share": 1.6,
-     "tourney": 1.5
+     "out": 0.8,
+     "share": 1.8,
+     "tourney": 1.7
     }
    ]
   },
   "Mid-American": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Miami OH",
      "w": 16,
      "l": 6,
-     "out": 32.2,
-     "share": 42.2,
-     "tourney": 29.9
+     "out": 30.8,
+     "share": 40.6,
+     "tourney": 28.9
     },
     {
      "team": "Akron",
      "w": 15,
      "l": 7,
-     "out": 19.5,
-     "share": 27.5,
-     "tourney": 21.0
+     "out": 19.9,
+     "share": 27.9,
+     "tourney": 21.2
     },
     {
      "team": "Western Michigan",
      "w": 13,
      "l": 9,
-     "out": 7.8,
-     "share": 12.1,
-     "tourney": 10.2
+     "out": 8.1,
+     "share": 12.4,
+     "tourney": 10.4
     },
     {
      "team": "Toledo",
      "w": 12,
      "l": 10,
-     "out": 6.0,
-     "share": 9.7,
-     "tourney": 7.8
+     "out": 6.3,
+     "share": 10.3,
+     "tourney": 8.1
     },
     {
      "team": "Massachusetts",
      "w": 12,
      "l": 10,
-     "out": 4.6,
-     "share": 7.8,
-     "tourney": 8.8
+     "out": 4.4,
+     "share": 7.7,
+     "tourney": 8.5
     },
     {
      "team": "Eastern Michigan",
      "w": 11,
      "l": 11,
-     "out": 4.1,
+     "out": 4.2,
      "share": 7.0,
      "tourney": 6.0
     },
@@ -1594,17 +1594,17 @@
      "team": "Kent St.",
      "w": 11,
      "l": 11,
-     "out": 4.0,
-     "share": 6.7,
-     "tourney": 6.0
+     "out": 4.2,
+     "share": 7.0,
+     "tourney": 6.2
     },
     {
      "team": "Ohio",
      "w": 10,
      "l": 12,
-     "out": 1.6,
-     "share": 3.1,
-     "tourney": 3.9
+     "out": 1.8,
+     "share": 3.3,
+     "tourney": 4.1
     },
     {
      "team": "Central Michigan",
@@ -1620,7 +1620,7 @@
      "l": 13,
      "out": 0.8,
      "share": 1.6,
-     "tourney": 2.1
+     "tourney": 2.2
     },
     {
      "team": "Buffalo",
@@ -1632,182 +1632,182 @@
     },
     {
      "team": "Ball St.",
-     "w": 6,
-     "l": 16,
-     "out": 0.1,
+     "w": 7,
+     "l": 15,
+     "out": 0.2,
      "share": 0.3,
-     "tourney": 0.4
+     "tourney": 0.5
     }
    ]
   },
   "Metro Atlantic": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Siena",
      "w": 15,
      "l": 5,
-     "out": 30.4,
-     "share": 41.3,
-     "tourney": 30.7
+     "out": 33.6,
+     "share": 45.1,
+     "tourney": 29.8
     },
     {
      "team": "Merrimack",
      "w": 14,
      "l": 6,
-     "out": 22.2,
-     "share": 31.7,
-     "tourney": 22.1
+     "out": 17.5,
+     "share": 27.0,
+     "tourney": 22.0
     },
     {
      "team": "Fairfield",
      "w": 12,
      "l": 8,
-     "out": 8.4,
-     "share": 13.6,
-     "tourney": 11.5
-    },
-    {
-     "team": "Marist",
-     "w": 11,
-     "l": 9,
-     "out": 5.2,
-     "share": 9.1,
-     "tourney": 7.8
-    },
-    {
-     "team": "Quinnipiac",
-     "w": 11,
-     "l": 9,
-     "out": 5.2,
-     "share": 8.9,
-     "tourney": 8.0
+     "out": 10.5,
+     "share": 16.6,
+     "tourney": 12.2
     },
     {
      "team": "Iona",
      "w": 11,
      "l": 9,
-     "out": 4.2,
-     "share": 7.5,
-     "tourney": 7.6
+     "out": 5.5,
+     "share": 9.5,
+     "tourney": 8.1
     },
     {
      "team": "Sacred Heart",
+     "w": 11,
+     "l": 9,
+     "out": 4.9,
+     "share": 8.7,
+     "tourney": 6.5
+    },
+    {
+     "team": "Quinnipiac",
+     "w": 11,
+     "l": 9,
+     "out": 3.6,
+     "share": 6.5,
+     "tourney": 7.9
+    },
+    {
+     "team": "Marist",
      "w": 10,
      "l": 10,
-     "out": 2.4,
+     "out": 2.2,
      "share": 4.5,
-     "tourney": 4.5
+     "tourney": 5.9
     },
     {
      "team": "Saint Peter's",
      "w": 9,
      "l": 11,
-     "out": 1.2,
-     "share": 2.5,
-     "tourney": 2.1
-    },
-    {
-     "team": "Mount St. Mary's",
-     "w": 8,
-     "l": 12,
-     "out": 0.6,
-     "share": 1.4,
-     "tourney": 1.7
-    },
-    {
-     "team": "Manhattan",
-     "w": 8,
-     "l": 12,
-     "out": 0.4,
-     "share": 0.9,
-     "tourney": 2.0
+     "out": 1.3,
+     "share": 2.6,
+     "tourney": 2.3
     },
     {
      "team": "Niagara",
      "w": 8,
      "l": 12,
-     "out": 0.4,
-     "share": 0.9,
-     "tourney": 1.1
+     "out": 0.6,
+     "share": 1.2,
+     "tourney": 1.3
     },
     {
-     "team": "Canisius",
-     "w": 7,
-     "l": 13,
+     "team": "Mount St. Mary's",
+     "w": 8,
+     "l": 12,
+     "out": 0.3,
+     "share": 0.7,
+     "tourney": 1.4
+    },
+    {
+     "team": "Manhattan",
+     "w": 8,
+     "l": 12,
      "out": 0.2,
-     "share": 0.5,
-     "tourney": 0.7
+     "share": 0.6,
+     "tourney": 1.9
     },
     {
      "team": "Rider",
+     "w": 7,
+     "l": 13,
+     "out": 0.1,
+     "share": 0.4,
+     "tourney": 0.5
+    },
+    {
+     "team": "Canisius",
      "w": 6,
      "l": 14,
      "out": 0.1,
      "share": 0.1,
-     "tourney": 0.2
+     "tourney": 0.4
     }
    ]
   },
   "MEAC": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Howard",
-     "w": 11,
-     "l": 3,
-     "out": 66.9,
-     "share": 78.4,
-     "tourney": 56.3
+     "w": 12,
+     "l": 2,
+     "out": 67.4,
+     "share": 78.7,
+     "tourney": 56.6
     },
     {
      "team": "North Carolina Central",
      "short": "NC Central",
      "w": 7,
      "l": 7,
-     "out": 4.4,
-     "share": 8.3,
-     "tourney": 8.8
+     "out": 4.5,
+     "share": 8.5,
+     "tourney": 9.1
     },
     {
      "team": "Coppin St.",
      "w": 7,
      "l": 7,
-     "out": 4.3,
-     "share": 8.2,
-     "tourney": 8.7
+     "out": 4.0,
+     "share": 7.6,
+     "tourney": 8.2
     },
     {
      "team": "South Carolina St.",
      "short": "So. Carolina St.",
      "w": 7,
      "l": 7,
-     "out": 3.7,
-     "share": 7.2,
-     "tourney": 8.0
+     "out": 3.6,
+     "share": 7.0,
+     "tourney": 7.9
     },
     {
      "team": "Norfolk St.",
      "w": 6,
      "l": 8,
-     "out": 2.4,
-     "share": 4.7,
-     "tourney": 5.8
+     "out": 2.5,
+     "share": 5.0,
+     "tourney": 6.0
     },
     {
      "team": "Delaware St.",
      "w": 6,
      "l": 8,
      "out": 2.2,
-     "share": 4.5,
-     "tourney": 5.4
+     "share": 4.4,
+     "tourney": 5.3
     },
     {
      "team": "Morgan St.",
      "w": 5,
      "l": 9,
      "out": 1.1,
-     "share": 2.5,
+     "share": 2.4,
      "tourney": 3.6
     },
     {
@@ -1815,94 +1815,94 @@
      "short": "Md. Eastern Shore",
      "w": 5,
      "l": 9,
-     "out": 1.1,
-     "share": 2.3,
+     "out": 1.0,
+     "share": 2.2,
      "tourney": 3.4
     }
    ]
   },
   "Missouri Valley": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Murray St.",
      "w": 16,
      "l": 4,
-     "out": 50.6,
-     "share": 62.0,
-     "tourney": 42.8
+     "out": 48.9,
+     "share": 60.4,
+     "tourney": 41.7
     },
     {
      "team": "Illinois St.",
      "w": 14,
      "l": 6,
-     "out": 18.7,
-     "share": 27.2,
-     "tourney": 21.9
+     "out": 19.1,
+     "share": 27.7,
+     "tourney": 22.1
     },
     {
      "team": "Illinois Chicago",
      "w": 12,
      "l": 8,
-     "out": 5.6,
-     "share": 9.6,
-     "tourney": 8.9
-    },
-    {
-     "team": "Valparaiso",
-     "w": 10,
-     "l": 10,
-     "out": 1.8,
-     "share": 3.6,
-     "tourney": 5.9
+     "out": 5.8,
+     "share": 9.9,
+     "tourney": 9.1
     },
     {
      "team": "Southern Illinois",
      "w": 10,
      "l": 10,
-     "out": 2.3,
-     "share": 4.1,
-     "tourney": 5.0
+     "out": 2.7,
+     "share": 4.8,
+     "tourney": 5.7
+    },
+    {
+     "team": "Valparaiso",
+     "w": 10,
+     "l": 10,
+     "out": 1.9,
+     "share": 3.7,
+     "tourney": 6.0
     },
     {
      "team": "Belmont",
      "w": 10,
      "l": 10,
-     "out": 2.2,
-     "share": 4.0,
-     "tourney": 4.9
+     "out": 2.3,
+     "share": 4.2,
+     "tourney": 5.0
     },
     {
      "team": "Drake",
      "w": 10,
      "l": 10,
-     "out": 2.0,
-     "share": 3.8,
-     "tourney": 4.6
+     "out": 2.2,
+     "share": 4.1,
+     "tourney": 4.9
     },
     {
      "team": "Northern Iowa",
      "w": 8,
      "l": 12,
-     "out": 0.7,
-     "share": 1.4,
-     "tourney": 2.2
+     "out": 0.6,
+     "share": 1.3,
+     "tourney": 2.1
     },
     {
      "team": "Indiana St.",
      "w": 8,
      "l": 12,
      "out": 0.5,
-     "share": 0.9,
-     "tourney": 1.7
+     "share": 1.0,
+     "tourney": 1.8
     },
     {
      "team": "Bradley",
      "w": 7,
      "l": 13,
-     "out": 0.4,
-     "share": 0.7,
-     "tourney": 1.4
+     "out": 0.2,
+     "share": 0.5,
+     "tourney": 1.0
     },
     {
      "team": "Evansville",
@@ -1915,61 +1915,61 @@
    ]
   },
   "Mountain West": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Grand Canyon",
      "w": 13,
      "l": 5,
-     "out": 22.2,
-     "share": 32.9,
-     "tourney": 25.1
+     "out": 22.9,
+     "share": 33.6,
+     "tourney": 25.5
     },
     {
      "team": "New Mexico",
      "w": 13,
      "l": 5,
-     "out": 21.9,
-     "share": 32.5,
-     "tourney": 24.7
+     "out": 21.5,
+     "share": 32.0,
+     "tourney": 24.4
     },
     {
      "team": "Nevada",
      "w": 12,
      "l": 6,
-     "out": 15.7,
-     "share": 24.8,
-     "tourney": 19.6
+     "out": 15.3,
+     "share": 24.2,
+     "tourney": 19.2
     },
     {
      "team": "Wyoming",
      "w": 12,
      "l": 6,
      "out": 13.7,
-     "share": 22.1,
+     "share": 22.0,
      "tourney": 17.5
     },
     {
      "team": "UNLV",
      "w": 11,
      "l": 7,
-     "out": 5.2,
-     "share": 9.4,
-     "tourney": 9.0
+     "out": 5.4,
+     "share": 9.7,
+     "tourney": 9.1
     },
     {
      "team": "UTEP",
      "w": 7,
      "l": 11,
      "out": 0.4,
-     "share": 0.8,
-     "tourney": 1.4
+     "share": 0.9,
+     "tourney": 1.5
     },
     {
      "team": "San Jose St.",
      "w": 7,
      "l": 11,
-     "out": 0.4,
+     "out": 0.3,
      "share": 0.8,
      "tourney": 1.4
     },
@@ -1977,16 +1977,16 @@
      "team": "Hawaii",
      "w": 7,
      "l": 11,
-     "out": 0.2,
-     "share": 0.5,
-     "tourney": 1.0
+     "out": 0.3,
+     "share": 0.7,
+     "tourney": 1.2
     },
     {
      "team": "UC Davis",
-     "w": 4,
-     "l": 14,
+     "w": 5,
+     "l": 13,
      "out": 0.0,
-     "share": 0.0,
+     "share": 0.1,
      "tourney": 0.2
     },
     {
@@ -1995,70 +1995,70 @@
      "l": 15,
      "out": 0.0,
      "share": 0.0,
-     "tourney": 0.0
+     "tourney": 0.1
     }
    ]
   },
   "Northeast": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Fairleigh Dickinson",
      "short": "Fair. Dickinson",
      "w": 9,
      "l": 7,
-     "out": 14.8,
-     "share": 22.7,
-     "tourney": 17.5
+     "out": 17.2,
+     "share": 25.8,
+     "tourney": 19.8
     },
     {
      "team": "LIU",
      "w": 9,
      "l": 7,
-     "out": 14.7,
-     "share": 22.5,
-     "tourney": 17.4
+     "out": 14.3,
+     "share": 22.1,
+     "tourney": 17.0
     },
     {
      "team": "Wagner",
      "w": 8,
      "l": 8,
-     "out": 10.3,
-     "share": 16.4,
-     "tourney": 12.8
+     "out": 9.5,
+     "share": 15.3,
+     "tourney": 12.0
     },
     {
      "team": "Mercyhurst",
      "w": 8,
      "l": 8,
-     "out": 7.6,
-     "share": 12.7,
-     "tourney": 10.1
-    },
-    {
-     "team": "New Haven",
-     "w": 8,
-     "l": 8,
-     "out": 7.5,
-     "share": 12.4,
-     "tourney": 9.9
+     "out": 7.2,
+     "share": 12.3,
+     "tourney": 9.8
     },
     {
      "team": "Le Moyne",
      "w": 8,
      "l": 8,
-     "out": 6.8,
-     "share": 11.5,
-     "tourney": 9.3
+     "out": 6.7,
+     "share": 11.2,
+     "tourney": 9.1
+    },
+    {
+     "team": "New Haven",
+     "w": 8,
+     "l": 8,
+     "out": 6.5,
+     "share": 11.0,
+     "tourney": 8.8
     },
     {
      "team": "Central Connecticut",
      "short": "Central Conn.",
-     "w": 7,
-     "l": 9,
-     "out": 5.8,
-     "share": 10.1,
-     "tourney": 8.3
+     "w": 8,
+     "l": 8,
+     "out": 6.3,
+     "share": 10.9,
+     "tourney": 8.9
     },
     {
      "team": "Stonehill",
@@ -2072,47 +2072,38 @@
      "team": "Chicago St.",
      "w": 7,
      "l": 9,
-     "out": 4.9,
-     "share": 8.7,
-     "tourney": 6.9
+     "out": 4.8,
+     "share": 8.4,
+     "tourney": 6.7
     }
    ]
   },
   "Ohio Valley": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Tennessee Martin",
      "w": 12,
      "l": 4,
-     "out": 36.4,
-     "share": 48.9,
-     "tourney": 36.9
+     "out": 35.4,
+     "share": 47.9,
+     "tourney": 36.2
     },
     {
      "team": "Tennessee St.",
      "w": 11,
      "l": 5,
-     "out": 27.7,
-     "share": 39.3,
-     "tourney": 30.6
+     "out": 29.0,
+     "share": 40.8,
+     "tourney": 31.8
     },
     {
      "team": "Lindenwood",
      "w": 9,
      "l": 7,
-     "out": 7.3,
-     "share": 12.6,
-     "tourney": 11.4
-    },
-    {
-     "team": "Southeast Missouri",
-     "short": "SE Missouri",
-     "w": 8,
-     "l": 8,
-     "out": 4.0,
-     "share": 7.4,
-     "tourney": 7.2
+     "out": 7.1,
+     "share": 12.4,
+     "tourney": 11.2
     },
     {
      "team": "SIUE",
@@ -2123,11 +2114,20 @@
      "tourney": 6.8
     },
     {
+     "team": "Southeast Missouri",
+     "short": "SE Missouri",
+     "w": 8,
+     "l": 8,
+     "out": 3.8,
+     "share": 7.1,
+     "tourney": 6.9
+    },
+    {
      "team": "Morehead St.",
      "w": 7,
      "l": 9,
      "out": 1.3,
-     "share": 2.7,
+     "share": 2.8,
      "tourney": 3.2
     },
     {
@@ -2152,68 +2152,68 @@
      "l": 11,
      "out": 0.3,
      "share": 0.8,
-     "tourney": 1.1
+     "tourney": 1.0
     }
    ]
   },
   "Pac-12": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Gonzaga",
      "w": 13,
      "l": 3,
-     "out": 38.9,
-     "share": 52.5,
-     "tourney": 39.1
+     "out": 39.3,
+     "share": 52.9,
+     "tourney": 39.2
     },
     {
      "team": "Utah St.",
      "w": 12,
      "l": 4,
-     "out": 31.1,
-     "share": 44.1,
-     "tourney": 33.6
+     "out": 30.3,
+     "share": 43.2,
+     "tourney": 32.9
     },
     {
      "team": "San Diego St.",
      "w": 9,
      "l": 7,
-     "out": 4.9,
-     "share": 9.2,
-     "tourney": 9.2
+     "out": 5.0,
+     "share": 9.4,
+     "tourney": 9.3
     },
     {
      "team": "Boise St.",
      "w": 8,
      "l": 8,
-     "out": 2.3,
-     "share": 4.7,
-     "tourney": 5.3
+     "out": 2.5,
+     "share": 4.9,
+     "tourney": 5.5
     },
     {
      "team": "Oregon St.",
      "w": 8,
      "l": 8,
      "out": 2.2,
-     "share": 4.5,
+     "share": 4.6,
      "tourney": 5.4
     },
     {
      "team": "Texas St.",
      "w": 8,
      "l": 8,
-     "out": 1.8,
-     "share": 3.7,
-     "tourney": 4.5
+     "out": 1.9,
+     "share": 3.9,
+     "tourney": 4.7
     },
     {
      "team": "Colorado St.",
      "w": 7,
      "l": 9,
-     "out": 0.6,
-     "share": 1.4,
-     "tourney": 2.2
+     "out": 0.7,
+     "share": 1.5,
+     "tourney": 2.3
     },
     {
      "team": "Washington St.",
@@ -2234,23 +2234,23 @@
    ]
   },
   "Patriot League": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Colgate",
      "w": 13,
      "l": 5,
-     "out": 30.5,
-     "share": 42.2,
-     "tourney": 33.6
+     "out": 31.1,
+     "share": 42.9,
+     "tourney": 34.1
     },
     {
      "team": "American",
      "w": 13,
      "l": 5,
-     "out": 24.8,
-     "share": 35.6,
-     "tourney": 28.5
+     "out": 24.6,
+     "share": 35.3,
+     "tourney": 28.3
     },
     {
      "team": "Boston University",
@@ -2265,16 +2265,16 @@
      "w": 10,
      "l": 8,
      "out": 5.7,
-     "share": 10.2,
-     "tourney": 8.8
+     "share": 10.1,
+     "tourney": 8.7
     },
     {
      "team": "Lafayette",
      "w": 10,
      "l": 8,
-     "out": 4.7,
-     "share": 8.6,
-     "tourney": 7.4
+     "out": 4.3,
+     "share": 7.9,
+     "tourney": 6.9
     },
     {
      "team": "Army",
@@ -2282,15 +2282,15 @@
      "l": 10,
      "out": 0.9,
      "share": 1.8,
-     "tourney": 1.6
+     "tourney": 1.7
     },
     {
      "team": "Navy",
      "w": 7,
      "l": 11,
-     "out": 0.6,
-     "share": 1.3,
-     "tourney": 1.4
+     "out": 0.7,
+     "share": 1.5,
+     "tourney": 1.6
     },
     {
      "team": "Bucknell",
@@ -2314,42 +2314,42 @@
      "l": 13,
      "out": 0.0,
      "share": 0.1,
-     "tourney": 0.1
+     "tourney": 0.2
     }
    ]
   },
   "Sun Belt": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "James Madison",
      "w": 13,
      "l": 5,
-     "out": 24.2,
-     "share": 35.4,
-     "tourney": 26.9
+     "out": 21.9,
+     "share": 32.7,
+     "tourney": 24.9
     },
     {
      "team": "Arkansas St.",
      "w": 12,
      "l": 6,
-     "out": 10.8,
-     "share": 18.4,
-     "tourney": 13.5
+     "out": 11.4,
+     "share": 19.2,
+     "tourney": 14.1
     },
     {
      "team": "Appalachian St.",
      "w": 11,
      "l": 7,
-     "out": 11.2,
-     "share": 18.4,
-     "tourney": 15.2
+     "out": 11.8,
+     "share": 19.2,
+     "tourney": 15.7
     },
     {
      "team": "Old Dominion",
      "w": 11,
      "l": 7,
-     "out": 9.4,
+     "out": 9.5,
      "share": 15.7,
      "tourney": 12.6
     },
@@ -2357,48 +2357,48 @@
      "team": "Marshall",
      "w": 11,
      "l": 7,
-     "out": 7.3,
-     "share": 12.8,
-     "tourney": 10.5
+     "out": 7.5,
+     "share": 13.1,
+     "tourney": 10.6
     },
     {
      "team": "Louisiana Tech",
      "w": 10,
      "l": 8,
-     "out": 4.8,
-     "share": 8.9,
-     "tourney": 6.1
+     "out": 4.9,
+     "share": 9.1,
+     "tourney": 6.3
     },
     {
      "team": "Troy",
      "w": 10,
      "l": 8,
-     "out": 3.0,
-     "share": 6.0,
-     "tourney": 4.5
+     "out": 3.1,
+     "share": 6.1,
+     "tourney": 4.6
     },
     {
      "team": "South Alabama",
      "w": 9,
      "l": 9,
-     "out": 2.5,
-     "share": 5.2,
-     "tourney": 3.8
+     "out": 2.6,
+     "share": 5.3,
+     "tourney": 3.9
     },
     {
      "team": "Georgia St.",
      "w": 9,
      "l": 9,
-     "out": 1.8,
-     "share": 3.7,
-     "tourney": 3.3
+     "out": 2.0,
+     "share": 3.9,
+     "tourney": 3.4
     },
     {
      "team": "Southern Miss",
      "w": 8,
      "l": 10,
      "out": 1.2,
-     "share": 2.5,
+     "share": 2.6,
      "tourney": 1.9
     },
     {
@@ -2406,23 +2406,23 @@
      "w": 7,
      "l": 11,
      "out": 0.4,
-     "share": 0.8,
-     "tourney": 0.6
+     "share": 0.9,
+     "tourney": 0.7
     },
     {
      "team": "Coastal Carolina",
      "w": 6,
      "l": 12,
      "out": 0.2,
-     "share": 0.5,
-     "tourney": 0.5
+     "share": 0.6,
+     "tourney": 0.6
     },
     {
      "team": "Georgia Southern",
      "w": 6,
      "l": 12,
      "out": 0.2,
-     "share": 0.4,
+     "share": 0.5,
      "tourney": 0.6
     },
     {
@@ -2430,62 +2430,62 @@
      "w": 4,
      "l": 14,
      "out": 0.0,
-     "share": 0.0,
+     "share": 0.1,
      "tourney": 0.1
     }
    ]
   },
   "Southern": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Tennessee Tech",
      "w": 15,
      "l": 5,
-     "out": 36.4,
-     "share": 47.4,
-     "tourney": 32.1
+     "out": 35.1,
+     "share": 45.9,
+     "tourney": 31.2
     },
     {
      "team": "Furman",
      "w": 13,
      "l": 7,
-     "out": 19.8,
-     "share": 28.2,
-     "tourney": 21.2
+     "out": 20.3,
+     "share": 28.9,
+     "tourney": 21.4
     },
     {
      "team": "Samford",
      "w": 11,
      "l": 9,
-     "out": 7.0,
-     "share": 11.3,
-     "tourney": 10.3
+     "out": 7.1,
+     "share": 11.5,
+     "tourney": 10.4
     },
     {
      "team": "Chattanooga",
      "w": 11,
      "l": 9,
-     "out": 5.5,
-     "share": 9.1,
-     "tourney": 8.7
+     "out": 5.6,
+     "share": 9.2,
+     "tourney": 8.8
     },
     {
      "team": "Western Carolina",
      "w": 10,
      "l": 10,
-     "out": 4.0,
-     "share": 7.0,
-     "tourney": 7.2
+     "out": 4.3,
+     "share": 7.4,
+     "tourney": 7.4
     },
     {
      "team": "East Tennessee St.",
      "short": "E. Tenn. St.",
      "w": 10,
      "l": 10,
-     "out": 3.8,
-     "share": 6.7,
-     "tourney": 6.8
+     "out": 3.9,
+     "share": 6.8,
+     "tourney": 7.0
     },
     {
      "team": "Mercer",
@@ -2493,14 +2493,14 @@
      "l": 10,
      "out": 3.3,
      "share": 5.8,
-     "tourney": 6.1
+     "tourney": 6.0
     },
     {
      "team": "Wofford",
      "w": 9,
      "l": 11,
      "out": 1.5,
-     "share": 2.8,
+     "share": 2.9,
      "tourney": 3.5
     },
     {
@@ -2509,7 +2509,7 @@
      "l": 12,
      "out": 0.7,
      "share": 1.3,
-     "tourney": 2.0
+     "tourney": 2.1
     },
     {
      "team": "VMI",
@@ -2517,44 +2517,44 @@
      "l": 13,
      "out": 0.3,
      "share": 0.6,
-     "tourney": 0.9
+     "tourney": 1.0
     },
     {
      "team": "UNC Greensboro",
-     "w": 6,
-     "l": 14,
+     "w": 7,
+     "l": 13,
      "out": 0.2,
      "share": 0.5,
-     "tourney": 1.2
+     "tourney": 1.3
     }
    ]
   },
   "SEC": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Vanderbilt",
      "w": 13,
      "l": 5,
-     "out": 24.6,
-     "share": 36.6,
-     "tourney": 25.1
+     "out": 24.1,
+     "share": 36.0,
+     "tourney": 24.8
     },
     {
      "team": "Florida",
      "w": 12,
      "l": 6,
-     "out": 14.6,
-     "share": 23.7,
+     "out": 14.5,
+     "share": 23.6,
      "tourney": 16.3
     },
     {
      "team": "Texas",
      "w": 12,
      "l": 6,
-     "out": 12.7,
-     "share": 20.9,
-     "tourney": 15.4
+     "out": 12.9,
+     "share": 21.1,
+     "tourney": 15.6
     },
     {
      "team": "Mississippi",
@@ -2568,33 +2568,25 @@
      "team": "Tennessee",
      "w": 10,
      "l": 8,
-     "out": 4.3,
-     "share": 8.2,
-     "tourney": 7.2
+     "out": 4.5,
+     "share": 8.5,
+     "tourney": 7.4
     },
     {
      "team": "Auburn",
      "w": 10,
      "l": 8,
-     "out": 2.8,
-     "share": 5.7,
-     "tourney": 5.3
+     "out": 2.9,
+     "share": 6.0,
+     "tourney": 5.4
     },
     {
      "team": "Texas A&M",
      "w": 9,
      "l": 9,
      "out": 2.7,
-     "share": 5.3,
-     "tourney": 5.3
-    },
-    {
-     "team": "LSU",
-     "w": 9,
-     "l": 9,
-     "out": 2.6,
-     "share": 5.1,
-     "tourney": 4.2
+     "share": 5.2,
+     "tourney": 5.2
     },
     {
      "team": "Alabama",
@@ -2605,20 +2597,28 @@
      "tourney": 3.6
     },
     {
+     "team": "LSU",
+     "w": 9,
+     "l": 9,
+     "out": 2.4,
+     "share": 4.7,
+     "tourney": 3.9
+    },
+    {
      "team": "Arkansas",
      "w": 9,
      "l": 9,
-     "out": 1.6,
-     "share": 3.5,
-     "tourney": 3.2
+     "out": 1.7,
+     "share": 3.6,
+     "tourney": 3.3
     },
     {
      "team": "Missouri",
-     "w": 8,
-     "l": 10,
+     "w": 9,
+     "l": 9,
      "out": 1.2,
-     "share": 2.6,
-     "tourney": 2.5
+     "share": 2.7,
+     "tourney": 2.6
     },
     {
      "team": "Georgia",
@@ -2633,7 +2633,7 @@
      "w": 7,
      "l": 11,
      "out": 0.5,
-     "share": 1.1,
+     "share": 1.0,
      "tourney": 1.3
     },
     {
@@ -2656,46 +2656,46 @@
      "team": "Oklahoma",
      "w": 5,
      "l": 13,
-     "out": 0.0,
+     "out": 0.1,
      "share": 0.2,
      "tourney": 0.3
     }
    ]
   },
   "SWAC": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Bethune Cookman",
      "w": 13,
      "l": 5,
-     "out": 26.6,
-     "share": 38.1,
-     "tourney": 28.5
+     "out": 27.8,
+     "share": 39.4,
+     "tourney": 29.3
     },
     {
      "team": "Grambling St.",
      "w": 12,
      "l": 6,
-     "out": 18.6,
-     "share": 28.1,
-     "tourney": 21.8
+     "out": 16.8,
+     "share": 25.9,
+     "tourney": 20.4
     },
     {
      "team": "Alabama A&M",
      "w": 12,
      "l": 6,
      "out": 14.7,
-     "share": 23.4,
-     "tourney": 17.3
+     "share": 23.3,
+     "tourney": 17.2
     },
     {
      "team": "Prairie View A&M",
-     "w": 10,
-     "l": 8,
-     "out": 5.3,
-     "share": 9.7,
-     "tourney": 7.7
+     "w": 11,
+     "l": 7,
+     "out": 5.8,
+     "share": 10.5,
+     "tourney": 8.1
     },
     {
      "team": "Jackson St.",
@@ -2703,23 +2703,23 @@
      "l": 8,
      "out": 4.7,
      "share": 8.7,
-     "tourney": 6.8
+     "tourney": 6.7
     },
     {
      "team": "Southern",
      "w": 10,
      "l": 8,
-     "out": 4.5,
-     "share": 8.1,
-     "tourney": 8.1
+     "out": 4.8,
+     "share": 8.7,
+     "tourney": 8.5
     },
     {
      "team": "Alabama St.",
      "w": 9,
      "l": 9,
-     "out": 2.7,
-     "share": 5.2,
-     "tourney": 5.1
+     "out": 2.4,
+     "share": 4.8,
+     "tourney": 4.8
     },
     {
      "team": "Texas Southern",
@@ -2727,7 +2727,7 @@
      "l": 10,
      "out": 1.1,
      "share": 2.3,
-     "tourney": 2.4
+     "tourney": 2.5
     },
     {
      "team": "Mississippi Valley St.",
@@ -2736,23 +2736,23 @@
      "l": 11,
      "out": 0.6,
      "share": 1.4,
-     "tourney": 1.4
+     "tourney": 1.5
     },
     {
      "team": "Alcorn St.",
      "w": 6,
      "l": 12,
      "out": 0.1,
-     "share": 0.3,
-     "tourney": 0.4
+     "share": 0.4,
+     "tourney": 0.5
     },
     {
      "team": "Florida A&M",
      "w": 5,
      "l": 13,
-     "out": 0.1,
+     "out": 0.0,
      "share": 0.1,
-     "tourney": 0.4
+     "tourney": 0.3
     },
     {
      "team": "Arkansas Pine Bluff",
@@ -2766,17 +2766,8 @@
    ]
   },
   "Southland": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
-    {
-     "team": "Stephen F. Austin",
-     "short": "Steph. F. Austin",
-     "w": 16,
-     "l": 6,
-     "out": 26.9,
-     "share": 36.9,
-     "tourney": 28.2
-    },
     {
      "team": "McNeese",
      "w": 16,
@@ -2786,21 +2777,30 @@
      "tourney": 28.4
     },
     {
+     "team": "Stephen F. Austin",
+     "short": "Steph. F. Austin",
+     "w": 16,
+     "l": 6,
+     "out": 26.6,
+     "share": 36.5,
+     "tourney": 27.9
+    },
+    {
      "team": "Lamar",
      "w": 15,
      "l": 7,
-     "out": 15.2,
-     "share": 22.4,
-     "tourney": 18.6
+     "out": 15.0,
+     "share": 22.2,
+     "tourney": 18.4
     },
     {
      "team": "UT Rio Grande Valley",
      "short": "UTRGV",
      "w": 12,
      "l": 10,
-     "out": 4.2,
-     "share": 7.3,
-     "tourney": 6.6
+     "out": 4.3,
+     "share": 7.5,
+     "tourney": 6.7
     },
     {
      "team": "Houston Christian",
@@ -2808,16 +2808,16 @@
      "l": 10,
      "out": 4.1,
      "share": 7.0,
-     "tourney": 6.8
+     "tourney": 6.9
     },
     {
      "team": "Texas A&M Corpus Chris",
      "short": "Texas A&M-CC",
      "w": 12,
      "l": 10,
-     "out": 3.4,
-     "share": 5.9,
-     "tourney": 5.9
+     "out": 3.6,
+     "share": 6.2,
+     "tourney": 6.2
     },
     {
      "team": "Northwestern St.",
@@ -2831,8 +2831,8 @@
      "team": "East Texas A&M",
      "w": 9,
      "l": 13,
-     "out": 0.4,
-     "share": 0.9,
+     "out": 0.5,
+     "share": 1.0,
      "tourney": 1.2
     },
     {
@@ -2841,7 +2841,7 @@
      "w": 8,
      "l": 14,
      "out": 0.4,
-     "share": 0.7,
+     "share": 0.8,
      "tourney": 1.0
     },
     {
@@ -2850,7 +2850,7 @@
      "l": 14,
      "out": 0.2,
      "share": 0.5,
-     "tourney": 1.1
+     "tourney": 1.0
     },
     {
      "team": "LSU New Orleans",
@@ -2862,8 +2862,8 @@
     },
     {
      "team": "Incarnate Word",
-     "w": 6,
-     "l": 16,
+     "w": 7,
+     "l": 15,
      "out": 0.1,
      "share": 0.2,
      "tourney": 0.3
@@ -2871,55 +2871,47 @@
    ]
   },
   "Summit League": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "St. Thomas",
      "w": 10,
      "l": 4,
-     "out": 37.4,
-     "share": 50.3,
-     "tourney": 34.4
+     "out": 37.6,
+     "share": 50.6,
+     "tourney": 34.7
     },
     {
      "team": "Oral Roberts",
      "w": 8,
      "l": 6,
-     "out": 12.5,
-     "share": 20.3,
-     "tourney": 16.1
+     "out": 12.3,
+     "share": 20.0,
+     "tourney": 15.9
     },
     {
      "team": "South Dakota St.",
      "w": 8,
      "l": 6,
-     "out": 11.5,
-     "share": 18.9,
+     "out": 11.4,
+     "share": 19.0,
      "tourney": 15.4
     },
     {
      "team": "North Dakota St.",
      "w": 7,
      "l": 7,
-     "out": 6.3,
-     "share": 11.3,
-     "tourney": 10.0
+     "out": 6.1,
+     "share": 11.0,
+     "tourney": 9.8
     },
     {
      "team": "South Dakota",
-     "w": 6,
-     "l": 8,
-     "out": 4.4,
-     "share": 8.2,
-     "tourney": 7.6
-    },
-    {
-     "team": "North Dakota",
-     "w": 6,
-     "l": 8,
-     "out": 2.9,
-     "share": 5.6,
-     "tourney": 6.1
+     "w": 7,
+     "l": 7,
+     "out": 4.8,
+     "share": 8.8,
+     "tourney": 8.0
     },
     {
      "team": "Kansas City",
@@ -2927,76 +2919,84 @@
      "l": 8,
      "out": 3.0,
      "share": 5.6,
-     "tourney": 5.9
+     "tourney": 6.0
+    },
+    {
+     "team": "North Dakota",
+     "w": 6,
+     "l": 8,
+     "out": 2.8,
+     "share": 5.5,
+     "tourney": 6.0
     },
     {
      "team": "Nebraska Omaha",
      "w": 5,
      "l": 9,
-     "out": 1.9,
-     "share": 4.0,
-     "tourney": 4.5
+     "out": 1.8,
+     "share": 3.8,
+     "tourney": 4.3
     }
    ]
   },
   "United Athletic": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Central Arkansas",
-     "w": 12,
-     "l": 4,
-     "out": 37.7,
-     "share": 50.0,
-     "tourney": 34.3
+     "w": 11,
+     "l": 5,
+     "out": 37.2,
+     "share": 49.4,
+     "tourney": 33.8
     },
     {
      "team": "UT Arlington",
      "w": 10,
      "l": 6,
-     "out": 14.4,
-     "share": 22.3,
-     "tourney": 17.6
+     "out": 14.2,
+     "share": 22.1,
+     "tourney": 17.4
     },
     {
      "team": "Austin Peay",
      "w": 9,
      "l": 7,
-     "out": 7.8,
-     "share": 13.2,
-     "tourney": 11.4
+     "out": 7.9,
+     "share": 13.5,
+     "tourney": 11.5
     },
     {
      "team": "Abilene Christian",
      "w": 9,
      "l": 7,
      "out": 7.2,
-     "share": 12.3,
+     "share": 12.4,
      "tourney": 10.9
     },
     {
      "team": "Tarleton St.",
      "w": 8,
      "l": 8,
-     "out": 6.0,
-     "share": 10.4,
-     "tourney": 9.4
+     "out": 6.2,
+     "share": 10.7,
+     "tourney": 9.6
     },
     {
      "team": "Eastern Kentucky",
      "w": 7,
      "l": 9,
-     "out": 3.4,
-     "share": 6.4,
-     "tourney": 6.5
+     "out": 3.5,
+     "share": 6.5,
+     "tourney": 6.6
     },
     {
      "team": "Little Rock",
      "w": 7,
      "l": 9,
-     "out": 2.0,
-     "share": 3.9,
-     "tourney": 4.4
+     "out": 2.2,
+     "share": 4.2,
+     "tourney": 4.7
     },
     {
      "team": "North Alabama",
@@ -3010,38 +3010,38 @@
      "team": "West Georgia",
      "w": 5,
      "l": 11,
-     "out": 0.3,
-     "share": 0.7,
-     "tourney": 1.2
+     "out": 0.4,
+     "share": 0.8,
+     "tourney": 1.3
     }
    ]
   },
   "West Coast": {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "teams": [
     {
      "team": "Saint Mary's",
-     "w": 14,
-     "l": 2,
-     "out": 59.9,
-     "share": 72.8,
-     "tourney": 52.9
+     "w": 13,
+     "l": 3,
+     "out": 59.0,
+     "share": 72.0,
+     "tourney": 52.2
     },
     {
      "team": "Santa Clara",
      "w": 11,
      "l": 5,
-     "out": 15.6,
-     "share": 24.9,
+     "out": 15.9,
+     "share": 25.3,
      "tourney": 22.6
     },
     {
      "team": "Seattle",
-     "w": 9,
-     "l": 7,
-     "out": 4.9,
-     "share": 9.4,
-     "tourney": 10.0
+     "w": 10,
+     "l": 6,
+     "out": 5.3,
+     "share": 9.9,
+     "tourney": 10.4
     },
     {
      "team": "San Diego",
@@ -3060,20 +3060,20 @@
      "tourney": 3.1
     },
     {
-     "team": "Loyola Marymount",
+     "team": "Pepperdine",
      "w": 7,
      "l": 9,
-     "out": 0.5,
+     "out": 0.6,
      "share": 1.3,
      "tourney": 2.2
     },
     {
-     "team": "Pepperdine",
-     "w": 7,
-     "l": 9,
+     "team": "Loyola Marymount",
+     "w": 6,
+     "l": 10,
      "out": 0.5,
-     "share": 1.2,
-     "tourney": 2.1
+     "share": 1.1,
+     "tourney": 2.0
     },
     {
      "team": "San Francisco",
@@ -3081,15 +3081,15 @@
      "l": 10,
      "out": 0.4,
      "share": 1.0,
-     "tourney": 1.7
+     "tourney": 1.8
     },
     {
      "team": "Portland",
-     "w": 5,
-     "l": 11,
-     "out": 0.1,
-     "share": 0.4,
-     "tourney": 0.7
+     "w": 6,
+     "l": 10,
+     "out": 0.2,
+     "share": 0.5,
+     "tourney": 0.8
     },
     {
      "team": "Denver",
