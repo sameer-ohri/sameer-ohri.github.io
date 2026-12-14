@@ -130,6 +130,8 @@
     .chart-box { position: relative; height: 200px; min-width: 0; }
     .chart-box canvas { max-width: 100%; }
     .chart-empty { color: #666; font-size: 13px; margin: 0; }
+    .chart-how { font-size: 13px; text-align: right; margin: 2px 0 6px; }
+    .chart-how a { color: #002868; }
     /* A team's games under its chart: rank entering the game, date, opponent, result */
     .sched-wrap { overflow-x: auto; margin-top: 32px; }
     table.sched { width: 100%; font-size: 13px; border-collapse: collapse; }
@@ -360,7 +362,7 @@
           <td class="pr">${t.pr == null ? "" : t.pr.toFixed(1)}</td>
         </tr>`;
         const detail = open
-          ? `<tr class="detail"><td colspan="5"><div class="chart-box"><canvas id="team-chart" role="img" aria-label="${esc(t.team)} rank by day"></canvas></div><div id="team-schedule"></div></td></tr>`
+          ? `<tr class="detail"><td colspan="5"><div class="chart-box"><canvas id="team-chart" role="img" aria-label="${esc(t.team)} rank by day"></canvas></div><p class="chart-how"><a href="/ncaam/how-it-works/">How It Works</a></p><div id="team-schedule"></div></td></tr>`
           : "";
         return row + detail;
       }).join("");
