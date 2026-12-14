@@ -594,7 +594,11 @@
           return;
         }
         if (teamChart) teamChart.destroy();
-        const { lo: axisLo, hi: axisHi } = axisRange(series.rk);
+        // The models' range (2nd-best to 2nd-worst source rank) is shaded behind the line, so
+        // the axis fits it too.
+        const best = series.best || [], worst = series.worst || [];
+        const allRanks = series.rk.concat(best, worst);
+        const { lo: axisLo, hi: axisHi } = axisRange(allRanks);
         // Dots only on the days the team played (the rank that day is from before the game,
         // as in the games table); hovering or tapping one shows the game.
         const gameOn = {};
@@ -603,6 +607,9 @@
         const gameLine = g =>
           `${g.res} ${g.loc === "A" ? "at" : "vs."} ${g.ork != null ? "No. " + g.ork + " " : ""}${g.opp}` +
           (g.loc === "N" ? " (neutral)" : "");
+        const rangeLine = i => (best[i] != null ? [`Models' range: ${best[i]}–${worst[i]}`] : []);
+        // The two edges of the shading: no line and no points of their own.
+        const edge = { borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0, tension: 0.25 };
         teamChart = new Chart(cv, {
           type: "line",
           data: {
@@ -616,7 +623,10 @@
               pointHitRadius: c => (game(c.dataIndex) ? 10 : 0),
               borderWidth: 2,
               tension: 0.25,
-            }],
+            },
+            // Listed after the rank line so the shading is drawn behind it.
+            { ...edge, data: best, fill: false },
+            { ...edge, data: worst, fill: "-1", backgroundColor: "rgba(0,40,104,0.13)" }],
           },
           options: {
             responsive: true,
@@ -624,11 +634,11 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                filter: item => !!game(item.dataIndex),
+                filter: item => item.datasetIndex === 0 && !!game(item.dataIndex),
                 displayColors: false,
                 callbacks: {
                   title: items => shortDate(h.dates[items[0].dataIndex]),
-                  label: c => ["Rank going in: " + c.parsed.y, gameLine(game(c.dataIndex))],
+                  label: c => ["Rank going in: " + c.parsed.y, ...rangeLine(c.dataIndex), gameLine(game(c.dataIndex))],
                 },
               },
             },
@@ -636,7 +646,7 @@
               y: {
                 reverse: true,
                 title: { display: true, text: "Rank" },
-                afterDataLimits: s => fitRankAxis(s, axisLo, axisHi, series.rk),
+                afterDataLimits: s => fitRankAxis(s, axisLo, axisHi, allRanks),
                 // Only the ranks rankMarks() picks get a label or a gridline; it reruns
                 // whenever the chart is laid out, so it follows the chart's height.
                 ticks: {
