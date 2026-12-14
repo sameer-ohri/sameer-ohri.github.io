@@ -27,4 +27,9 @@ Quick reminders:
   rerun `export_director_site.py --check` after any `score.js` change.
   `movies/directors/peak-vs-career/` also loads `../../actors/scatter.js` + `scatter.css`
   (bump its `?v=` too); it supplies a hidden `#who`, since directors have no gender buttons.
+- Every linked page has the navy top bar: `<link rel="stylesheet" href="/topbar.css?v=1" />` in
+  the head and the `<nav class="topbar">` line right after `<body>` (copy it from any page). New
+  pages get both; bump `?v=` everywhere when `topbar.css` changes. No "Home" links in page link
+  lines (the bar's "Sameer Ohri" goes home). Section home pages: `/ncaam/`, `/movies/`; `/mlb/` is
+  the projections page itself.
 - Commit only files you changed (never `.claude/`), then push without asking.
