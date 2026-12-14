@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Team Rating Chart Mockup</title>
+  <meta name="description" content="Mockup: click a team to see its points rating and rank over the season." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Team Rating Chart Mockup" />
+  <meta property="og:description" content="Mockup: click a team to see its points rating and rank over the season." />
+  <meta property="og:image" content="https://sameerohri.com/ncaam/team-chart-mockup/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/ncaam/team-chart-mockup/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+      background: #f7f8fa;
+      color: #111;
+      overflow-x: hidden;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    @media (min-width: 768px) { .container { max-width: 760px; } }
+    .accent-bar { height: 5px; background: #002868; border-radius: 3px; margin-bottom: 20px; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.3px; text-align: center; }
+    .subtitle { font-size: 13px; color: #666; margin: 0 0 16px; text-align: center; }
+    .crosslink { text-align: center; font-size: 14px; margin: 0 0 20px; }
+    .crosslink a { color: #002868; }
+    h2 { font-size: 16px; font-weight: 600; margin: 24px 0 4px; }
+    .team { border-top: 1px solid #dfe3ea; background: #fff; }
+    .team:first-of-type { border-top: 0; }
+    .team button {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 12px 10px; background: none; border: 0; color: #111;
+      font: inherit; text-align: left; cursor: pointer;
+    }
+    .team button:focus-visible { outline: 2px solid #002868; outline-offset: -2px; }
+    .team .val { color: #666; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .chart { display: none; height: 220px; padding: 0 10px 14px; position: relative; min-width: 0; }
+    .chart.open { display: block; }
+    canvas { max-width: 100%; }
+    .panel { background: #fff; border-radius: 8px; border: 1px solid #dfe3ea; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"></div>
+    <h1>Team Rating Chart Mockup</h1>
+    <p class="subtitle">Mockup only, not the live page. Click a team to open its season chart. Each chart&rsquo;s y-axis fits that team&rsquo;s own range. Saved daily points ratings, 10-29 to 11-29.</p>
+    <p class="crosslink"><a href="/ncaam/ratings/">Ratings</a> · <a href="/">Home</a></p>
+
+    <h2>A. Points over time</h2>
+    <div class="panel" id="panelA"></div>
+
+    <h2>B. Rank in the points order</h2>
+    <div class="panel" id="panelB"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script>
+    const dates = ["10-29","10-30","10-31","11-01","11-02","11-03","11-04","11-05","11-06","11-07","11-08","11-09","11-10","11-11","11-12","11-13","11-14","11-15","11-16","11-17","11-18","11-19","11-20","11-21","11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29"];
+    const T = {"Illinois":[[20.4,6],[24.4,4],[24.1,4],[23.8,4],[23.4,4],[24.4,2],[24.7,3],[24.6,3],[25.5,2],[25.6,2],[25.5,2],[25.3,2],[25.2,2],[24.9,2],[24.2,4],[24.2,4],[23.8,4],[23.8,3],[23.6,4],[23.3,4],[24.3,1],[25.6,1],[25.4,2],[25.9,2],[26.5,1],[26.6,1],[27.4,1],[26.7,1],[26.2,1],[26.7,1],[27.1,1],[27.4,1]],"Houston":[[20.2,7],[23.2,6],[23.1,5],[22.8,5],[22.6,5],[23.0,5],[23.5,4],[23.5,4],[23.6,4],[23.6,4],[23.5,4],[23.7,4],[24.0,4],[23.9,4],[24.4,3],[24.4,3],[23.9,3],[23.8,4],[23.9,3],[23.5,3],[23.4,4],[24.4,2],[25.6,1],[26.0,1],[26.4,2],[26.6,2],[26.6,2],[26.2,2],[25.8,2],[26.0,2],[26.0,2],[26.0,2]],"Duke":[[23.2,3],[27.7,1],[27.5,1],[27.1,1],[26.8,1],[26.1,1],[26.4,1],[26.4,1],[27.6,1],[27.2,1],[27.1,1],[27.0,1],[26.9,1],[26.7,1],[25.8,1],[25.7,1],[25.7,1],[25.7,1],[25.7,1],[25.5,1],[24.0,2],[23.5,3],[23.3,4],[23.3,4],[22.7,6],[21.7,7],[21.9,7],[21.7,7],[21.7,6],[22.7,3],[22.8,3],[22.6,4]],"Michigan":[[23.4,2],[23.5,5],[23.0,6],[22.8,6],[22.0,7],[21.9,7],[22.2,6],[22.1,6],[21.8,7],[21.4,9],[20.4,10],[20.3,10],[20.3,10],[20.3,11],[20.4,11],[20.8,10],[20.2,11],[20.2,10],[20.8,9],[20.7,9],[20.6,9],[20.8,9],[20.6,10],[20.5,10],[20.3,12],[18.8,18],[19.5,16],[17.6,23],[15.7,30],[15.4,32],[15.3,34],[15.5,35]],"Kansas":[[16.4,18],[20.8,10],[21.1,10],[20.8,10],[20.7,10],[20.4,9],[20.9,9],[20.9,9],[20.7,10],[21.5,8],[22.0,7],[21.9,7],[21.9,7],[22.4,7],[23.1,7],[23.1,7],[22.6,7],[22.6,7],[22.6,7],[22.4,7],[22.8,6],[23.4,4],[22.9,5],[22.5,6],[22.8,5],[23.1,4],[22.8,4],[22.1,6],[22.0,5],[22.0,6],[22.1,6],[22.2,6]],"Gonzaga":[[17.4,15],[20.6,11],[20.8,11],[20.5,11],[20.1,11],[20.0,11],[20.8,10],[20.7,10],[20.8,9],[20.7,10],[20.8,9],[21.0,9],[21.0,9],[21.1,9],[21.1,9],[20.9,9],[20.4,9],[20.2,9],[19.4,15],[19.2,15],[19.0,17],[19.2,18],[18.9,18],[18.9,19],[19.3,17],[19.1,17],[19.2,18],[20.2,12],[20.1,11],[20.6,8],[20.5,9],[19.9,12]],"Purdue":[[17.6,13],[19.2,16],[18.9,18],[18.7,18],[18.3,18],[18.1,19],[17.5,23],[17.5,23],[17.7,22],[16.7,24],[15.5,29],[15.5,29],[15.8,27],[16.0,25],[15.9,26],[15.7,28],[15.2,29],[15.3,28],[15.2,29],[15.0,31],[15.0,31],[14.7,35],[14.6,35],[15.6,29],[16.1,28],[15.6,31],[15.9,31],[15.7,32],[14.4,41],[14.3,42],[13.7,46],[13.5,46]]};
+
+    const tok = (c) => getComputedStyle(document.body).getPropertyValue(c) || '#002868';
+    const ACCENT = '#2a78d6', MUTED = '#666', GRID = '#e5e8ee';
+
+    function panel(mount, idx) {
+      const isRank = idx === 1;
+      Object.keys(T).forEach(team => {
+        const series = T[team];
+        const last = series[series.length - 1];
+        const row = document.createElement('div');
+        row.className = 'team';
+        const btn = document.createElement('button');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<span>' + team + '</span><span class="val">' +
+          (isRank ? 'Rank ' + last[1] : last[0].toFixed(1) + ' pts') + '</span>';
+        const box = document.createElement('div');
+        box.className = 'chart';
+        const cv = document.createElement('canvas');
+        cv.setAttribute('role', 'img');
+        cv.setAttribute('aria-label', team + ' ' + (isRank ? 'rank' : 'points') + ' by day, 10-29 to 11-29');
+        cv.textContent = team + ' ' + (isRank ? 'rank' : 'points') + ' by day.';
+        box.appendChild(cv);
+        let chart = null;
+        btn.addEventListener('click', () => {
+          const open = !box.classList.contains('open');
+          box.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          if (open && !chart) {
+            chart = new Chart(cv, {
+              type: 'line',
+              data: { labels: dates, datasets: [{
+                data: series.map(v => v[idx]), borderColor: ACCENT, backgroundColor: ACCENT,
+                pointRadius: 2, borderWidth: 2, tension: 0.25 }] },
+              options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  y: { reverse: isRank,
+                       title: { display: true, text: isRank ? 'Rank' : 'Points', color: MUTED },
+                       ticks: { color: MUTED }, grid: { color: GRID } },
+                  x: { ticks: { color: MUTED, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+                       grid: { display: false } }
+                }
+              }
+            });
+          }
+        });
+        row.appendChild(btn);
+        row.appendChild(box);
+        mount.appendChild(row);
+      });
+    }
+    panel(document.getElementById('panelA'), 0);
+    panel(document.getElementById('panelB'), 1);
+  </script>
+</body>
+</html>
