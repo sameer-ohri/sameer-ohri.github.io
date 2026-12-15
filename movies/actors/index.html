@@ -35,7 +35,7 @@
       letter-spacing: -0.3px; text-align: center; text-wrap: balance; }
     .subtitle { font-size: 13px; color: #666; margin: 0 0 12px; text-align: center; line-height: 1.4; }
     .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
-    .crosslink a, .notes a { color: #002868; }
+    .crosslink a { color: #002868; }
 
     /* Controls: awards filter, name search, who to show */
     .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
@@ -123,23 +123,6 @@
       border: 1px solid #cfd5de; border-radius: 6px; background: #fff; }
     .empty-line { color: #666; padding: 16px; margin: 0; text-align: center; }
 
-    .notes { font-size: 13px; color: #555; line-height: 1.5; margin: 22px 0 0; }
-    .notes h3 { font-size: 15px; color: #333; margin: 0 0 4px; }
-    .notes p { margin: 0 0 10px; }
-    /* Points table in How it works */
-    .points { width: auto; border-collapse: collapse; margin: 0 0 4px; font-size: 13px; color: #555; background: none; }
-    .points th, .points td, .points tr:hover td { background: none; position: static; border-radius: 0; }
-    .points tbody tr:last-child td, .points tbody tr:last-child th { border-bottom: 1px solid #eee; }
-    .points th, .points td { padding: 3px 12px 3px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid #eee; }
-    .points thead th { font-weight: 600; color: #333; border-bottom: 1px solid #ccc; }
-    .points tbody th { font-weight: 600; color: #333; }
-    .points td:nth-child(3), .points td:nth-child(4), .points thead th:nth-child(3), .points thead th:nth-child(4) { text-align: center; padding-right: 8px; }
-    .points tr.tier-start td { border-bottom: none; }
-    .points th[rowspan] { vertical-align: middle; }
-    .points tbody th { padding-right: 6px; }  /* room for "Tier 3*" at phone width */
-    .points tr.tier-cont td:nth-child(2) { text-align: center; padding-right: 8px; }  /* the merged Tier 3 cell shifts this row */
-    .notes p.points-note { font-size: 12px; color: #777; }
-
     @media (min-width: 768px) {
       table { font-size: 15px; }
       th, td { padding: 10px 10px; }
@@ -182,7 +165,7 @@
   <div class="container">
     <h1>Actors Rated by Awards</h1>
     <p class="subtitle" id="updated"></p>
-    <p class="crosslink"><a href="#how">How It Works</a> · <a href="peak-vs-career/">Peak vs. Career</a> · <a href="../directors/">Directors</a> · <a href="/movies/">Movies</a></p>
+    <p class="crosslink"><a href="/movies/how-it-works/">How It Works</a> · <a href="peak-vs-career/">Peak vs. Career</a> · <a href="../directors/">Directors</a> · <a href="/movies/">Movies</a></p>
 
     <div class="filters">
       <div class="filter" id="filter">
@@ -201,29 +184,6 @@
     </div>
 
     <div id="lists"></div>
-
-    <div class="notes" id="how">
-      <h3>How It Works</h3>
-      <p>Rankings based solely on awards recognition, not a judgment of the quality of anyone&rsquo;s work.</p>
-      <table class="points">
-        <thead><tr><th></th><th>Awards</th><th>Nom</th><th>Win</th></tr></thead>
-        <tbody>
-          <tr><th>Tier 1</th><td>Oscars</td><td>5</td><td>10</td></tr>
-          <tr><th>Tier 2</th><td>BAFTA, Critics&rsquo; Choice, Globes, SAG</td><td>3</td><td>6</td></tr>
-          <tr class="tier-start"><th rowspan="2">Tier 3*</th><td>National Society Critics, NY Critics</td><td>&ndash;</td><td>4</td></tr>
-          <tr class="tier-cont"><td>LA Critics</td><td>2</td><td>4</td></tr>
-          <tr><th>Tier 4</th><td>Gotham, Spirit</td><td>1</td><td>2</td></tr>
-        </tbody>
-      </table>
-      <p class="points-note">*National Society and NY name winners only. LA&rsquo;s runner-up counts as a nomination.</p>
-      <p>Supporting roles get two-thirds the value of leading roles.
-        A performance gets full points for its highest-value honor. Each ensuing award for the same performance counts less.
-        Points are partly adjusted for era, since modern actors have more awards available to win.</p>
-      <p><b>Career</b> adds up every performance. <b>Peak</b> is the three most honored performances.
-        <b>Prime</b> is the most honored 10-year stretch.</p>
-      <p>Awards data from <a href="https://en.wikipedia.org/">Wikipedia</a>, film years
-        <span id="span"></span>. Film credits from <a href="https://www.imdb.com/">IMDb</a>.</p>
-    </div>
   </div>
 
   <!-- Change ?v= whenever score.js, charts.js or charts.css changes, so browsers don't keep the old copy -->
@@ -519,8 +479,6 @@
         return k === 1 ? base : `${base}-${k}`;
       });
       slugs.forEach((sl, i) => bySlug.set(sl, i));
-      document.getElementById("span").textContent =
-        `${data.first_year}–${data.first_year + data.years.length - 1}`;
       const [y, m, day] = data.updated.split("-").map(Number);
       // Top of the page, as on the hoops and MLB pages: "Updated Sunday, Nov. 29" (AP-style month, no time)
       const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];

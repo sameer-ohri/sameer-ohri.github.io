@@ -32,4 +32,6 @@ Quick reminders:
   pages get both; bump `?v=` everywhere when `topbar.css` changes. No "Home" links in page link
   lines (the bar's "Sameer Ohri" goes home). Section home pages: `/ncaam/`, `/mlb/`, `/movies/`.
   The MLB tables are `/mlb/projected-standings/` and `/mlb/playoff-odds/`; their data stays in `mlb/data/` (written by the MLB repo).
+- How It Works pages: `/ncaam/how-it-works/`, `/mlb/how-it-works/`, `/movies/how-it-works/` (covers
+  actors and directors; its points tables are typed in, so update them if the points change).
 - Commit only files you changed (never `.claude/`), then push without asking.

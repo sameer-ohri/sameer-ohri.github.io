@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Movies: How It Works</title>
+  <meta name="description" content="How the actor and director ratings work: a Bill Simmons idea, with more awards and a little more math." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Movies: How It Works" />
+  <meta property="og:description" content="How the actor and director ratings work: a Bill Simmons idea, with more awards and a little more math." />
+  <meta property="og:image" content="https://sameerohri.com/movies/how-it-works/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://sameerohri.com/movies/how-it-works/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px;
+      background: #f7f8fa;
+      color: #111;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+    @media (min-width: 768px) { .container { max-width: 640px; } }
+
+    .accent-bar {
+      height: 5px;
+      background: #002868;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.3px; text-align: center; }
+
+    .subtitle { font-size: 13px; color: #666; margin: 0 0 16px; text-align: center; }
+
+    .crosslink { font-size: 15px; margin: 0 0 16px; text-align: center; }
+    .crosslink a { color: #002868; }
+    .email-link { font-size: 13.5px; }
+
+    .story { font-size: 15px; line-height: 1.6; color: #222; }
+    .story p { margin: 0 0 14px; }
+    .story h2 { font-size: 17px; font-weight: 600; color: #111; margin: 26px 0 8px; }
+    .story a { color: #002868; }
+
+    .sources { list-style: none; padding: 0; margin: 0 0 14px; }
+    .sources li { margin: 0 0 3px; }
+
+    .terms p { margin: 0 0 12px; }
+    .terms b { color: #111; }
+    /* Points tables */
+    .points { border-collapse: collapse; margin: 0 0 14px; font-size: 14px; color: #333; }
+    .points th, .points td { padding: 4px 12px 4px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid #e2e6ea; }
+    .points thead th { border-bottom: 1px solid #bbb; }
+    .points th { font-weight: 600; color: #222; }
+    .points .n { text-align: center; padding-right: 8px; }
+    .points tr.tier-start td { border-bottom: none; }
+    .points th[rowspan] { vertical-align: middle; }
+    .points caption { text-align: left; font-weight: 600; color: #111; padding: 0 0 2px; }
+    .story .note { font-size: 13px; line-height: 1.5; color: #666; }
+    @media (max-width: 600px) { .points { font-size: 13px; } .points th, .points td { padding-right: 8px; } }
+  </style>
+  <link rel="stylesheet" href="/topbar.css?v=1" />
+</head>
+<body>
+  <nav class="topbar"><div class="topbar-inner"><a class="name" href="/">Sameer Ohri</a><span class="links"><a href="/ncaam/">NCAAM</a><a href="/mlb/">MLB</a><a href="/movies/">Movies</a></span></div></nav>
+  <div class="container">
+    <h1>How It Works</h1>
+    <p class="subtitle">Actor and Director Ratings</p>
+    <p class="crosslink"><a href="/movies/actors/">Actors</a> · <a href="/movies/directors/">Directors</a> · <a href="/movies/">Movies</a></p>
+
+    <div class="story">
+      <p>In 2009, <a href="https://www.espn.com/espnmag/story?id=3965213">Bill Simmons wrote a column</a> where he assigned point values for Oscar awards.</p>
+
+      <table class="points">
+        <thead><tr><th></th><th class="n">Nom</th><th class="n">Win</th></tr></thead>
+        <tbody>
+          <tr><th>Lead</th><td class="n">3</td><td class="n">7</td></tr>
+          <tr><th>Supporting</th><td class="n">1</td><td class="n">3</td></tr>
+        </tbody>
+      </table>
+
+      <p>The idea has always stuck with me, so I ran with it.</p>
+
+      <h2>What I changed</h2>
+      <p>More awards. I like a variety of opinions. The Oscars are only one group&rsquo;s opinion. So I&rsquo;m using 10 awards for both actors and directors. The bigger awards are worth more. You can pick which awards count.</p>
+
+      <p>I also changed the point structure. Simmons gave a supporting win less than half the value of a lead win. I give supporting roles two-thirds.</p>
+
+      <table class="points">
+        <caption>Actors</caption>
+        <thead><tr><th></th><th>Awards</th><th class="n">Nom</th><th class="n">Win</th></tr></thead>
+        <tbody>
+          <tr><th>Tier 1</th><td>Oscars</td><td class="n">5</td><td class="n">10</td></tr>
+          <tr><th>Tier 2</th><td>BAFTA, Critics&rsquo; Choice, Globes, SAG</td><td class="n">3</td><td class="n">6</td></tr>
+          <tr class="tier-start"><th rowspan="2">Tier 3*</th><td>National Society Critics, NY Critics</td><td class="n">&ndash;</td><td class="n">4</td></tr>
+          <tr><td>LA Critics</td><td class="n">2</td><td class="n">4</td></tr>
+          <tr><th>Tier 4</th><td>Gotham, Spirit</td><td class="n">1</td><td class="n">2</td></tr>
+        </tbody>
+      </table>
+      <table class="points">
+        <caption>Directors</caption>
+        <thead><tr><th></th><th>Awards</th><th class="n">Nom</th><th class="n">Win</th></tr></thead>
+        <tbody>
+          <tr><th>Tier 1</th><td>Oscars</td><td class="n">5</td><td class="n">10</td></tr>
+          <tr><th>Tier 2</th><td>BAFTA, Critics&rsquo; Choice, DGA, Globes</td><td class="n">3</td><td class="n">6</td></tr>
+          <tr class="tier-start"><th rowspan="2">Tier 3*</th><td>National Society Critics, NY Critics</td><td class="n">&ndash;</td><td class="n">4</td></tr>
+          <tr><td>LA Critics</td><td class="n">2</td><td class="n">4</td></tr>
+          <tr><th>Tier 4</th><td>Gotham, Spirit</td><td class="n">1</td><td class="n">2</td></tr>
+        </tbody>
+      </table>
+      <p class="note">*National Society and NY name winners only. LA&rsquo;s runner-up counts as a nomination.</p>
+      <p class="note" id="co-directors">Co-directors each get full points. Ethan Coen gets points for <i>Blood Simple</i> (1985) and <i>Fargo</i> (1996), though only Joel was credited as director.</p>
+
+      <p>I&rsquo;m also adding a little math beyond simple addition. I adjusted for era; there are more awards to win these days, biasing the point structure toward modern actors. But on the flip side, Chlo&eacute; Zhao going 9-for-9 in Best Director wins for <i>Nomadland</i> should count more than Norman Taurog (<i>Skippy</i>) winning his one Oscar when it was the only award available. So I&rsquo;m balancing both.</p>
+
+      <p>Also, one performance doesn&rsquo;t run up the score. Sweeping every award for one movie is impressive, but it&rsquo;s still one movie. The biggest award counts in full, and each one after that counts less.</p>
+
+      <h2>What the numbers mean</h2>
+      <div class="terms">
+        <p><b>Career:</b> every performance or film added up.</p>
+        <p><b>Peak:</b> the three most honored performances or films.</p>
+        <p><b>Prime:</b> the most honored 10-year stretch.</p>
+      </div>
+
+      <p>These rankings are based only on awards. It&rsquo;s not a judgment of their talent or quality of work. Awards data is from <a href="https://en.wikipedia.org/">Wikipedia</a>. Film credits from <a href="https://www.imdb.com/">IMDb</a>.</p>
+    </div>
+  </div>
+</body>
+</html>
