@@ -109,11 +109,6 @@
       border-bottom: none;
     }
 
-    td.ws, th.ws {
-      color: #002D72;
-      font-weight: 700;
-    }
-
     /* League table: Division column is smaller */
     .div-col {
       font-size: 11px;
@@ -130,7 +125,7 @@
       width: 26%;
     }
 
-    /* Mobile: hide Division and Pennant% columns from league table */
+    /* Mobile: hide the Division column */
     @media (max-width: 599px) {
       .hide-mobile { display: none; }
     }
@@ -148,7 +143,7 @@
   <nav class="topbar"><div class="topbar-inner"><a class="name" href="/">Sameer Ohri</a><span class="links"><a href="/ncaam/">NCAAM</a><a href="/mlb/">MLB</a><a href="/movies/">Movies</a></span></div></nav>
   <div class="container">
 
-    <p class="homelink"><a href="/mlb/how-it-works/">How It Works</a> · <a href="/mlb/">MLB</a></p>
+    <p class="homelink"><a href="/mlb/how-it-works/">How It Works</a> · <a href="/mlb/playoff-odds/">Playoff Odds</a> · <a href="/mlb/">MLB</a></p>
     <h1>2026 MLB Projected Standings</h1>
     <p class="subtitle" id="subtitle">Loading…</p>
 
@@ -163,8 +158,6 @@
             <th>W</th>
             <th>POFF%</th>
             <th>Div%</th>
-            <th>PEN%</th>
-            <th class="ws">WS%</th>
           </tr>
         </thead>
         <tbody id="league-body"></tbody>
@@ -204,8 +197,6 @@
         <td>${fmtW(t.avg_wins)}</td>
         <td>${fmtPct(t.playoff_pct)}</td>
         <td>${fmtPct(t.division_pct)}</td>
-        <td>${fmtPct(t.pennant_pct)}</td>
-        <td class="ws">${fmtPct(t.ws_pct)}</td>
       </tr>`;
     }
 
@@ -265,9 +256,11 @@
         document.getElementById("subtitle").textContent =
           `Based on 100k sims · Through games of ${formatDate(data.date)}`;
 
-        // League table (already sorted by ws_pct from exporter)
+        // League table: most projected wins first
         document.getElementById("league-body").innerHTML =
-          data.teams.map(leagueRow).join("");
+          data.teams.slice()
+            .sort((a, b) => b.avg_wins - a.avg_wins || b.playoff_pct - a.playoff_pct)
+            .map(leagueRow).join("");
 
         // Division cards
         const byDiv = {};
