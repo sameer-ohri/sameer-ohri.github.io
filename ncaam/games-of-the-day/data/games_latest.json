@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15 06:53",
+ "updated": "2026-12-15 11:28",
  "games": [
   {
    "time": "5:00 PM",
@@ -242,8 +242,8 @@
   },
   {
    "time": "7:30 PM",
-   "tv": "",
-   "tv_url": "",
+   "tv": "ESPN+",
+   "tv_url": "https://www.espn.com/watch",
    "visitor": "322 Incarnate Word",
    "home": "17 Texas Tech",
    "venue": "United Supermarkets Arena (Lubbock, TX)",
