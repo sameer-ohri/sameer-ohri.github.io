@@ -64,21 +64,11 @@
     <p class="crosslink"><a href="/mlb/">Projections</a></p>
 
     <div class="story">
-      <p>I&rsquo;ve followed baseball analytics since the late 1990s, a little before <i>Moneyball</i> came out, back when it was called &ldquo;sabermetrics,&rdquo; not &ldquo;analytics.&rdquo; I learned about Bill James through Rob Neyer&rsquo;s ESPN.com column and, from there, discovered Baseball Prospectus. I got super into fantasy baseball and predictive analytics.</p>
+      <p>When people cite playoff odds, they&rsquo;re almost always citing FanGraphs (probably because it&rsquo;s free). But there are other models &mdash; each with its own methodology and assumptions.</p>
 
-      <p>When people cite playoff odds, they&rsquo;re almost always citing FanGraphs (probably because it&rsquo;s free). But other sites project wins, too, each with its own methodology and assumptions. There&rsquo;s no one right answer and I&rsquo;m a big believer in the wisdom of crowds, so I&rsquo;d rather ask all of them. But the various sites don&rsquo;t all publish the same kinds of odds &mdash; some don&rsquo;t publish odds at all &mdash; so I wanted to make my own.</p>
+      <p>There&rsquo;s no one right answer and I&rsquo;m a big believer in the wisdom of crowds, so I like looking at all of them. But the various sites don&rsquo;t publish the same probabilities. Some publish projected wins only and no odds at all. So I wanted to make my own.</p>
 
-      <p>This started as an experiment to see what I could do with AI. I&rsquo;d always had ideas for something like this but didn&rsquo;t know exactly how to execute it. I could write a simulation in Excel, but updating it every day would be a bear. Now Claude&rsquo;s code does it every day during the season.</p>
-
-      <h2>The models</h2>
-      <ul class="sources">
-        <li><a href="https://www.baseballprospectus.com/standings/">Baseball Prospectus</a></li>
-        <li><a href="https://claydavenport.com/projections/PROJHOME.shtml">Clay Davenport</a></li>
-        <li><a href="https://www.fangraphs.com/standings/projected-standings">FanGraphs Projected Standings</a></li>
-        <li><a href="https://www.fangraphs.com/standings/playoff-odds">FanGraphs (THE BAT X, OOPSY)</a></li>
-        <li><a href="https://masseyratings.com/mlb/mlb/ratings">Massey</a></li>
-        <li><a href="https://www.teamrankings.com/mlb/">TeamRankings</a></li>
-      </ul>
+      <p>Every day, I take a handful of sites&rsquo; projected wins, use them to simulate the season, then average the results.</p>
 
       <h2>What the numbers mean</h2>
       <p>Each model&rsquo;s projections become a win percentage for every team. Then every remaining game on the real schedule is played out, with a small edge for the home team. Each model&rsquo;s season is simulated 100,000 times, 700,000 in all, every model counting equally.</p>
@@ -89,6 +79,16 @@
         <p><b>PEN%:</b> chance of winning the pennant.</p>
         <p><b>WS%:</b> chance of winning the World Series.</p>
       </div>
+
+      <h2>Models used</h2>
+      <ul class="sources">
+        <li><a href="https://www.baseballprospectus.com/standings/">Baseball Prospectus</a></li>
+        <li><a href="https://claydavenport.com/projections/PROJHOME.shtml">Clay Davenport</a></li>
+        <li><a href="https://www.fangraphs.com/standings/projected-standings">FanGraphs Projected Standings</a></li>
+        <li><a href="https://www.fangraphs.com/standings/playoff-odds">FanGraphs (THE BAT X, OOPSY)</a></li>
+        <li><a href="https://masseyratings.com/mlb/mlb/ratings">Massey</a></li>
+        <li><a href="https://www.teamrankings.com/mlb/">TeamRankings</a></li>
+      </ul>
     </div>
   </div>
 </body>
