@@ -4,287 +4,43 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
-  <title>2026 MLB Season Projections</title>
-  <meta name="description" content="2026 season projections for every MLB team." />
+  <title>Major League Baseball</title>
+  <meta name="description" content="Daily simulations of the season, using public models, to project wins and playoff odds." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 MLB Season Projections" />
-  <meta property="og:description" content="2026 season projections for every MLB team." />
+  <meta property="og:title" content="Major League Baseball" />
+  <meta property="og:description" content="Daily simulations of the season, using public models, to project wins and playoff odds." />
   <meta property="og:image" content="https://sameerohri.com/mlb/preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://sameerohri.com/mlb/" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
-      padding: 24px 16px;
-      background: #f7f8fa;
+      padding: 40px 20px 48px;
+      background: #ffffff;
       color: #111;
     }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .accent-bar {
-      height: 5px;
-      background: #002D72;
-      border-radius: 3px;
-      margin-bottom: 20px;
-    }
-
-    .homelink { font-size: 18px; margin: 0 0 8px; }
-    .homelink a { color: #002868; }
-    h1 {
-      font-size: 22px;
-      font-weight: 600;
-      margin: 0 0 4px;
-      letter-spacing: -0.3px;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: #666;
-      margin: 0 0 24px;
-    }
-
-    h2 {
-      font-size: 14px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #444;
-      margin: 0 0 10px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      border: 1px solid #e2e6ea;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .card-header {
-      padding: 14px 16px 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    thead th {
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #888;
-      border-bottom: 1px solid #e8eaed;
-    }
-
-    thead th:first-child {
-      text-align: left;
-    }
-
-    tbody td {
-      padding: 9px 6px;
-      text-align: center;
-      border-bottom: 1px solid #f0f2f5;
-    }
-
-    tbody td:first-child {
-      text-align: left;
-      font-weight: 500;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    td.ws, th.ws {
-      color: #002D72;
-      font-weight: 700;
-    }
-
-    /* League table: Division column is smaller */
-    .div-col {
-      font-size: 11px;
-      color: #888;
-      font-weight: 400 !important;
-    }
-
-    /* Division tables: percentage widths so Team col doesn't dominate */
-    #divisions table {
-      table-layout: fixed;
-    }
-    #divisions table th:first-child,
-    #divisions table td:first-child {
-      width: 26%;
-    }
-
-    /* Mobile: hide Division and Pennant% columns from league table */
-    @media (max-width: 599px) {
-      .hide-mobile { display: none; }
-    }
-
-    #error {
-      color: #c0392b;
-      font-size: 14px;
-      margin: 40px 0;
-      text-align: center;
-    }
+    main { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 26px; margin: 0 0 18px; }
+    p { font-size: 16px; line-height: 1.55; margin: 0 0 24px; }
+    a { color: #002868; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { font-size: 15px; margin: 0 0 10px; white-space: nowrap; }
+    .home { margin-top: 32px; font-size: 15px; }
   </style>
   <link rel="stylesheet" href="/topbar.css?v=1" />
 </head>
 <body>
   <nav class="topbar"><div class="topbar-inner"><a class="name" href="/">Sameer Ohri</a><span class="links"><a href="/ncaam/">NCAAM</a><a href="/mlb/">MLB</a><a href="/movies/">Movies</a></span></div></nav>
-  <div class="container">
-
-    <p class="homelink"><a href="/mlb/how-it-works/">How It Works</a></p>
-    <h1>2026 MLB Season Projections</h1>
-    <p class="subtitle" id="subtitle">Loading…</p>
-
-    <!-- League overview card -->
-    <div class="card">
-      <div class="card-header"><h2>MLB</h2></div>
-      <table id="league-table">
-        <thead>
-          <tr>
-            <th>Team</th>
-            <th class="hide-mobile">Division</th>
-            <th>W</th>
-            <th>POFF%</th>
-            <th>Div%</th>
-            <th>PEN%</th>
-            <th class="ws">WS%</th>
-          </tr>
-        </thead>
-        <tbody id="league-body"></tbody>
-      </table>
-    </div>
-
-    <!-- Division cards injected by JS -->
-    <div id="divisions"></div>
-
-    <div id="error" style="display:none"></div>
-
-  </div>
-
-  <script>
-    const DIVISIONS = [
-      "AL East", "AL Central", "AL West",
-      "NL East", "NL Central", "NL West"
-    ];
-
-    function fmtW(v)   { return v.toFixed(1); }
-    function fmtPct(v) { return v.toFixed(1) + "%"; }
-
-    function formatDate(iso) {
-      const [, m, d] = iso.split("-");
-      const months = ["Jan","Feb","Mar","Apr","May","Jun",
-                      "Jul","Aug","Sep","Oct","Nov","Dec"];
-      return `${months[+m - 1]} ${+d}`;
-    }
-
-    const DISPLAY_NAME = { "Diamondbacks": "D'Backs" };
-    function displayTeam(name) { return DISPLAY_NAME[name] || name; }
-
-    function leagueRow(t) {
-      return `<tr>
-        <td>${displayTeam(t.team)}</td>
-        <td class="div-col hide-mobile">${t.division}</td>
-        <td>${fmtW(t.avg_wins)}</td>
-        <td>${fmtPct(t.playoff_pct)}</td>
-        <td>${fmtPct(t.division_pct)}</td>
-        <td>${fmtPct(t.pennant_pct)}</td>
-        <td class="ws">${fmtPct(t.ws_pct)}</td>
-      </tr>`;
-    }
-
-    function divisionRow(t) {
-      const w = t.avg_wins;
-      const l = (162 - w).toFixed(1);
-      const pct = (w / 162).toFixed(3).replace(/^0/, "");
-      return `<tr>
-        <td>${displayTeam(t.team)}</td>
-        <td>${w.toFixed(1)}</td>
-        <td>${l}</td>
-        <td>${pct}</td>
-        <td>${fmtPct(t.playoff_pct)}</td>
-        <td>${fmtPct(t.division_pct)}</td>
-      </tr>`;
-    }
-
-    function buildDivisionCard(divName, teams) {
-      const rows = teams
-        .slice()
-        .sort((a, b) => b.avg_wins - a.avg_wins)
-        .map(divisionRow)
-        .join("");
-
-      return `<div class="card">
-        <div class="card-header"><h2>${divName}</h2></div>
-        <table>
-          <thead>
-            <tr>
-              <th>Team</th>
-              <th>W</th>
-              <th>L</th>
-              <th>Pct</th>
-              <th>POFF%</th>
-              <th>Div%</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>`;
-    }
-
-    const S3_URL    = "https://sameer-ohri.s3.us-east-2.amazonaws.com/mlb/latest/team_results_latest.json";
-    const LOCAL_URL = "data/team_results_latest.json";
-
-    fetch(S3_URL)
-      .then(r => {
-        if (!r.ok) throw new Error(`S3 HTTP ${r.status}`);
-        return r.json();
-      })
-      .catch(() => fetch(LOCAL_URL).then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      }))
-      .then(data => {
-        // Subtitle
-        document.getElementById("subtitle").textContent =
-          `Based on 100k sims · Through games of ${formatDate(data.date)}`;
-
-        // League table (already sorted by ws_pct from exporter)
-        document.getElementById("league-body").innerHTML =
-          data.teams.map(leagueRow).join("");
-
-        // Division cards
-        const byDiv = {};
-        for (const t of data.teams) {
-          if (!byDiv[t.division]) byDiv[t.division] = [];
-          byDiv[t.division].push(t);
-        }
-
-        document.getElementById("divisions").innerHTML =
-          DIVISIONS.map(d => buildDivisionCard(d, byDiv[d] || [])).join("");
-      })
-      .catch(err => {
-        document.getElementById("subtitle").textContent = "";
-        const el = document.getElementById("error");
-        el.style.display = "block";
-        el.textContent = `Failed to load data: ${err.message}`;
-      });
-  </script>
+  <main>
+    <h1>Major League Baseball</h1>
+    <p>Daily simulations of the season, using public models, to project wins and playoff odds.</p>
+    <ul>
+      <li><a href="/mlb/projections/">Season Projections</a>: wins, playoff and title odds</li>
+      <li style="font-size: 18px; margin-top: 24px;"><a href="/mlb/how-it-works/">How It Works</a></li>
+    </ul>
+  </main>
 </body>
 </html>
