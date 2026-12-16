@@ -1,21 +1,7 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-16 07:53",
+ "updated": "2026-12-16 13:09",
  "games": [
-  {
-   "time": "6:00 PM",
-   "tv": "ESPN+",
-   "tv_url": "https://www.espn.com/watch",
-   "visitor": "349 Alabama St.",
-   "home": "314 West Florida",
-   "venue": "UWF Field House (Pensacola, FL)",
-   "prediction": "West Florida, 76-69 (60%)",
-   "qual": 33.4,
-   "big": false,
-   "uconn": false,
-   "visitor_conf": "SWAC",
-   "home_conf": "ASun"
-  },
   {
    "time": "6:00 PM",
    "tv": "SEC Network",
@@ -225,6 +211,20 @@
    "uconn": false,
    "visitor_conf": "SB",
    "home_conf": "SB"
+  },
+  {
+   "time": "7:00 PM",
+   "tv": "ESPN+",
+   "tv_url": "https://www.espn.com/watch",
+   "visitor": "349 Alabama St.",
+   "home": "314 West Florida",
+   "venue": "UWF Field House (Pensacola, FL)",
+   "prediction": "West Florida, 76-69 (60%)",
+   "qual": 33.4,
+   "big": false,
+   "uconn": false,
+   "visitor_conf": "SWAC",
+   "home_conf": "ASun"
   },
   {
    "time": "7:00 PM",
