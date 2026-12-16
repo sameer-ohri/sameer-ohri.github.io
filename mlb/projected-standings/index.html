@@ -109,13 +109,6 @@
       border-bottom: none;
     }
 
-    /* League table: Division column is smaller */
-    .div-col {
-      font-size: 11px;
-      color: #888;
-      font-weight: 400 !important;
-    }
-
     /* Division tables: percentage widths so Team col doesn't dominate */
     #divisions table {
       table-layout: fixed;
@@ -123,11 +116,6 @@
     #divisions table th:first-child,
     #divisions table td:first-child {
       width: 26%;
-    }
-
-    /* Mobile: hide the Division column */
-    @media (max-width: 599px) {
-      .hide-mobile { display: none; }
     }
 
     #error {
@@ -147,23 +135,6 @@
     <h1>2026 MLB Projected Standings</h1>
     <p class="subtitle" id="subtitle">Loading…</p>
 
-    <!-- League overview card -->
-    <div class="card">
-      <div class="card-header"><h2>MLB</h2></div>
-      <table id="league-table">
-        <thead>
-          <tr>
-            <th>Team</th>
-            <th class="hide-mobile">Division</th>
-            <th>W</th>
-            <th>POFF%</th>
-            <th>Div%</th>
-          </tr>
-        </thead>
-        <tbody id="league-body"></tbody>
-      </table>
-    </div>
-
     <!-- Division cards injected by JS -->
     <div id="divisions"></div>
 
@@ -177,7 +148,6 @@
       "NL East", "NL Central", "NL West"
     ];
 
-    function fmtW(v)   { return v.toFixed(1); }
     function fmtPct(v) { return v.toFixed(1) + "%"; }
 
     function formatDate(iso) {
@@ -189,16 +159,6 @@
 
     const DISPLAY_NAME = { "Diamondbacks": "D'Backs" };
     function displayTeam(name) { return DISPLAY_NAME[name] || name; }
-
-    function leagueRow(t) {
-      return `<tr>
-        <td>${displayTeam(t.team)}</td>
-        <td class="div-col hide-mobile">${t.division}</td>
-        <td>${fmtW(t.avg_wins)}</td>
-        <td>${fmtPct(t.playoff_pct)}</td>
-        <td>${fmtPct(t.division_pct)}</td>
-      </tr>`;
-    }
 
     function divisionRow(t) {
       const w = t.avg_wins;
@@ -255,12 +215,6 @@
         // Subtitle
         document.getElementById("subtitle").textContent =
           `Based on 100k sims · Through games of ${formatDate(data.date)}`;
-
-        // League table: most projected wins first
-        document.getElementById("league-body").innerHTML =
-          data.teams.slice()
-            .sort((a, b) => b.avg_wins - a.avg_wins || b.playoff_pct - a.playoff_pct)
-            .map(leagueRow).join("");
 
         // Division cards
         const byDiv = {};
