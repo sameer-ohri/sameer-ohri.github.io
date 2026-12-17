@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-17 07:55",
+ "updated": "2026-12-17 15:01",
  "games": [
   {
    "time": "6:00 PM",
@@ -38,7 +38,7 @@
    "home": "28 Texas A&M",
    "venue": "Reed Arena (College Station, TX)",
    "prediction": "Texas A&M, 100-59 (99%)",
-   "qual": 21.4,
+   "qual": 21.5,
    "big": false,
    "uconn": false,
    "visitor_conf": "PL",
