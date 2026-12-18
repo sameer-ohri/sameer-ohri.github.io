@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 07:54",
+ "updated": "2026-12-18 12:34",
  "source_date": "2026-12-18",
  "teams": [
   {
@@ -1079,18 +1079,18 @@
   },
   {
    "rk": 135,
-   "team": "Arkansas St.",
-   "conf": "Sun Belt",
-   "w": 9,
-   "l": 3,
-   "pr": 1.16
-  },
-  {
-   "rk": 136,
    "team": "Marshall",
    "conf": "Sun Belt",
    "w": 6,
    "l": 5,
+   "pr": 1.16
+  },
+  {
+   "rk": 136,
+   "team": "Arkansas St.",
+   "conf": "Sun Belt",
+   "w": 9,
+   "l": 3,
    "pr": 1.16
   },
   {
@@ -1159,18 +1159,18 @@
   },
   {
    "rk": 145,
-   "team": "Belmont",
-   "conf": "Missouri Valley",
-   "w": 6,
-   "l": 4,
-   "pr": 0.53
-  },
-  {
-   "rk": 146,
    "team": "Southern Illinois",
    "conf": "Missouri Valley",
    "w": 5,
    "l": 5,
+   "pr": 0.53
+  },
+  {
+   "rk": 146,
+   "team": "Belmont",
+   "conf": "Missouri Valley",
+   "w": 6,
+   "l": 4,
    "pr": 0.53
   },
   {
@@ -1199,14 +1199,6 @@
   },
   {
    "rk": 150,
-   "team": "Drake",
-   "conf": "Missouri Valley",
-   "w": 6,
-   "l": 5,
-   "pr": 0.41
-  },
-  {
-   "rk": 151,
    "team": "Portland St.",
    "conf": "Big Sky",
    "w": 5,
@@ -1214,11 +1206,19 @@
    "pr": 0.41
   },
   {
-   "rk": 152,
+   "rk": 151,
    "team": "Pepperdine",
    "conf": "West Coast",
    "w": 6,
    "l": 4,
+   "pr": 0.41
+  },
+  {
+   "rk": 152,
+   "team": "Drake",
+   "conf": "Missouri Valley",
+   "w": 6,
+   "l": 5,
    "pr": 0.41
   },
   {
@@ -1487,19 +1487,19 @@
   },
   {
    "rk": 186,
+   "team": "Chattanooga",
+   "conf": "Southern",
+   "w": 5,
+   "l": 4,
+   "pr": -2.27
+  },
+  {
+   "rk": 187,
    "team": "East Tennessee St.",
    "short": "E. Tenn. St.",
    "conf": "Southern",
    "w": 6,
    "l": 5,
-   "pr": -2.27
-  },
-  {
-   "rk": 187,
-   "team": "Chattanooga",
-   "conf": "Southern",
-   "w": 5,
-   "l": 4,
    "pr": -2.27
   },
   {
@@ -1771,18 +1771,18 @@
   },
   {
    "rk": 221,
-   "team": "Merrimack",
-   "conf": "Metro Atlantic",
-   "w": 4,
-   "l": 8,
-   "pr": -4.65
-  },
-  {
-   "rk": 222,
    "team": "Montana",
    "conf": "Big Sky",
    "w": 3,
    "l": 6,
+   "pr": -4.65
+  },
+  {
+   "rk": 222,
+   "team": "Merrimack",
+   "conf": "Metro Atlantic",
+   "w": 4,
+   "l": 8,
    "pr": -4.65
   },
   {
@@ -1819,18 +1819,18 @@
   },
   {
    "rk": 227,
-   "team": "Denver",
-   "conf": "West Coast",
-   "w": 3,
-   "l": 9,
-   "pr": -5.04
-  },
-  {
-   "rk": 228,
    "team": "Green Bay",
    "conf": "Horizon League",
    "w": 4,
    "l": 7,
+   "pr": -5.04
+  },
+  {
+   "rk": 228,
+   "team": "Denver",
+   "conf": "West Coast",
+   "w": 3,
+   "l": 9,
    "pr": -5.04
   },
   {
