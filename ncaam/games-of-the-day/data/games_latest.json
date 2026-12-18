@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 07:56",
+ "updated": "2026-12-18 16:50",
  "games": [
   {
    "time": "12:00 PM",
@@ -9,8 +9,8 @@
    "visitor": "108 Charlotte",
    "home": "121 Illinois Chicago",
    "venue": "Credit Union 1 Arena (Chicago, IL)",
-   "prediction": "Illinois Chicago, 71-70 (53%)",
-   "qual": 54.5,
+   "prediction": "Illinois Chicago, 71-70 (45%)",
+   "qual": 54.7,
    "big": false,
    "uconn": false,
    "visitor_conf": "Amer",
