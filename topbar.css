@@ -22,4 +22,19 @@ body { padding-top: 0 !important; }
 .topbar a { color: #fff; text-decoration: none; }
 .topbar a:hover { text-decoration: underline; }
 .topbar .name { font-weight: 700; }
-.topbar .links a { margin-left: 18px; }
+.topbar .links > a, .topbar .item { margin-left: 18px; }
+
+/* Section menus, filled in by topbar.js. Hover only: hidden on phones. */
+.topbar .menu { display: none; }
+@media (hover: hover) {
+  .topbar { position: relative; z-index: 20; }
+  .topbar .item { position: relative; display: inline-block; padding: 13px 0; margin-top: -13px; margin-bottom: -13px; }
+  .topbar .item:hover .menu, .topbar .item:has(:focus-visible) .menu { display: block; }
+  .topbar .menu {
+    position: absolute; top: 100%; right: -12px; padding: 6px 0;
+    background: #fff; border: 1px solid #cfd5de; border-top: 0; border-radius: 0 0 8px 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  }
+  .topbar .menu a { display: block; padding: 10px 16px; color: #002868; }
+  .topbar .menu a:hover, .topbar .menu a:focus-visible { background: #eef2f8; text-decoration: none; }
+}

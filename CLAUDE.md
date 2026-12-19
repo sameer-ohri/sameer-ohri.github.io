@@ -27,9 +27,10 @@ Quick reminders:
   rerun `export_director_site.py --check` after any `score.js` change.
   `movies/directors/peak-vs-career/` also loads `../../actors/scatter.js` + `scatter.css`
   (bump its `?v=` too); it supplies a hidden `#who`, since directors have no gender buttons.
-- Every linked page has the navy top bar: `<link rel="stylesheet" href="/topbar.css?v=1" />` in
+- Every linked page has the navy top bar: `<link rel="stylesheet" href="/topbar.css?v=2" />` in
   the head and the `<nav class="topbar">` line right after `<body>` (copy it from any page). New
-  pages get both; bump `?v=` everywhere when `topbar.css` changes. No "Home" links in page link
+  pages get both; bump `?v=` everywhere when `topbar.css` or `topbar.js` changes. The hover menus'
+  page lists live in `topbar.js`: add new pages there. No "Home" links in page link
   lines (the bar's "SO" goes home). Section home pages: `/ncaam/`, `/mlb/`, `/movies/`.
   The MLB tables are `/mlb/projected-standings/` and `/mlb/playoff-odds/`; their data stays in `mlb/data/` (written by the MLB repo).
 - How It Works pages: `/ncaam/how-it-works/`, `/mlb/how-it-works/`, `/movies/how-it-works/` (covers
