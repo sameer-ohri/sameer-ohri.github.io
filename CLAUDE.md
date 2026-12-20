@@ -30,8 +30,8 @@ Quick reminders:
 - Every linked page has the navy top bar: `<link rel="stylesheet" href="/topbar.css?v=2" />` in
   the head and the `<nav class="topbar">` line right after `<body>` (copy it from any page). New
   pages get both; bump `?v=` everywhere when `topbar.css` or `topbar.js` changes. The hover menus'
-  page lists live in `topbar.js`: add new pages there. No "Home" links in page link
-  lines (the bar's "SO" goes home). Section home pages: `/ncaam/`, `/mlb/`, `/movies/`.
+  page lists live in `topbar.js`: add new pages there. No "Home" or section
+  home page links (NCAAM, MLB, Movies) in page link lines; the bar has them. Section home pages: `/ncaam/`, `/mlb/`, `/movies/`.
   The MLB tables are `/mlb/projected-standings/` and `/mlb/playoff-odds/`; their data stays in `mlb/data/` (written by the MLB repo).
 - How It Works pages: `/ncaam/how-it-works/`, `/mlb/how-it-works/`, `/movies/how-it-works/` (covers
   actors and directors; its points tables are typed in, so update them if the points change).
