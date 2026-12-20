@@ -614,6 +614,17 @@
         const rangeLine = i => (best[i] != null ? [`Models' range: ${best[i]}–${worst[i]}`] : []);
         // The two edges of the shading: no line and no points of their own.
         const edge = { borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0, tension: 0.25 };
+        // Only the ranks rankMarks() picks get a label or a gridline; it reruns whenever the
+        // chart is laid out, so it follows the chart's height.
+        const rankAxis = {
+          reverse: true,
+          afterDataLimits: s => fitRankAxis(s, axisLo, axisHi, allRanks),
+          ticks: {
+            stepSize: 1,
+            autoSkip: false,
+            callback(v) { return rankMarks(this).labels.has(v) ? v : ""; },
+          },
+        };
         teamChart = new Chart(cv, {
           type: "line",
           data: {
@@ -647,20 +658,23 @@
               },
             },
             scales: {
-              y: {
-                reverse: true,
-                afterDataLimits: s => fitRankAxis(s, axisLo, axisHi, allRanks),
-                // Only the ranks rankMarks() picks get a label or a gridline; it reruns
-                // whenever the chart is laid out, so it follows the chart's height.
-                ticks: {
-                  stepSize: 1,
-                  autoSkip: false,
-                  callback(v) { return rankMarks(this).labels.has(v) ? v : ""; },
+              y: { ...rankAxis, grid: {
+                color: ctx => (rankMarks(ctx.scale).isGrid(ctx.tick.value) ? "#e3e6eb" : "transparent"),
+                tickLength: 0,
+              } },
+              // The same labels again on the right, next to today's rank (Sameer, 2026-12-19).
+              // It copies the left axis's scale: fitted on its own, it can round differently,
+              // because Chart.js lays the two axes out at slightly different heights.
+              yRight: {
+                ...rankAxis,
+                position: "right",
+                afterDataLimits: s => {
+                  const left = s.chart.scales.y;
+                  s.min = left.min;
+                  s.max = left.max;
+                  s.rankStep = left.rankStep;
                 },
-                grid: {
-                  color: ctx => (rankMarks(ctx.scale).isGrid(ctx.tick.value) ? "#e3e6eb" : "transparent"),
-                  tickLength: 0,
-                },
+                grid: { drawOnChartArea: false, drawTicks: false, tickLength: 0 },
               },
               x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }, grid: { display: false } },
             },
