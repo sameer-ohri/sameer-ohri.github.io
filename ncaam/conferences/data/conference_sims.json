@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 07:55",
+ "updated": "2026-12-23 12:02",
  "confs": {
   "Atlantic 10": {
    "date": "2026-12-23",
@@ -9,16 +9,16 @@
      "team": "VCU",
      "w": 13,
      "l": 5,
-     "out": 20.6,
-     "share": 31.4,
-     "tourney": 23.8
+     "out": 20.4,
+     "share": 31.2,
+     "tourney": 23.6
     },
     {
      "team": "Saint Louis",
      "w": 12,
      "l": 6,
      "out": 18.8,
-     "share": 29.1,
+     "share": 29.0,
      "tourney": 20.4
     },
     {
@@ -26,24 +26,24 @@
      "short": "George Wash.",
      "w": 12,
      "l": 6,
-     "out": 17.9,
-     "share": 27.9,
-     "tourney": 18.7
+     "out": 17.8,
+     "share": 27.8,
+     "tourney": 18.6
     },
     {
      "team": "Davidson",
      "w": 11,
      "l": 7,
      "out": 7.0,
-     "share": 12.7,
-     "tourney": 9.3
+     "share": 12.6,
+     "tourney": 9.2
     },
     {
      "team": "George Mason",
      "w": 10,
      "l": 8,
      "out": 4.2,
-     "share": 8.0,
+     "share": 8.1,
      "tourney": 7.8
     },
     {
@@ -51,8 +51,8 @@
      "w": 9,
      "l": 9,
      "out": 1.8,
-     "share": 3.6,
-     "tourney": 3.7
+     "share": 3.7,
+     "tourney": 3.8
     },
     {
      "team": "Dayton",
@@ -66,8 +66,8 @@
      "team": "Rhode Island",
      "w": 8,
      "l": 10,
-     "out": 1.1,
-     "share": 2.4,
+     "out": 1.2,
+     "share": 2.6,
      "tourney": 2.3
     },
     {
@@ -75,22 +75,22 @@
      "w": 8,
      "l": 10,
      "out": 1.2,
-     "share": 2.6,
-     "tourney": 2.3
+     "share": 2.7,
+     "tourney": 2.4
     },
     {
      "team": "Loyola Chicago",
      "w": 8,
      "l": 10,
-     "out": 1.1,
-     "share": 2.4,
-     "tourney": 2.7
+     "out": 1.2,
+     "share": 2.5,
+     "tourney": 2.8
     },
     {
      "team": "St. Bonaventure",
      "w": 8,
      "l": 10,
-     "out": 0.7,
+     "out": 0.8,
      "share": 1.7,
      "tourney": 2.0
     },
@@ -115,7 +115,7 @@
      "w": 4,
      "l": 14,
      "out": 0.0,
-     "share": 0.0,
+     "share": 0.1,
      "tourney": 0.1
     }
    ]
@@ -129,7 +129,7 @@
      "l": 3,
      "out": 35.9,
      "share": 50.4,
-     "tourney": 35.3
+     "tourney": 35.2
     },
     {
      "team": "Miami FL",
@@ -152,15 +152,15 @@
      "w": 11,
      "l": 7,
      "out": 4.1,
-     "share": 8.3,
-     "tourney": 6.7
+     "share": 8.4,
+     "tourney": 6.8
     },
     {
      "team": "N.C. State",
      "w": 10,
      "l": 8,
      "out": 1.2,
-     "share": 2.9,
+     "share": 2.8,
      "tourney": 2.7
     },
     {
@@ -169,14 +169,14 @@
      "l": 8,
      "out": 1.5,
      "share": 3.4,
-     "tourney": 3.0
+     "tourney": 3.1
     },
     {
      "team": "Virginia Tech",
      "w": 10,
      "l": 8,
      "out": 1.2,
-     "share": 2.8,
+     "share": 2.9,
      "tourney": 2.4
     },
     {
@@ -185,21 +185,21 @@
      "l": 9,
      "out": 0.8,
      "share": 2.0,
-     "tourney": 2.1
+     "tourney": 2.0
     },
     {
      "team": "Notre Dame",
      "w": 9,
      "l": 9,
      "out": 0.6,
-     "share": 1.4,
+     "share": 1.5,
      "tourney": 1.4
     },
     {
      "team": "Pittsburgh",
      "w": 9,
      "l": 9,
-     "out": 0.7,
+     "out": 0.6,
      "share": 1.6,
      "tourney": 2.2
     },
@@ -208,14 +208,14 @@
      "w": 8,
      "l": 10,
      "out": 0.4,
-     "share": 1.1,
+     "share": 1.2,
      "tourney": 1.2
     },
     {
      "team": "North Carolina",
      "w": 8,
      "l": 10,
-     "out": 0.5,
+     "out": 0.4,
      "share": 1.1,
      "tourney": 1.5
     },
@@ -276,49 +276,49 @@
      "team": "Vermont",
      "w": 11,
      "l": 5,
-     "out": 29.9,
-     "share": 41.6,
-     "tourney": 32.3
+     "out": 30.3,
+     "share": 42.2,
+     "tourney": 32.8
     },
     {
      "team": "UMass Lowell",
-     "w": 11,
-     "l": 5,
-     "out": 23.8,
-     "share": 34.4,
-     "tourney": 27.2
+     "w": 10,
+     "l": 6,
+     "out": 22.8,
+     "share": 33.3,
+     "tourney": 26.2
     },
     {
      "team": "Bryant",
      "w": 9,
      "l": 7,
-     "out": 9.7,
-     "share": 16.0,
-     "tourney": 13.1
+     "out": 9.9,
+     "share": 16.3,
+     "tourney": 13.2
     },
     {
      "team": "New Hampshire",
      "w": 8,
      "l": 8,
-     "out": 4.8,
+     "out": 4.9,
      "share": 8.7,
-     "tourney": 7.3
+     "tourney": 7.4
     },
     {
      "team": "UMBC",
      "w": 8,
      "l": 8,
      "out": 4.5,
-     "share": 8.2,
-     "tourney": 6.8
+     "share": 8.3,
+     "tourney": 6.9
     },
     {
      "team": "Binghamton",
      "w": 7,
      "l": 9,
-     "out": 3.2,
-     "share": 6.1,
-     "tourney": 5.2
+     "out": 3.3,
+     "share": 6.2,
+     "tourney": 5.4
     },
     {
      "team": "Maine",
@@ -329,20 +329,20 @@
      "tourney": 3.3
     },
     {
+     "team": "NJIT",
+     "w": 6,
+     "l": 10,
+     "out": 1.2,
+     "share": 2.6,
+     "tourney": 2.4
+    },
+    {
      "team": "Albany",
      "w": 6,
      "l": 10,
      "out": 1.2,
      "share": 2.5,
      "tourney": 2.3
-    },
-    {
-     "team": "NJIT",
-     "w": 6,
-     "l": 10,
-     "out": 1.2,
-     "share": 2.5,
-     "tourney": 2.4
     }
    ]
   },
@@ -353,26 +353,26 @@
      "team": "Queens",
      "w": 9,
      "l": 5,
-     "out": 29.4,
-     "share": 41.7,
-     "tourney": 29.1
+     "out": 29.1,
+     "share": 41.4,
+     "tourney": 29.0
     },
     {
      "team": "Florida Gulf Coast",
      "short": "Fla. Gulf Coast",
      "w": 8,
      "l": 6,
-     "out": 16.0,
-     "share": 25.3,
-     "tourney": 19.0
+     "out": 16.3,
+     "share": 25.6,
+     "tourney": 19.2
     },
     {
      "team": "Bellarmine",
      "w": 7,
      "l": 7,
      "out": 9.0,
-     "share": 15.4,
-     "tourney": 12.6
+     "share": 15.5,
+     "tourney": 12.7
     },
     {
      "team": "North Florida",
@@ -388,22 +388,22 @@
      "l": 7,
      "out": 7.2,
      "share": 12.8,
-     "tourney": 11.0
+     "tourney": 10.9
     },
     {
      "team": "Lipscomb",
      "w": 6,
      "l": 8,
-     "out": 4.7,
-     "share": 8.8,
-     "tourney": 8.1
+     "out": 4.8,
+     "share": 8.9,
+     "tourney": 8.2
     },
     {
      "team": "Stetson",
      "w": 6,
      "l": 8,
      "out": 2.8,
-     "share": 5.5,
+     "share": 5.4,
      "tourney": 5.7
     },
     {
@@ -411,7 +411,7 @@
      "w": 4,
      "l": 10,
      "out": 0.7,
-     "share": 1.6,
+     "share": 1.5,
      "tourney": 2.3
     }
    ]
@@ -421,51 +421,51 @@
    "teams": [
     {
      "team": "Memphis",
-     "w": 14,
-     "l": 4,
-     "out": 28.2,
-     "share": 40.6,
+     "w": 13,
+     "l": 5,
+     "out": 28.1,
+     "share": 40.4,
      "tourney": 29.3
     },
     {
      "team": "Wichita St.",
      "w": 13,
      "l": 5,
-     "out": 20.6,
-     "share": 31.1,
+     "out": 20.8,
+     "share": 31.3,
      "tourney": 26.6
     },
     {
      "team": "Tulsa",
      "w": 12,
      "l": 6,
-     "out": 13.4,
-     "share": 22.2,
-     "tourney": 16.7
+     "out": 13.3,
+     "share": 22.0,
+     "tourney": 16.6
     },
     {
      "team": "South Florida",
      "w": 11,
      "l": 7,
-     "out": 7.5,
-     "share": 13.1,
-     "tourney": 11.8
+     "out": 7.4,
+     "share": 13.0,
+     "tourney": 11.7
     },
     {
      "team": "Charlotte",
      "w": 10,
      "l": 8,
      "out": 4.2,
-     "share": 8.1,
-     "tourney": 7.3
+     "share": 8.2,
+     "tourney": 7.4
     },
     {
      "team": "Temple",
      "w": 9,
      "l": 9,
-     "out": 1.9,
-     "share": 4.0,
-     "tourney": 2.6
+     "out": 2.0,
+     "share": 4.2,
+     "tourney": 2.7
     },
     {
      "team": "North Texas",
@@ -473,7 +473,7 @@
      "l": 9,
      "out": 1.4,
      "share": 3.1,
-     "tourney": 2.9
+     "tourney": 2.8
     },
     {
      "team": "Rice",
@@ -497,13 +497,13 @@
      "l": 11,
      "out": 0.2,
      "share": 0.5,
-     "tourney": 0.5
+     "tourney": 0.6
     },
     {
      "team": "Tulane",
      "w": 7,
      "l": 11,
-     "out": 0.1,
+     "out": 0.2,
      "share": 0.4,
      "tourney": 0.4
     },
@@ -532,39 +532,39 @@
      "team": "Illinois",
      "w": 18,
      "l": 2,
-     "out": 66.1,
-     "share": 79.4,
-     "tourney": 52.6
+     "out": 65.8,
+     "share": 79.2,
+     "tourney": 52.5
     },
     {
      "team": "Indiana",
      "w": 15,
      "l": 5,
-     "out": 7.2,
-     "share": 13.9,
-     "tourney": 9.7
+     "out": 7.3,
+     "share": 14.1,
+     "tourney": 9.8
     },
     {
      "team": "UCLA",
      "w": 14,
      "l": 6,
-     "out": 5.1,
-     "share": 10.4,
-     "tourney": 10.6
+     "out": 5.0,
+     "share": 10.1,
+     "tourney": 10.4
     },
     {
      "team": "Michigan St.",
      "w": 13,
      "l": 7,
-     "out": 2.3,
-     "share": 5.0,
-     "tourney": 7.0
+     "out": 2.4,
+     "share": 5.2,
+     "tourney": 7.2
     },
     {
      "team": "Nebraska",
      "w": 13,
      "l": 7,
-     "out": 1.5,
+     "out": 1.6,
      "share": 3.9,
      "tourney": 7.8
     },
@@ -578,8 +578,8 @@
     },
     {
      "team": "Iowa",
-     "w": 11,
-     "l": 9,
+     "w": 10,
+     "l": 10,
      "out": 0.1,
      "share": 0.5,
      "tourney": 1.6
@@ -590,14 +590,14 @@
      "l": 10,
      "out": 0.1,
      "share": 0.3,
-     "tourney": 1.1
+     "tourney": 1.2
     },
     {
      "team": "Michigan",
      "w": 10,
      "l": 10,
      "out": 0.1,
-     "share": 0.4,
+     "share": 0.5,
      "tourney": 1.8
     },
     {
@@ -605,7 +605,7 @@
      "w": 10,
      "l": 10,
      "out": 0.1,
-     "share": 0.3,
+     "share": 0.4,
      "tourney": 1.2
     },
     {
@@ -681,47 +681,47 @@
      "team": "Houston",
      "w": 14,
      "l": 4,
-     "out": 28.2,
-     "share": 41.3,
-     "tourney": 27.9
+     "out": 27.4,
+     "share": 40.4,
+     "tourney": 27.3
     },
     {
      "team": "Kansas",
      "w": 13,
      "l": 5,
-     "out": 14.5,
-     "share": 24.5,
-     "tourney": 17.6
+     "out": 14.8,
+     "share": 24.9,
+     "tourney": 17.8
     },
     {
      "team": "Arizona",
      "w": 13,
      "l": 5,
-     "out": 13.2,
-     "share": 22.4,
-     "tourney": 18.2
-    },
-    {
-     "team": "Texas Tech",
-     "w": 11,
-     "l": 7,
-     "out": 4.3,
-     "share": 8.6,
-     "tourney": 6.7
+     "out": 13.4,
+     "share": 22.7,
+     "tourney": 18.3
     },
     {
      "team": "West Virginia",
      "w": 11,
      "l": 7,
-     "out": 3.9,
-     "share": 7.9,
-     "tourney": 6.3
+     "out": 4.0,
+     "share": 8.0,
+     "tourney": 6.4
+    },
+    {
+     "team": "Texas Tech",
+     "w": 11,
+     "l": 7,
+     "out": 4.2,
+     "share": 8.5,
+     "tourney": 6.6
     },
     {
      "team": "BYU",
      "w": 11,
      "l": 7,
-     "out": 3.2,
+     "out": 3.3,
      "share": 6.7,
      "tourney": 5.3
     },
@@ -729,23 +729,23 @@
      "team": "Iowa St.",
      "w": 11,
      "l": 7,
-     "out": 3.5,
-     "share": 7.1,
-     "tourney": 6.7
+     "out": 3.6,
+     "share": 7.2,
+     "tourney": 6.8
     },
     {
      "team": "Oklahoma St.",
      "w": 10,
      "l": 8,
-     "out": 1.5,
-     "share": 3.5,
-     "tourney": 3.2
+     "out": 1.6,
+     "share": 3.6,
+     "tourney": 3.3
     },
     {
      "team": "Baylor",
      "w": 9,
      "l": 9,
-     "out": 1.2,
+     "out": 1.3,
      "share": 2.9,
      "tourney": 2.5
     },
@@ -754,16 +754,16 @@
      "w": 9,
      "l": 9,
      "out": 1.1,
-     "share": 2.5,
-     "tourney": 2.3
+     "share": 2.6,
+     "tourney": 2.4
     },
     {
      "team": "Cincinnati",
      "w": 9,
      "l": 9,
      "out": 1.0,
-     "share": 2.4,
-     "tourney": 2.3
+     "share": 2.5,
+     "tourney": 2.4
     },
     {
      "team": "Arizona St.",
@@ -814,8 +814,8 @@
      "team": "St. John's",
      "w": 14,
      "l": 6,
-     "out": 29.6,
-     "share": 40.2,
+     "out": 29.7,
+     "share": 40.3,
      "tourney": 27.5
     },
     {
@@ -823,63 +823,63 @@
      "w": 14,
      "l": 6,
      "out": 26.9,
-     "share": 36.9,
+     "share": 36.8,
      "tourney": 26.5
     },
     {
      "team": "Marquette",
      "w": 13,
      "l": 7,
-     "out": 16.9,
-     "share": 25.1,
-     "tourney": 18.9
+     "out": 16.7,
+     "share": 24.8,
+     "tourney": 18.8
     },
     {
      "team": "Creighton",
      "w": 11,
      "l": 9,
      "out": 3.3,
-     "share": 6.1,
-     "tourney": 8.0
+     "share": 6.2,
+     "tourney": 8.1
     },
     {
      "team": "Seton Hall",
      "w": 10,
      "l": 10,
-     "out": 1.9,
+     "out": 1.8,
      "share": 3.5,
      "tourney": 4.0
     },
     {
      "team": "Xavier",
-     "w": 10,
-     "l": 10,
+     "w": 9,
+     "l": 11,
      "out": 1.4,
      "share": 2.8,
-     "tourney": 4.0
+     "tourney": 4.1
     },
     {
      "team": "Villanova",
      "w": 9,
      "l": 11,
      "out": 1.1,
-     "share": 2.2,
-     "tourney": 3.7
+     "share": 2.3,
+     "tourney": 3.8
     },
     {
      "team": "Providence",
      "w": 9,
      "l": 11,
-     "out": 0.7,
-     "share": 1.5,
-     "tourney": 2.9
+     "out": 0.8,
+     "share": 1.6,
+     "tourney": 3.0
     },
     {
      "team": "DePaul",
      "w": 8,
      "l": 12,
      "out": 0.6,
-     "share": 1.3,
+     "share": 1.4,
      "tourney": 2.6
     },
     {
@@ -888,7 +888,7 @@
      "l": 14,
      "out": 0.1,
      "share": 0.3,
-     "tourney": 1.0
+     "tourney": 0.9
     },
     {
      "team": "Georgetown",
@@ -896,7 +896,7 @@
      "l": 14,
      "out": 0.1,
      "share": 0.2,
-     "tourney": 0.8
+     "tourney": 0.9
     }
    ]
   },
@@ -907,25 +907,25 @@
      "team": "Montana St.",
      "w": 15,
      "l": 5,
-     "out": 36.4,
-     "share": 48.3,
-     "tourney": 37.4
+     "out": 35.9,
+     "share": 47.9,
+     "tourney": 36.9
     },
     {
      "team": "Portland St.",
      "w": 14,
      "l": 6,
-     "out": 27.5,
-     "share": 38.2,
-     "tourney": 22.4
+     "out": 27.3,
+     "share": 38.0,
+     "tourney": 22.1
     },
     {
      "team": "Montana",
      "w": 11,
      "l": 9,
-     "out": 5.1,
-     "share": 8.8,
-     "tourney": 6.8
+     "out": 5.3,
+     "share": 9.0,
+     "tourney": 6.9
     },
     {
      "team": "Utah Tech",
@@ -933,40 +933,40 @@
      "l": 10,
      "out": 3.7,
      "share": 6.7,
-     "tourney": 6.0
+     "tourney": 5.9
     },
     {
      "team": "Northern Colorado",
      "w": 10,
      "l": 10,
-     "out": 3.0,
-     "share": 5.5,
-     "tourney": 4.7
+     "out": 3.1,
+     "share": 5.6,
+     "tourney": 4.8
     },
     {
      "team": "Northern Arizona",
      "w": 10,
      "l": 10,
-     "out": 2.3,
-     "share": 4.5,
-     "tourney": 5.6
+     "out": 2.4,
+     "share": 4.8,
+     "tourney": 5.9
     },
     {
      "team": "Idaho",
      "w": 10,
      "l": 10,
-     "out": 2.0,
-     "share": 4.2,
-     "tourney": 7.2
+     "out": 2.1,
+     "share": 4.3,
+     "tourney": 7.3
     },
     {
      "team": "Eastern Washington",
      "short": "E. Washington",
-     "w": 9,
-     "l": 11,
-     "out": 1.5,
-     "share": 3.2,
-     "tourney": 5.9
+     "w": 10,
+     "l": 10,
+     "out": 1.6,
+     "share": 3.3,
+     "tourney": 6.1
     },
     {
      "team": "Weber St.",
@@ -990,7 +990,7 @@
      "l": 14,
      "out": 0.1,
      "share": 0.3,
-     "tourney": 1.5
+     "tourney": 1.4
     }
    ]
   },
@@ -1001,9 +1001,9 @@
      "team": "High Point",
      "w": 15,
      "l": 1,
-     "out": 88.9,
-     "share": 94.5,
-     "tourney": 77.3
+     "out": 88.7,
+     "share": 94.4,
+     "tourney": 77.0
     },
     {
      "team": "Presbyterian",
@@ -1025,8 +1025,8 @@
      "team": "Longwood",
      "w": 9,
      "l": 7,
-     "out": 1.1,
-     "share": 2.5,
+     "out": 1.2,
+     "share": 2.6,
      "tourney": 4.6
     },
     {
@@ -1052,7 +1052,7 @@
      "l": 10,
      "out": 0.2,
      "share": 0.4,
-     "tourney": 1.3
+     "tourney": 1.4
     },
     {
      "team": "USC Upstate",
@@ -1060,7 +1060,7 @@
      "l": 11,
      "out": 0.0,
      "share": 0.1,
-     "tourney": 0.4
+     "tourney": 0.5
     },
     {
      "team": "Gardner Webb",
@@ -1080,16 +1080,16 @@
      "w": 16,
      "l": 6,
      "out": 35.0,
-     "share": 46.4,
-     "tourney": 38.9
+     "share": 46.3,
+     "tourney": 38.7
     },
     {
      "team": "UC Irvine",
      "w": 16,
      "l": 6,
-     "out": 34.3,
-     "share": 45.1,
-     "tourney": 29.7
+     "out": 34.1,
+     "share": 44.8,
+     "tourney": 29.6
     },
     {
      "team": "Cal St. Fullerton",
@@ -1103,8 +1103,8 @@
      "team": "CSUN",
      "w": 12,
      "l": 10,
-     "out": 3.4,
-     "share": 6.0,
+     "out": 3.5,
+     "share": 6.1,
      "tourney": 4.9
     },
     {
@@ -1112,8 +1112,8 @@
      "w": 11,
      "l": 11,
      "out": 2.4,
-     "share": 4.4,
-     "tourney": 5.4
+     "share": 4.5,
+     "tourney": 5.5
     },
     {
      "team": "Cal St. Bakersfield",
@@ -1121,8 +1121,8 @@
      "w": 10,
      "l": 12,
      "out": 1.0,
-     "share": 1.9,
-     "tourney": 2.7
+     "share": 2.0,
+     "tourney": 2.8
     },
     {
      "team": "Long Beach St.",
@@ -1130,22 +1130,22 @@
      "l": 12,
      "out": 1.0,
      "share": 2.0,
-     "tourney": 1.7
+     "tourney": 1.8
     },
     {
      "team": "Cal Poly",
      "w": 9,
      "l": 13,
      "out": 0.4,
-     "share": 0.8,
-     "tourney": 1.7
+     "share": 0.9,
+     "tourney": 1.8
     },
     {
      "team": "Cal Baptist",
      "w": 9,
      "l": 13,
      "out": 0.4,
-     "share": 0.8,
+     "share": 0.9,
      "tourney": 0.8
     },
     {
@@ -1154,7 +1154,15 @@
      "l": 13,
      "out": 0.3,
      "share": 0.6,
-     "tourney": 1.5
+     "tourney": 1.6
+    },
+    {
+     "team": "Sacramento St.",
+     "w": 8,
+     "l": 14,
+     "out": 0.2,
+     "share": 0.4,
+     "tourney": 0.9
     },
     {
      "team": "UC Riverside",
@@ -1163,14 +1171,6 @@
      "out": 0.2,
      "share": 0.4,
      "tourney": 1.0
-    },
-    {
-     "team": "Sacramento St.",
-     "w": 8,
-     "l": 14,
-     "out": 0.1,
-     "share": 0.4,
-     "tourney": 0.8
     }
    ]
   },
@@ -1181,33 +1181,41 @@
      "team": "UNC Wilmington",
      "w": 13,
      "l": 5,
-     "out": 34.9,
-     "share": 47.3,
-     "tourney": 32.6
-    },
-    {
-     "team": "Charleston",
-     "w": 11,
-     "l": 7,
-     "out": 10.0,
-     "share": 16.7,
-     "tourney": 12.8
+     "out": 34.7,
+     "share": 47.2,
+     "tourney": 32.4
     },
     {
      "team": "Towson",
      "w": 11,
      "l": 7,
-     "out": 9.2,
-     "share": 15.7,
+     "out": 9.3,
+     "share": 15.8,
      "tourney": 11.1
+    },
+    {
+     "team": "Charleston",
+     "w": 11,
+     "l": 7,
+     "out": 9.9,
+     "share": 16.4,
+     "tourney": 12.6
     },
     {
      "team": "Stony Brook",
      "w": 11,
      "l": 7,
-     "out": 7.2,
-     "share": 12.8,
-     "tourney": 10.2
+     "out": 7.1,
+     "share": 12.6,
+     "tourney": 10.0
+    },
+    {
+     "team": "William & Mary",
+     "w": 10,
+     "l": 8,
+     "out": 4.3,
+     "share": 7.9,
+     "tourney": 7.9
     },
     {
      "team": "Campbell",
@@ -1218,27 +1226,19 @@
      "tourney": 7.5
     },
     {
-     "team": "William & Mary",
-     "w": 10,
-     "l": 8,
-     "out": 4.2,
-     "share": 7.7,
-     "tourney": 7.8
-    },
-    {
      "team": "Elon",
      "w": 9,
      "l": 9,
      "out": 2.5,
-     "share": 5.0,
-     "tourney": 4.9
+     "share": 5.1,
+     "tourney": 5.0
     },
     {
      "team": "Hofstra",
      "w": 9,
      "l": 9,
-     "out": 2.1,
-     "share": 4.2,
+     "out": 2.2,
+     "share": 4.3,
      "tourney": 4.2
     },
     {
@@ -1261,7 +1261,7 @@
      "team": "Monmouth",
      "w": 7,
      "l": 11,
-     "out": 0.5,
+     "out": 0.6,
      "share": 1.3,
      "tourney": 1.4
     },
@@ -1291,39 +1291,39 @@
      "team": "Western Kentucky",
      "w": 12,
      "l": 6,
-     "out": 25.5,
-     "share": 36.0,
-     "tourney": 24.5
+     "out": 25.7,
+     "share": 36.2,
+     "tourney": 24.7
     },
     {
      "team": "Liberty",
      "w": 11,
      "l": 7,
-     "out": 14.0,
-     "share": 21.5,
-     "tourney": 16.4
+     "out": 13.8,
+     "share": 21.2,
+     "tourney": 16.2
     },
     {
      "team": "Sam Houston St.",
      "w": 11,
      "l": 7,
-     "out": 12.9,
+     "out": 13.0,
      "share": 20.0,
-     "tourney": 15.4
+     "tourney": 15.3
     },
     {
      "team": "Kennesaw St.",
      "w": 10,
      "l": 8,
-     "out": 11.3,
-     "share": 17.8,
+     "out": 11.2,
+     "share": 17.7,
      "tourney": 14.0
     },
     {
      "team": "FIU",
      "w": 9,
      "l": 9,
-     "out": 4.4,
+     "out": 4.3,
      "share": 7.8,
      "tourney": 7.4
     },
@@ -1337,19 +1337,19 @@
     },
     {
      "team": "Middle Tennessee",
-     "w": 8,
-     "l": 10,
-     "out": 3.3,
-     "share": 6.1,
+     "w": 9,
+     "l": 9,
+     "out": 3.4,
+     "share": 6.2,
      "tourney": 6.2
     },
     {
      "team": "New Mexico St.",
      "w": 8,
      "l": 10,
-     "out": 2.6,
-     "share": 4.9,
-     "tourney": 5.2
+     "out": 2.7,
+     "share": 5.1,
+     "tourney": 5.3
     },
     {
      "team": "Jacksonville St.",
@@ -1376,33 +1376,33 @@
      "team": "Wright St.",
      "w": 16,
      "l": 4,
-     "out": 45.6,
-     "share": 58.7,
-     "tourney": 46.1
+     "out": 45.3,
+     "share": 58.3,
+     "tourney": 45.7
     },
     {
      "team": "Northern Illinois",
      "w": 14,
      "l": 6,
-     "out": 19.8,
-     "share": 29.3,
-     "tourney": 19.4
+     "out": 20.0,
+     "share": 29.5,
+     "tourney": 19.5
     },
     {
      "team": "Youngstown St.",
      "w": 12,
      "l": 8,
      "out": 7.3,
-     "share": 12.7,
-     "tourney": 8.6
+     "share": 12.6,
+     "tourney": 8.5
     },
     {
      "team": "Green Bay",
      "w": 11,
      "l": 9,
      "out": 2.4,
-     "share": 4.7,
-     "tourney": 6.2
+     "share": 4.9,
+     "tourney": 6.3
     },
     {
      "team": "Northern Kentucky",
@@ -1410,14 +1410,14 @@
      "l": 9,
      "out": 3.0,
      "share": 5.6,
-     "tourney": 4.6
+     "tourney": 4.7
     },
     {
      "team": "IU Indy",
      "w": 11,
      "l": 9,
-     "out": 2.8,
-     "share": 5.3,
+     "out": 2.9,
+     "share": 5.4,
      "tourney": 5.0
     },
     {
@@ -1425,7 +1425,7 @@
      "w": 9,
      "l": 11,
      "out": 0.6,
-     "share": 1.4,
+     "share": 1.5,
      "tourney": 3.4
     },
     {
@@ -1433,7 +1433,7 @@
      "w": 9,
      "l": 11,
      "out": 0.5,
-     "share": 1.3,
+     "share": 1.4,
      "tourney": 3.2
     },
     {
@@ -1448,7 +1448,7 @@
      "team": "Cleveland St.",
      "w": 7,
      "l": 13,
-     "out": 0.1,
+     "out": 0.2,
      "share": 0.4,
      "tourney": 0.8
     },
@@ -1477,23 +1477,23 @@
      "team": "Penn",
      "w": 9,
      "l": 5,
-     "out": 23.6,
-     "share": 35.1,
-     "tourney": 26.3
+     "out": 23.9,
+     "share": 35.4,
+     "tourney": 26.7
     },
     {
      "team": "Columbia",
      "w": 8,
      "l": 6,
-     "out": 13.8,
-     "share": 22.4,
-     "tourney": 17.5
+     "out": 13.6,
+     "share": 22.2,
+     "tourney": 17.3
     },
     {
      "team": "Princeton",
      "w": 8,
      "l": 6,
-     "out": 13.3,
+     "out": 13.4,
      "share": 21.8,
      "tourney": 17.1
     },
@@ -1501,25 +1501,25 @@
      "team": "Yale",
      "w": 8,
      "l": 6,
-     "out": 12.9,
-     "share": 21.3,
-     "tourney": 16.6
+     "out": 12.5,
+     "share": 20.8,
+     "tourney": 16.2
     },
     {
      "team": "Cornell",
      "w": 7,
      "l": 7,
-     "out": 7.9,
-     "share": 14.0,
-     "tourney": 11.5
+     "out": 8.0,
+     "share": 14.2,
+     "tourney": 11.7
     },
     {
      "team": "Harvard",
      "w": 6,
      "l": 8,
-     "out": 2.8,
-     "share": 5.7,
-     "tourney": 4.9
+     "out": 2.9,
+     "share": 5.8,
+     "tourney": 5.0
     },
     {
      "team": "Dartmouth",
@@ -1534,8 +1534,8 @@
      "w": 5,
      "l": 9,
      "out": 1.0,
-     "share": 2.1,
-     "tourney": 2.0
+     "share": 2.2,
+     "tourney": 2.1
     }
    ]
   },
@@ -1546,24 +1546,24 @@
      "team": "Akron",
      "w": 16,
      "l": 6,
-     "out": 33.6,
-     "share": 44.3,
-     "tourney": 27.7
+     "out": 33.4,
+     "share": 44.0,
+     "tourney": 27.5
     },
     {
      "team": "Miami OH",
      "w": 15,
      "l": 7,
-     "out": 22.1,
-     "share": 31.6,
-     "tourney": 25.8
+     "out": 22.0,
+     "share": 31.4,
+     "tourney": 25.6
     },
     {
      "team": "Kent St.",
      "w": 14,
      "l": 8,
-     "out": 13.8,
-     "share": 20.9,
+     "out": 14.0,
+     "share": 21.1,
      "tourney": 12.8
     },
     {
@@ -1578,9 +1578,9 @@
      "team": "Western Michigan",
      "w": 11,
      "l": 11,
-     "out": 2.5,
-     "share": 4.9,
-     "tourney": 6.6
+     "out": 2.6,
+     "share": 5.0,
+     "tourney": 6.7
     },
     {
      "team": "Toledo",
@@ -1602,7 +1602,7 @@
      "team": "Massachusetts",
      "w": 11,
      "l": 11,
-     "out": 1.6,
+     "out": 1.7,
      "share": 3.3,
      "tourney": 4.9
     },
@@ -1611,8 +1611,8 @@
      "w": 10,
      "l": 12,
      "out": 0.5,
-     "share": 1.1,
-     "tourney": 2.6
+     "share": 1.2,
+     "tourney": 2.7
     },
     {
      "team": "Buffalo",
@@ -1636,7 +1636,7 @@
      "l": 16,
      "out": 0.0,
      "share": 0.0,
-     "tourney": 0.2
+     "tourney": 0.3
     }
    ]
   },
@@ -1647,40 +1647,40 @@
      "team": "Siena",
      "w": 16,
      "l": 4,
-     "out": 43.7,
-     "share": 56.4,
-     "tourney": 34.3
+     "out": 43.2,
+     "share": 56.0,
+     "tourney": 34.0
     },
     {
      "team": "Merrimack",
      "w": 14,
      "l": 6,
-     "out": 14.8,
-     "share": 24.1,
-     "tourney": 19.9
+     "out": 14.9,
+     "share": 24.2,
+     "tourney": 20.0
     },
     {
      "team": "Iona",
      "w": 13,
      "l": 7,
      "out": 11.6,
-     "share": 18.6,
+     "share": 18.7,
      "tourney": 14.0
     },
     {
      "team": "Fairfield",
      "w": 12,
      "l": 8,
-     "out": 6.1,
-     "share": 11.1,
-     "tourney": 11.3
+     "out": 6.2,
+     "share": 11.2,
+     "tourney": 11.4
     },
     {
      "team": "Saint Peter's",
      "w": 10,
      "l": 10,
      "out": 1.6,
-     "share": 3.4,
+     "share": 3.3,
      "tourney": 2.7
     },
     {
@@ -1689,7 +1689,7 @@
      "l": 10,
      "out": 0.8,
      "share": 2.0,
-     "tourney": 4.5
+     "tourney": 4.6
     },
     {
      "team": "Sacred Heart",
@@ -1697,7 +1697,7 @@
      "l": 11,
      "out": 0.7,
      "share": 1.6,
-     "tourney": 2.8
+     "tourney": 2.7
     },
     {
      "team": "Niagara",
@@ -1711,17 +1711,17 @@
      "team": "Manhattan",
      "w": 9,
      "l": 11,
-     "out": 0.5,
+     "out": 0.6,
      "share": 1.3,
-     "tourney": 3.6
+     "tourney": 3.7
     },
     {
      "team": "Quinnipiac",
      "w": 9,
      "l": 11,
-     "out": 0.4,
-     "share": 1.1,
-     "tourney": 3.3
+     "out": 0.5,
+     "share": 1.2,
+     "tourney": 3.4
     },
     {
      "team": "Mount St. Mary's",
@@ -1736,7 +1736,7 @@
      "w": 7,
      "l": 13,
      "out": 0.1,
-     "share": 0.1,
+     "share": 0.2,
      "tourney": 0.4
     },
     {
@@ -1756,9 +1756,9 @@
      "team": "Howard",
      "w": 11,
      "l": 3,
-     "out": 57.8,
-     "share": 71.0,
-     "tourney": 50.0
+     "out": 57.7,
+     "share": 70.9,
+     "tourney": 49.9
     },
     {
      "team": "South Carolina St.",
@@ -1766,32 +1766,32 @@
      "w": 8,
      "l": 6,
      "out": 7.0,
-     "share": 12.8,
+     "share": 12.7,
      "tourney": 11.9
     },
     {
      "team": "Norfolk St.",
      "w": 7,
      "l": 7,
-     "out": 5.1,
-     "share": 9.8,
-     "tourney": 9.6
+     "out": 5.3,
+     "share": 10.1,
+     "tourney": 9.8
     },
     {
      "team": "Coppin St.",
      "w": 7,
      "l": 7,
-     "out": 4.8,
-     "share": 9.2,
+     "out": 4.7,
+     "share": 9.1,
      "tourney": 9.1
     },
     {
      "team": "Delaware St.",
      "w": 7,
      "l": 7,
-     "out": 4.2,
-     "share": 8.0,
-     "tourney": 8.1
+     "out": 4.3,
+     "share": 8.2,
+     "tourney": 8.2
     },
     {
      "team": "North Carolina Central",
@@ -1799,8 +1799,8 @@
      "w": 7,
      "l": 7,
      "out": 3.1,
-     "share": 6.2,
-     "tourney": 6.8
+     "share": 6.1,
+     "tourney": 6.7
     },
     {
      "team": "Morgan St.",
@@ -1828,8 +1828,8 @@
      "team": "Murray St.",
      "w": 17,
      "l": 3,
-     "out": 74.1,
-     "share": 83.7,
+     "out": 74.0,
+     "share": 83.6,
      "tourney": 55.7
     },
     {
@@ -1838,7 +1838,7 @@
      "l": 7,
      "out": 5.4,
      "share": 10.1,
-     "tourney": 13.3
+     "tourney": 13.2
     },
     {
      "team": "Illinois Chicago",
@@ -1846,13 +1846,13 @@
      "l": 8,
      "out": 4.4,
      "share": 7.9,
-     "tourney": 8.9
+     "tourney": 9.0
     },
     {
      "team": "Drake",
      "w": 11,
      "l": 9,
-     "out": 1.8,
+     "out": 1.9,
      "share": 3.7,
      "tourney": 4.7
     },
@@ -1861,8 +1861,8 @@
      "w": 11,
      "l": 9,
      "out": 1.3,
-     "share": 2.7,
-     "tourney": 5.3
+     "share": 2.8,
+     "tourney": 5.4
     },
     {
      "team": "Valparaiso",
@@ -1878,7 +1878,7 @@
      "l": 10,
      "out": 0.8,
      "share": 1.8,
-     "tourney": 4.2
+     "tourney": 4.1
     },
     {
      "team": "Northern Iowa",
@@ -1921,33 +1921,33 @@
      "team": "Grand Canyon",
      "w": 14,
      "l": 4,
-     "out": 36.5,
-     "share": 49.3,
-     "tourney": 36.0
+     "out": 37.0,
+     "share": 49.9,
+     "tourney": 36.2
     },
     {
      "team": "New Mexico",
      "w": 13,
      "l": 5,
-     "out": 19.1,
-     "share": 29.2,
-     "tourney": 23.1
+     "out": 18.7,
+     "share": 28.6,
+     "tourney": 22.7
     },
     {
      "team": "Nevada",
      "w": 13,
      "l": 5,
      "out": 16.0,
-     "share": 25.2,
-     "tourney": 20.4
+     "share": 25.1,
+     "tourney": 20.3
     },
     {
      "team": "Wyoming",
      "w": 11,
      "l": 7,
-     "out": 6.1,
-     "share": 10.9,
-     "tourney": 10.5
+     "out": 6.0,
+     "share": 10.7,
+     "tourney": 10.4
     },
     {
      "team": "UNLV",
@@ -1979,7 +1979,7 @@
      "l": 11,
      "out": 0.2,
      "share": 0.5,
-     "tourney": 1.0
+     "tourney": 1.1
     },
     {
      "team": "UC Davis",
@@ -2007,17 +2007,17 @@
      "short": "Fair. Dickinson",
      "w": 10,
      "l": 6,
-     "out": 19.1,
-     "share": 28.4,
-     "tourney": 21.6
+     "out": 18.9,
+     "share": 28.3,
+     "tourney": 21.5
     },
     {
      "team": "LIU",
      "w": 9,
      "l": 7,
-     "out": 12.6,
-     "share": 20.0,
-     "tourney": 15.7
+     "out": 12.8,
+     "share": 20.1,
+     "tourney": 15.8
     },
     {
      "team": "Mercyhurst",
@@ -2031,50 +2031,50 @@
      "team": "Stonehill",
      "w": 8,
      "l": 8,
-     "out": 8.3,
-     "share": 13.8,
-     "tourney": 11.0
-    },
-    {
-     "team": "Wagner",
-     "w": 8,
-     "l": 8,
-     "out": 8.2,
-     "share": 13.6,
-     "tourney": 10.6
+     "out": 8.4,
+     "share": 13.9,
+     "tourney": 11.1
     },
     {
      "team": "Le Moyne",
      "w": 8,
      "l": 8,
-     "out": 7.6,
-     "share": 12.8,
-     "tourney": 10.3
+     "out": 7.7,
+     "share": 12.9,
+     "tourney": 10.4
+    },
+    {
+     "team": "Wagner",
+     "w": 8,
+     "l": 8,
+     "out": 7.7,
+     "share": 13.0,
+     "tourney": 10.2
     },
     {
      "team": "Chicago St.",
      "w": 7,
      "l": 9,
-     "out": 5.0,
-     "share": 8.8,
-     "tourney": 7.1
+     "out": 5.2,
+     "share": 9.1,
+     "tourney": 7.4
     },
     {
      "team": "Central Connecticut",
      "short": "Central Conn.",
      "w": 7,
      "l": 9,
-     "out": 4.5,
-     "share": 8.1,
-     "tourney": 6.6
+     "out": 4.6,
+     "share": 8.2,
+     "tourney": 6.7
     },
     {
      "team": "New Haven",
      "w": 6,
      "l": 10,
      "out": 1.8,
-     "share": 3.6,
-     "tourney": 3.1
+     "share": 3.5,
+     "tourney": 3.0
     }
    ]
   },
@@ -2085,33 +2085,33 @@
      "team": "Tennessee St.",
      "w": 12,
      "l": 4,
-     "out": 41.6,
-     "share": 54.5,
-     "tourney": 39.4
+     "out": 41.9,
+     "share": 54.8,
+     "tourney": 39.5
     },
     {
      "team": "Tennessee Martin",
      "w": 11,
      "l": 5,
-     "out": 26.9,
-     "share": 38.2,
-     "tourney": 31.0
+     "out": 26.3,
+     "share": 37.5,
+     "tourney": 30.5
     },
     {
      "team": "SIUE",
      "w": 8,
      "l": 8,
-     "out": 4.2,
-     "share": 7.7,
-     "tourney": 7.8
+     "out": 4.3,
+     "share": 8.0,
+     "tourney": 8.0
     },
     {
      "team": "Morehead St.",
      "w": 8,
      "l": 8,
-     "out": 3.5,
-     "share": 6.8,
-     "tourney": 6.9
+     "out": 3.6,
+     "share": 6.9,
+     "tourney": 7.0
     },
     {
      "team": "Lindenwood",
@@ -2127,15 +2127,15 @@
      "w": 7,
      "l": 9,
      "out": 1.9,
-     "share": 3.8,
-     "tourney": 4.1
+     "share": 3.9,
+     "tourney": 4.2
     },
     {
      "team": "Southern Indiana",
      "w": 7,
      "l": 9,
      "out": 1.2,
-     "share": 2.4,
+     "share": 2.5,
      "tourney": 2.9
     },
     {
@@ -2144,7 +2144,7 @@
      "l": 11,
      "out": 0.3,
      "share": 0.6,
-     "tourney": 0.9
+     "tourney": 1.0
     },
     {
      "team": "Western Illinois",
@@ -2163,17 +2163,17 @@
      "team": "Utah St.",
      "w": 13,
      "l": 3,
-     "out": 35.5,
-     "share": 49.5,
-     "tourney": 37.1
+     "out": 35.0,
+     "share": 49.0,
+     "tourney": 36.9
     },
     {
      "team": "Gonzaga",
      "w": 12,
      "l": 4,
-     "out": 31.1,
-     "share": 44.8,
-     "tourney": 34.3
+     "out": 31.4,
+     "share": 45.2,
+     "tourney": 34.5
     },
     {
      "team": "San Diego St.",
@@ -2187,31 +2187,31 @@
      "team": "Oregon St.",
      "w": 8,
      "l": 8,
-     "out": 1.8,
-     "share": 4.0,
-     "tourney": 4.8
+     "out": 1.9,
+     "share": 4.1,
+     "tourney": 4.9
     },
     {
      "team": "Boise St.",
      "w": 8,
      "l": 8,
      "out": 1.6,
-     "share": 3.5,
+     "share": 3.6,
      "tourney": 4.3
     },
     {
      "team": "Texas St.",
      "w": 7,
      "l": 9,
-     "out": 0.7,
-     "share": 1.7,
-     "tourney": 2.6
+     "out": 0.8,
+     "share": 1.8,
+     "tourney": 2.7
     },
     {
      "team": "Colorado St.",
      "w": 6,
      "l": 10,
-     "out": 0.3,
+     "out": 0.4,
      "share": 0.9,
      "tourney": 1.5
     },
@@ -2221,7 +2221,7 @@
      "l": 12,
      "out": 0.0,
      "share": 0.0,
-     "tourney": 0.1
+     "tourney": 0.2
     },
     {
      "team": "Fresno St.",
@@ -2240,9 +2240,9 @@
      "team": "Colgate",
      "w": 13,
      "l": 5,
-     "out": 27.6,
-     "share": 38.8,
-     "tourney": 30.7
+     "out": 27.7,
+     "share": 39.0,
+     "tourney": 30.9
     },
     {
      "team": "Boston University",
@@ -2256,9 +2256,9 @@
      "team": "American",
      "w": 12,
      "l": 6,
-     "out": 20.3,
-     "share": 30.0,
-     "tourney": 24.0
+     "out": 20.2,
+     "share": 29.9,
+     "tourney": 23.9
     },
     {
      "team": "Lehigh",
@@ -2280,7 +2280,7 @@
      "team": "Bucknell",
      "w": 8,
      "l": 10,
-     "out": 2.0,
+     "out": 1.9,
      "share": 3.8,
      "tourney": 3.6
     },
@@ -2325,15 +2325,15 @@
      "team": "James Madison",
      "w": 13,
      "l": 5,
-     "out": 24.1,
-     "share": 36.0,
-     "tourney": 24.9
+     "out": 24.0,
+     "share": 35.8,
+     "tourney": 24.8
     },
     {
      "team": "Arkansas St.",
      "w": 12,
      "l": 6,
-     "out": 17.4,
+     "out": 17.3,
      "share": 28.1,
      "tourney": 17.3
     },
@@ -2341,25 +2341,25 @@
      "team": "Appalachian St.",
      "w": 12,
      "l": 6,
-     "out": 13.3,
-     "share": 22.0,
-     "tourney": 16.1
+     "out": 13.0,
+     "share": 21.5,
+     "tourney": 15.8
     },
     {
      "team": "Old Dominion",
      "w": 11,
      "l": 7,
-     "out": 8.4,
-     "share": 15.2,
-     "tourney": 14.3
+     "out": 8.6,
+     "share": 15.5,
+     "tourney": 14.5
     },
     {
      "team": "Louisiana Tech",
-     "w": 11,
-     "l": 7,
+     "w": 10,
+     "l": 8,
      "out": 4.4,
-     "share": 9.3,
-     "tourney": 7.2
+     "share": 9.2,
+     "tourney": 7.1
     },
     {
      "team": "Marshall",
@@ -2373,25 +2373,25 @@
      "team": "Coastal Carolina",
      "w": 9,
      "l": 9,
-     "out": 1.6,
-     "share": 3.5,
-     "tourney": 2.5
+     "out": 1.7,
+     "share": 3.6,
+     "tourney": 2.6
     },
     {
      "team": "Georgia St.",
      "w": 9,
      "l": 9,
-     "out": 1.3,
-     "share": 3.0,
-     "tourney": 3.3
+     "out": 1.4,
+     "share": 3.1,
+     "tourney": 3.5
     },
     {
      "team": "Louisiana",
      "w": 8,
      "l": 10,
      "out": 0.6,
-     "share": 1.4,
-     "tourney": 1.4
+     "share": 1.5,
+     "tourney": 1.5
     },
     {
      "team": "South Alabama",
@@ -2442,16 +2442,16 @@
      "team": "Tennessee Tech",
      "w": 16,
      "l": 4,
-     "out": 52.7,
-     "share": 64.9,
-     "tourney": 39.0
+     "out": 52.9,
+     "share": 65.2,
+     "tourney": 39.1
     },
     {
      "team": "Furman",
      "w": 14,
      "l": 6,
      "out": 14.5,
-     "share": 23.2,
+     "share": 23.1,
      "tourney": 21.0
     },
     {
@@ -2459,16 +2459,16 @@
      "short": "E. Tenn. St.",
      "w": 13,
      "l": 7,
-     "out": 8.1,
-     "share": 13.7,
-     "tourney": 10.4
+     "out": 8.0,
+     "share": 13.6,
+     "tourney": 10.3
     },
     {
      "team": "Mercer",
      "w": 11,
      "l": 9,
      "out": 3.2,
-     "share": 6.2,
+     "share": 6.1,
      "tourney": 6.9
     },
     {
@@ -2477,7 +2477,7 @@
      "l": 9,
      "out": 3.0,
      "share": 5.9,
-     "tourney": 7.0
+     "tourney": 7.1
     },
     {
      "team": "Samford",
@@ -2492,8 +2492,8 @@
      "w": 9,
      "l": 11,
      "out": 0.6,
-     "share": 1.5,
-     "tourney": 5.0
+     "share": 1.4,
+     "tourney": 4.8
     },
     {
      "team": "Wofford",
@@ -2517,7 +2517,7 @@
      "l": 14,
      "out": 0.0,
      "share": 0.1,
-     "tourney": 1.2
+     "tourney": 1.3
     },
     {
      "team": "The Citadel",
@@ -2536,17 +2536,17 @@
      "team": "Vanderbilt",
      "w": 13,
      "l": 5,
-     "out": 19.1,
-     "share": 29.8,
-     "tourney": 21.3
+     "out": 18.9,
+     "share": 29.5,
+     "tourney": 21.1
     },
     {
      "team": "Florida",
      "w": 12,
      "l": 6,
-     "out": 16.2,
-     "share": 25.8,
-     "tourney": 17.3
+     "out": 16.0,
+     "share": 25.6,
+     "tourney": 17.1
     },
     {
      "team": "Texas",
@@ -2554,22 +2554,22 @@
      "l": 6,
      "out": 13.6,
      "share": 22.3,
-     "tourney": 16.3
+     "tourney": 16.2
     },
     {
      "team": "LSU",
      "w": 11,
      "l": 7,
-     "out": 8.3,
-     "share": 14.6,
-     "tourney": 10.3
+     "out": 8.4,
+     "share": 14.7,
+     "tourney": 10.4
     },
     {
      "team": "Mississippi",
      "w": 11,
      "l": 7,
-     "out": 6.4,
-     "share": 11.8,
+     "out": 6.5,
+     "share": 11.9,
      "tourney": 9.0
     },
     {
@@ -2585,7 +2585,7 @@
      "w": 9,
      "l": 9,
      "out": 2.0,
-     "share": 4.2,
+     "share": 4.1,
      "tourney": 4.0
     },
     {
@@ -2593,7 +2593,7 @@
      "w": 9,
      "l": 9,
      "out": 1.8,
-     "share": 3.8,
+     "share": 3.9,
      "tourney": 4.0
     },
     {
@@ -2601,7 +2601,7 @@
      "w": 9,
      "l": 9,
      "out": 2.0,
-     "share": 4.1,
+     "share": 4.2,
      "tourney": 4.4
     },
     {
@@ -2609,24 +2609,24 @@
      "w": 9,
      "l": 9,
      "out": 1.4,
-     "share": 3.0,
-     "tourney": 2.9
+     "share": 3.1,
+     "tourney": 3.0
     },
     {
      "team": "Kentucky",
      "w": 8,
      "l": 10,
-     "out": 1.3,
-     "share": 2.8,
+     "out": 1.4,
+     "share": 2.9,
      "tourney": 3.1
     },
     {
      "team": "Georgia",
      "w": 7,
      "l": 11,
-     "out": 0.3,
-     "share": 0.8,
-     "tourney": 0.8
+     "out": 0.4,
+     "share": 0.9,
+     "tourney": 0.9
     },
     {
      "team": "Missouri",
@@ -2669,41 +2669,41 @@
      "team": "Bethune Cookman",
      "w": 14,
      "l": 4,
-     "out": 46.8,
-     "share": 60.1,
-     "tourney": 42.1
+     "out": 47.3,
+     "share": 60.6,
+     "tourney": 42.3
     },
     {
      "team": "Grambling St.",
      "w": 12,
      "l": 6,
-     "out": 14.9,
-     "share": 23.5,
-     "tourney": 19.3
+     "out": 14.2,
+     "share": 22.5,
+     "tourney": 18.7
     },
     {
      "team": "Alabama A&M",
      "w": 10,
      "l": 8,
-     "out": 4.3,
-     "share": 8.3,
-     "tourney": 7.6
+     "out": 4.4,
+     "share": 8.4,
+     "tourney": 7.7
     },
     {
      "team": "Prairie View A&M",
      "w": 10,
      "l": 8,
-     "out": 3.8,
-     "share": 7.4,
-     "tourney": 6.8
+     "out": 3.9,
+     "share": 7.6,
+     "tourney": 6.9
     },
     {
      "team": "Jackson St.",
      "w": 10,
      "l": 8,
-     "out": 3.6,
-     "share": 7.1,
-     "tourney": 6.5
+     "out": 3.7,
+     "share": 7.2,
+     "tourney": 6.6
     },
     {
      "team": "Southern",
@@ -2718,25 +2718,25 @@
      "w": 9,
      "l": 9,
      "out": 1.7,
-     "share": 3.6,
-     "tourney": 3.9
+     "share": 3.7,
+     "tourney": 4.0
     },
     {
      "team": "Mississippi Valley St.",
      "short": "Miss. Valley St.",
      "w": 9,
      "l": 9,
-     "out": 1.3,
-     "share": 2.7,
-     "tourney": 2.8
+     "out": 1.2,
+     "share": 2.5,
+     "tourney": 2.6
     },
     {
      "team": "Alabama St.",
      "w": 8,
      "l": 10,
-     "out": 0.7,
-     "share": 1.7,
-     "tourney": 2.3
+     "out": 0.8,
+     "share": 1.8,
+     "tourney": 2.5
     },
     {
      "team": "Alcorn St.",
@@ -2772,17 +2772,17 @@
      "team": "McNeese",
      "w": 18,
      "l": 4,
-     "out": 58.4,
-     "share": 69.8,
-     "tourney": 41.4
+     "out": 58.2,
+     "share": 69.5,
+     "tourney": 41.2
     },
     {
      "team": "Texas A&M Corpus Chris",
      "short": "Texas A&M-CC",
      "w": 14,
      "l": 8,
-     "out": 9.3,
-     "share": 15.2,
+     "out": 9.4,
+     "share": 15.3,
      "tourney": 10.6
     },
     {
@@ -2792,7 +2792,7 @@
      "l": 8,
      "out": 7.0,
      "share": 12.4,
-     "tourney": 17.7
+     "tourney": 17.6
     },
     {
      "team": "Lamar",
@@ -2816,16 +2816,16 @@
      "w": 12,
      "l": 10,
      "out": 2.1,
-     "share": 4.1,
-     "tourney": 5.3
+     "share": 4.2,
+     "tourney": 5.4
     },
     {
      "team": "Houston Christian",
      "w": 12,
      "l": 10,
      "out": 1.8,
-     "share": 3.9,
-     "tourney": 7.0
+     "share": 4.0,
+     "tourney": 7.1
     },
     {
      "team": "Southeastern Louisiana",
@@ -2834,7 +2834,7 @@
      "l": 12,
      "out": 0.5,
      "share": 1.2,
-     "tourney": 1.7
+     "tourney": 1.8
     },
     {
      "team": "East Texas A&M",
@@ -2842,7 +2842,7 @@
      "l": 15,
      "out": 0.0,
      "share": 0.0,
-     "tourney": 0.5
+     "tourney": 0.4
     },
     {
      "team": "Nicholls",
@@ -2866,7 +2866,7 @@
      "l": 16,
      "out": 0.0,
      "share": 0.0,
-     "tourney": 0.1
+     "tourney": 0.2
     }
    ]
   },
@@ -2877,15 +2877,15 @@
      "team": "St. Thomas",
      "w": 10,
      "l": 4,
-     "out": 32.2,
-     "share": 44.9,
-     "tourney": 30.9
+     "out": 32.1,
+     "share": 44.8,
+     "tourney": 30.8
     },
     {
      "team": "South Dakota St.",
      "w": 8,
      "l": 6,
-     "out": 16.8,
+     "out": 16.7,
      "share": 26.4,
      "tourney": 19.9
     },
@@ -2893,48 +2893,48 @@
      "team": "Oral Roberts",
      "w": 8,
      "l": 6,
-     "out": 13.6,
-     "share": 21.9,
-     "tourney": 17.0
+     "out": 13.3,
+     "share": 21.5,
+     "tourney": 16.7
     },
     {
      "team": "North Dakota St.",
      "w": 7,
      "l": 7,
-     "out": 5.1,
-     "share": 9.5,
-     "tourney": 8.8
+     "out": 5.2,
+     "share": 9.6,
+     "tourney": 8.9
     },
     {
      "team": "South Dakota",
      "w": 6,
      "l": 8,
-     "out": 4.3,
-     "share": 8.2,
+     "out": 4.4,
+     "share": 8.3,
      "tourney": 7.7
     },
     {
      "team": "Kansas City",
      "w": 6,
      "l": 8,
-     "out": 3.4,
-     "share": 6.6,
-     "tourney": 6.6
+     "out": 3.5,
+     "share": 6.8,
+     "tourney": 6.7
     },
     {
      "team": "Nebraska Omaha",
      "w": 6,
      "l": 8,
-     "out": 2.0,
-     "share": 4.3,
-     "tourney": 4.8
+     "out": 2.1,
+     "share": 4.5,
+     "tourney": 4.9
     },
     {
      "team": "North Dakota",
      "w": 5,
      "l": 9,
-     "out": 1.7,
-     "share": 3.5,
+     "out": 1.8,
+     "share": 3.6,
      "tourney": 4.4
     }
    ]
@@ -2944,42 +2944,42 @@
    "teams": [
     {
      "team": "Central Arkansas",
-     "w": 13,
-     "l": 3,
-     "out": 57.2,
-     "share": 69.5,
-     "tourney": 46.6
+     "w": 12,
+     "l": 4,
+     "out": 56.4,
+     "share": 68.7,
+     "tourney": 46.0
     },
     {
      "team": "UT Arlington",
      "w": 8,
      "l": 8,
      "out": 5.8,
-     "share": 10.3,
-     "tourney": 10.1
+     "share": 10.4,
+     "tourney": 10.0
     },
     {
      "team": "Abilene Christian",
      "w": 8,
      "l": 8,
-     "out": 4.8,
-     "share": 8.9,
-     "tourney": 9.0
+     "out": 5.0,
+     "share": 9.1,
+     "tourney": 9.2
     },
     {
      "team": "Tarleton St.",
      "w": 8,
      "l": 8,
-     "out": 4.5,
-     "share": 8.2,
-     "tourney": 8.4
+     "out": 4.8,
+     "share": 8.6,
+     "tourney": 8.7
     },
     {
      "team": "Austin Peay",
      "w": 8,
      "l": 8,
-     "out": 4.2,
-     "share": 7.8,
+     "out": 4.3,
+     "share": 8.0,
      "tourney": 8.3
     },
     {
@@ -2987,7 +2987,7 @@
      "w": 8,
      "l": 8,
      "out": 3.9,
-     "share": 7.1,
+     "share": 7.2,
      "tourney": 7.7
     },
     {
@@ -2995,7 +2995,7 @@
      "w": 7,
      "l": 9,
      "out": 1.6,
-     "share": 3.3,
+     "share": 3.4,
      "tourney": 4.3
     },
     {
@@ -3003,7 +3003,7 @@
      "w": 6,
      "l": 10,
      "out": 1.0,
-     "share": 2.1,
+     "share": 2.2,
      "tourney": 3.0
     },
     {
@@ -3023,39 +3023,39 @@
      "team": "Saint Mary's",
      "w": 12,
      "l": 4,
-     "out": 43.8,
-     "share": 57.6,
-     "tourney": 40.2
+     "out": 43.4,
+     "share": 57.2,
+     "tourney": 39.8
     },
     {
      "team": "Santa Clara",
      "w": 11,
      "l": 5,
-     "out": 16.9,
-     "share": 26.5,
-     "tourney": 22.3
+     "out": 16.7,
+     "share": 26.2,
+     "tourney": 22.1
     },
     {
      "team": "Seattle",
      "w": 10,
      "l": 6,
-     "out": 12.4,
-     "share": 20.3,
-     "tourney": 17.4
+     "out": 12.6,
+     "share": 20.5,
+     "tourney": 17.5
     },
     {
      "team": "San Diego",
      "w": 8,
      "l": 8,
-     "out": 2.7,
-     "share": 5.6,
-     "tourney": 5.6
+     "out": 2.9,
+     "share": 5.8,
+     "tourney": 5.8
     },
     {
      "team": "San Francisco",
      "w": 8,
      "l": 8,
-     "out": 2.0,
+     "out": 1.9,
      "share": 4.1,
      "tourney": 4.6
     },
@@ -3063,24 +3063,24 @@
      "team": "Pacific",
      "w": 7,
      "l": 9,
-     "out": 1.4,
-     "share": 3.2,
-     "tourney": 3.6
+     "out": 1.5,
+     "share": 3.3,
+     "tourney": 3.7
     },
     {
      "team": "Pepperdine",
      "w": 7,
      "l": 9,
-     "out": 1.4,
-     "share": 3.0,
-     "tourney": 3.7
+     "out": 1.5,
+     "share": 3.1,
+     "tourney": 3.8
     },
     {
      "team": "Loyola Marymount",
      "w": 6,
      "l": 10,
      "out": 0.3,
-     "share": 0.8,
+     "share": 0.9,
      "tourney": 1.4
     },
     {
@@ -3089,14 +3089,14 @@
      "l": 11,
      "out": 0.2,
      "share": 0.5,
-     "tourney": 0.7
+     "tourney": 0.8
     },
     {
      "team": "Denver",
      "w": 5,
      "l": 11,
      "out": 0.1,
-     "share": 0.3,
+     "share": 0.4,
      "tourney": 0.6
     }
    ]
