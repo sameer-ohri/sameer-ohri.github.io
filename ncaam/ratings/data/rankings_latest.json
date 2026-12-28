@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27",
- "updated": "2026-12-27 07:55",
- "source_date": "2026-12-27",
+ "date": "2026-12-28",
+ "updated": "2026-12-28 07:54",
+ "source_date": "2026-12-28",
  "teams": [
   {
    "rk": 1,
@@ -9,7 +9,7 @@
    "conf": "Big Ten",
    "w": 11,
    "l": 1,
-   "pr": 29.94
+   "pr": 30.67
   },
   {
    "rk": 2,
@@ -17,7 +17,7 @@
    "conf": "Big 12",
    "w": 12,
    "l": 1,
-   "pr": 25.0
+   "pr": 25.32
   },
   {
    "rk": 3,
@@ -25,7 +25,7 @@
    "conf": "ACC",
    "w": 11,
    "l": 2,
-   "pr": 23.77
+   "pr": 24.03
   },
   {
    "rk": 4,
@@ -33,7 +33,7 @@
    "conf": "Big 12",
    "w": 11,
    "l": 2,
-   "pr": 23.36
+   "pr": 23.6
   },
   {
    "rk": 5,
@@ -41,7 +41,7 @@
    "conf": "SEC",
    "w": 13,
    "l": 0,
-   "pr": 22.86
+   "pr": 23.34
   },
   {
    "rk": 6,
@@ -49,23 +49,23 @@
    "conf": "Big 12",
    "w": 11,
    "l": 2,
-   "pr": 22.77
+   "pr": 23.09
   },
   {
    "rk": 7,
-   "team": "Florida",
-   "conf": "SEC",
-   "w": 11,
-   "l": 2,
-   "pr": 21.61
-  },
-  {
-   "rk": 8,
    "team": "Texas",
    "conf": "SEC",
    "w": 13,
    "l": 0,
-   "pr": 21.47
+   "pr": 21.9
+  },
+  {
+   "rk": 8,
+   "team": "Florida",
+   "conf": "SEC",
+   "w": 11,
+   "l": 2,
+   "pr": 21.73
   },
   {
    "rk": 9,
@@ -73,7 +73,7 @@
    "conf": "Big Ten",
    "w": 12,
    "l": 1,
-   "pr": 21.32
+   "pr": 21.7
   },
   {
    "rk": 10,
@@ -81,7 +81,7 @@
    "conf": "ACC",
    "w": 12,
    "l": 1,
-   "pr": 21.24
+   "pr": 21.56
   },
   {
    "rk": 11,
@@ -89,23 +89,23 @@
    "conf": "ACC",
    "w": 11,
    "l": 3,
-   "pr": 20.89
+   "pr": 21.32
   },
   {
    "rk": 12,
-   "team": "Connecticut",
-   "conf": "Big East",
-   "w": 9,
-   "l": 4,
-   "pr": 20.87
-  },
-  {
-   "rk": 13,
    "team": "Indiana",
    "conf": "Big Ten",
    "w": 14,
    "l": 0,
-   "pr": 20.83
+   "pr": 21.2
+  },
+  {
+   "rk": 13,
+   "team": "Connecticut",
+   "conf": "Big East",
+   "w": 9,
+   "l": 4,
+   "pr": 21.15
   },
   {
    "rk": 14,
@@ -113,7 +113,7 @@
    "conf": "Big East",
    "w": 12,
    "l": 2,
-   "pr": 20.73
+   "pr": 21.01
   },
   {
    "rk": 15,
@@ -121,7 +121,7 @@
    "conf": "Big Ten",
    "w": 12,
    "l": 1,
-   "pr": 20.14
+   "pr": 20.51
   },
   {
    "rk": 16,
@@ -129,7 +129,7 @@
    "conf": "Pac-12",
    "w": 11,
    "l": 2,
-   "pr": 19.7
+   "pr": 20.11
   },
   {
    "rk": 17,
@@ -137,7 +137,7 @@
    "conf": "Big Ten",
    "w": 12,
    "l": 1,
-   "pr": 19.68
+   "pr": 19.83
   },
   {
    "rk": 18,
@@ -145,7 +145,7 @@
    "conf": "SEC",
    "w": 13,
    "l": 0,
-   "pr": 19.46
+   "pr": 19.82
   },
   {
    "rk": 19,
@@ -153,7 +153,7 @@
    "conf": "SEC",
    "w": 12,
    "l": 1,
-   "pr": 19.38
+   "pr": 19.73
   },
   {
    "rk": 20,
@@ -161,7 +161,7 @@
    "conf": "Big 12",
    "w": 10,
    "l": 3,
-   "pr": 19.31
+   "pr": 19.39
   },
   {
    "rk": 21,
@@ -169,7 +169,7 @@
    "conf": "Big East",
    "w": 10,
    "l": 4,
-   "pr": 19.05
+   "pr": 19.38
   },
   {
    "rk": 22,
@@ -177,7 +177,7 @@
    "conf": "Big 12",
    "w": 12,
    "l": 2,
-   "pr": 18.86
+   "pr": 19.19
   },
   {
    "rk": 23,
@@ -185,7 +185,7 @@
    "conf": "Big 12",
    "w": 9,
    "l": 3,
-   "pr": 18.77
+   "pr": 19.09
   },
   {
    "rk": 24,
@@ -193,7 +193,7 @@
    "conf": "Pac-12",
    "w": 6,
    "l": 5,
-   "pr": 18.61
+   "pr": 18.86
   },
   {
    "rk": 25,
@@ -201,7 +201,7 @@
    "conf": "Big 12",
    "w": 11,
    "l": 3,
-   "pr": 18.33
+   "pr": 18.7
   },
   {
    "rk": 26,
@@ -209,7 +209,7 @@
    "conf": "Big Ten",
    "w": 13,
    "l": 1,
-   "pr": 18.17
+   "pr": 18.53
   },
   {
    "rk": 27,
@@ -217,23 +217,23 @@
    "conf": "Big 12",
    "w": 10,
    "l": 3,
-   "pr": 16.86
+   "pr": 17.28
   },
   {
    "rk": 28,
-   "team": "Alabama",
-   "conf": "SEC",
-   "w": 8,
-   "l": 5,
-   "pr": 16.51
-  },
-  {
-   "rk": 29,
    "team": "Texas A&M",
    "conf": "SEC",
    "w": 12,
    "l": 1,
-   "pr": 16.5
+   "pr": 16.82
+  },
+  {
+   "rk": 29,
+   "team": "Alabama",
+   "conf": "SEC",
+   "w": 8,
+   "l": 5,
+   "pr": 16.65
   },
   {
    "rk": 30,
@@ -241,7 +241,7 @@
    "conf": "SEC",
    "w": 9,
    "l": 4,
-   "pr": 16.37
+   "pr": 16.54
   },
   {
    "rk": 31,
@@ -249,7 +249,7 @@
    "conf": "SEC",
    "w": 10,
    "l": 3,
-   "pr": 16.34
+   "pr": 16.43
   },
   {
    "rk": 32,
@@ -257,7 +257,7 @@
    "conf": "ACC",
    "w": 9,
    "l": 4,
-   "pr": 16.21
+   "pr": 16.4
   },
   {
    "rk": 33,
@@ -265,7 +265,7 @@
    "conf": "Big 12",
    "w": 8,
    "l": 3,
-   "pr": 16.11
+   "pr": 16.3
   },
   {
    "rk": 34,
@@ -273,23 +273,23 @@
    "conf": "SEC",
    "w": 9,
    "l": 4,
-   "pr": 15.61
+   "pr": 15.76
   },
   {
    "rk": 35,
-   "team": "Cincinnati",
-   "conf": "Big 12",
-   "w": 12,
-   "l": 1,
-   "pr": 15.43
-  },
-  {
-   "rk": 36,
    "team": "TCU",
    "conf": "Big 12",
    "w": 11,
    "l": 2,
-   "pr": 15.39
+   "pr": 15.69
+  },
+  {
+   "rk": 36,
+   "team": "Cincinnati",
+   "conf": "Big 12",
+   "w": 12,
+   "l": 1,
+   "pr": 15.55
   },
   {
    "rk": 37,
@@ -297,23 +297,23 @@
    "conf": "SEC",
    "w": 10,
    "l": 3,
-   "pr": 15.32
+   "pr": 15.49
   },
   {
    "rk": 38,
-   "team": "Michigan",
-   "conf": "Big Ten",
-   "w": 8,
-   "l": 5,
-   "pr": 15.05
-  },
-  {
-   "rk": 39,
    "team": "San Diego St.",
    "conf": "Pac-12",
    "w": 10,
    "l": 2,
-   "pr": 14.95
+   "pr": 15.34
+  },
+  {
+   "rk": 39,
+   "team": "Michigan",
+   "conf": "Big Ten",
+   "w": 8,
+   "l": 5,
+   "pr": 15.19
   },
   {
    "rk": 40,
@@ -321,7 +321,7 @@
    "conf": "Big Ten",
    "w": 9,
    "l": 4,
-   "pr": 14.72
+   "pr": 14.97
   },
   {
    "rk": 41,
@@ -329,23 +329,23 @@
    "conf": "Big East",
    "w": 10,
    "l": 4,
-   "pr": 14.52
+   "pr": 14.76
   },
   {
    "rk": 42,
-   "team": "Purdue",
-   "conf": "Big Ten",
-   "w": 8,
-   "l": 6,
-   "pr": 14.17
-  },
-  {
-   "rk": 43,
    "team": "Syracuse",
    "conf": "ACC",
    "w": 11,
    "l": 2,
-   "pr": 14.09
+   "pr": 14.46
+  },
+  {
+   "rk": 43,
+   "team": "Purdue",
+   "conf": "Big Ten",
+   "w": 8,
+   "l": 6,
+   "pr": 14.31
   },
   {
    "rk": 44,
@@ -353,7 +353,7 @@
    "conf": "Big Ten",
    "w": 8,
    "l": 6,
-   "pr": 13.86
+   "pr": 14.09
   },
   {
    "rk": 45,
@@ -361,7 +361,7 @@
    "conf": "ACC",
    "w": 10,
    "l": 4,
-   "pr": 13.85
+   "pr": 14.07
   },
   {
    "rk": 46,
@@ -369,7 +369,7 @@
    "conf": "Mountain West",
    "w": 11,
    "l": 2,
-   "pr": 13.21
+   "pr": 13.34
   },
   {
    "rk": 47,
@@ -377,7 +377,7 @@
    "conf": "ACC",
    "w": 11,
    "l": 3,
-   "pr": 13.08
+   "pr": 13.29
   },
   {
    "rk": 48,
@@ -385,7 +385,7 @@
    "conf": "ACC",
    "w": 13,
    "l": 1,
-   "pr": 13.0
+   "pr": 13.27
   },
   {
    "rk": 49,
@@ -393,7 +393,7 @@
    "conf": "ACC",
    "w": 12,
    "l": 2,
-   "pr": 12.87
+   "pr": 13.19
   },
   {
    "rk": 50,
@@ -401,7 +401,7 @@
    "conf": "Big Ten",
    "w": 9,
    "l": 4,
-   "pr": 12.78
+   "pr": 13.12
   },
   {
    "rk": 51,
@@ -409,7 +409,7 @@
    "conf": "Big East",
    "w": 10,
    "l": 4,
-   "pr": 12.62
+   "pr": 12.9
   },
   {
    "rk": 52,
@@ -417,7 +417,7 @@
    "conf": "Missouri Valley",
    "w": 13,
    "l": 1,
-   "pr": 12.53
+   "pr": 12.88
   },
   {
    "rk": 53,
@@ -425,23 +425,23 @@
    "conf": "ACC",
    "w": 9,
    "l": 4,
-   "pr": 12.12
+   "pr": 12.24
   },
   {
    "rk": 54,
-   "team": "Villanova",
-   "conf": "Big East",
-   "w": 9,
-   "l": 4,
-   "pr": 12.11
-  },
-  {
-   "rk": 55,
    "team": "Seton Hall",
    "conf": "Big East",
    "w": 12,
    "l": 2,
-   "pr": 11.97
+   "pr": 12.19
+  },
+  {
+   "rk": 55,
+   "team": "Villanova",
+   "conf": "Big East",
+   "w": 9,
+   "l": 4,
+   "pr": 12.19
   },
   {
    "rk": 56,
@@ -449,160 +449,160 @@
    "conf": "SEC",
    "w": 8,
    "l": 6,
-   "pr": 11.91
+   "pr": 12.12
   },
   {
    "rk": 57,
-   "team": "Georgia",
-   "conf": "SEC",
-   "w": 10,
-   "l": 3,
-   "pr": 11.71
-  },
-  {
-   "rk": 58,
-   "team": "Wisconsin",
-   "conf": "Big Ten",
-   "w": 8,
-   "l": 5,
-   "pr": 11.6
-  },
-  {
-   "rk": 59,
-   "team": "Saint Mary's",
-   "conf": "West Coast",
-   "w": 10,
-   "l": 4,
-   "pr": 11.59
-  },
-  {
-   "rk": 60,
    "team": "Notre Dame",
    "conf": "ACC",
    "w": 11,
    "l": 3,
-   "pr": 11.59
+   "pr": 11.86
   },
   {
-   "rk": 61,
+   "rk": 58,
+   "team": "Georgia",
+   "conf": "SEC",
+   "w": 10,
+   "l": 3,
+   "pr": 11.81
+  },
+  {
+   "rk": 59,
    "team": "Mississippi St.",
    "conf": "SEC",
    "w": 9,
    "l": 4,
-   "pr": 11.38
+   "pr": 11.75
+  },
+  {
+   "rk": 60,
+   "team": "Wisconsin",
+   "conf": "Big Ten",
+   "w": 8,
+   "l": 5,
+   "pr": 11.71
+  },
+  {
+   "rk": 61,
+   "team": "Saint Mary's",
+   "conf": "West Coast",
+   "w": 10,
+   "l": 4,
+   "pr": 11.6
   },
   {
    "rk": 62,
+   "team": "Wake Forest",
+   "conf": "ACC",
+   "w": 10,
+   "l": 4,
+   "pr": 11.5
+  },
+  {
+   "rk": 63,
    "team": "Providence",
    "conf": "Big East",
    "w": 8,
    "l": 6,
-   "pr": 11.24
+   "pr": 11.38
   },
   {
-   "rk": 63,
+   "rk": 64,
    "team": "VCU",
    "conf": "Atlantic 10",
+   "w": 10,
+   "l": 3,
+   "pr": 11.31
+  },
+  {
+   "rk": 65,
+   "team": "DePaul",
+   "conf": "Big East",
+   "w": 9,
+   "l": 4,
+   "pr": 11.27
+  },
+  {
+   "rk": 66,
+   "team": "New Mexico",
+   "conf": "Mountain West",
    "w": 10,
    "l": 3,
    "pr": 11.21
   },
   {
-   "rk": 64,
-   "team": "Wake Forest",
-   "conf": "ACC",
-   "w": 10,
-   "l": 4,
-   "pr": 11.14
-  },
-  {
-   "rk": 65,
-   "team": "New Mexico",
-   "conf": "Mountain West",
-   "w": 10,
-   "l": 3,
-   "pr": 11.13
-  },
-  {
-   "rk": 66,
-   "team": "DePaul",
-   "conf": "Big East",
-   "w": 9,
-   "l": 4,
-   "pr": 11.0
-  },
-  {
    "rk": 67,
-   "team": "Arizona St.",
-   "conf": "Big 12",
-   "w": 10,
-   "l": 3,
-   "pr": 10.95
-  },
-  {
-   "rk": 68,
    "team": "Memphis",
    "conf": "American Athletic",
    "w": 8,
    "l": 5,
-   "pr": 10.83
+   "pr": 11.18
+  },
+  {
+   "rk": 68,
+   "team": "Arizona St.",
+   "conf": "Big 12",
+   "w": 10,
+   "l": 3,
+   "pr": 11.06
   },
   {
    "rk": 69,
-   "team": "Wichita St.",
-   "conf": "American Athletic",
-   "w": 9,
-   "l": 3,
-   "pr": 10.59
-  },
-  {
-   "rk": 70,
    "team": "Rutgers",
    "conf": "Big Ten",
    "w": 8,
    "l": 4,
-   "pr": 10.57
+   "pr": 10.92
   },
   {
-   "rk": 71,
+   "rk": 70,
    "team": "Florida St.",
    "conf": "ACC",
    "w": 10,
    "l": 4,
-   "pr": 10.52
+   "pr": 10.72
+  },
+  {
+   "rk": 71,
+   "team": "Wichita St.",
+   "conf": "American Athletic",
+   "w": 9,
+   "l": 3,
+   "pr": 10.68
   },
   {
    "rk": 72,
-   "team": "Saint Louis",
-   "conf": "Atlantic 10",
-   "w": 9,
-   "l": 4,
-   "pr": 10.45
-  },
-  {
-   "rk": 73,
-   "team": "Nevada",
-   "conf": "Mountain West",
-   "w": 10,
-   "l": 2,
-   "pr": 10.35
-  },
-  {
-   "rk": 74,
    "team": "George Washington",
    "short": "George Wash.",
    "conf": "Atlantic 10",
    "w": 11,
    "l": 2,
-   "pr": 10.33
+   "pr": 10.48
   },
   {
-   "rk": 75,
+   "rk": 73,
+   "team": "Saint Louis",
+   "conf": "Atlantic 10",
+   "w": 9,
+   "l": 4,
+   "pr": 10.46
+  },
+  {
+   "rk": 74,
    "team": "UCF",
    "conf": "Big 12",
    "w": 8,
    "l": 6,
-   "pr": 10.06
+   "pr": 10.29
+  },
+  {
+   "rk": 75,
+   "team": "Nevada",
+   "conf": "Mountain West",
+   "w": 10,
+   "l": 2,
+   "pr": 10.2
   },
   {
    "rk": 76,
@@ -610,23 +610,23 @@
    "conf": "Big South",
    "w": 14,
    "l": 1,
-   "pr": 10.04
+   "pr": 10.12
   },
   {
    "rk": 77,
-   "team": "Oklahoma",
-   "conf": "SEC",
-   "w": 8,
-   "l": 5,
-   "pr": 9.85
-  },
-  {
-   "rk": 78,
    "team": "Oregon",
    "conf": "Big Ten",
    "w": 7,
    "l": 5,
-   "pr": 9.82
+   "pr": 9.97
+  },
+  {
+   "rk": 78,
+   "team": "Oklahoma",
+   "conf": "SEC",
+   "w": 8,
+   "l": 5,
+   "pr": 9.86
   },
   {
    "rk": 79,
@@ -634,7 +634,7 @@
    "conf": "Big 12",
    "w": 7,
    "l": 6,
-   "pr": 9.43
+   "pr": 9.68
   },
   {
    "rk": 80,
@@ -642,7 +642,7 @@
    "conf": "SEC",
    "w": 11,
    "l": 2,
-   "pr": 9.37
+   "pr": 9.57
   },
   {
    "rk": 81,
@@ -650,7 +650,7 @@
    "conf": "ACC",
    "w": 10,
    "l": 3,
-   "pr": 9.37
+   "pr": 9.57
   },
   {
    "rk": 82,
@@ -658,7 +658,7 @@
    "conf": "West Coast",
    "w": 10,
    "l": 5,
-   "pr": 9.28
+   "pr": 9.34
   },
   {
    "rk": 83,
@@ -666,7 +666,7 @@
    "conf": "Big Ten",
    "w": 6,
    "l": 7,
-   "pr": 9.14
+   "pr": 9.32
   },
   {
    "rk": 84,
@@ -674,7 +674,7 @@
    "conf": "Pac-12",
    "w": 8,
    "l": 5,
-   "pr": 9.07
+   "pr": 9.19
   },
   {
    "rk": 85,
@@ -682,7 +682,7 @@
    "conf": "Pac-12",
    "w": 13,
    "l": 2,
-   "pr": 8.89
+   "pr": 9.11
   },
   {
    "rk": 86,
@@ -690,7 +690,7 @@
    "conf": "Big East",
    "w": 8,
    "l": 6,
-   "pr": 8.43
+   "pr": 8.71
   },
   {
    "rk": 87,
@@ -698,10 +698,18 @@
    "conf": "Pac-12",
    "w": 13,
    "l": 2,
-   "pr": 8.33
+   "pr": 8.44
   },
   {
    "rk": 88,
+   "team": "Tulsa",
+   "conf": "American Athletic",
+   "w": 8,
+   "l": 4,
+   "pr": 8.34
+  },
+  {
+   "rk": 89,
    "team": "Stanford",
    "conf": "ACC",
    "w": 10,
@@ -709,28 +717,20 @@
    "pr": 8.15
   },
   {
-   "rk": 89,
-   "team": "Tulsa",
-   "conf": "American Athletic",
-   "w": 8,
-   "l": 4,
-   "pr": 8.09
-  },
-  {
    "rk": 90,
-   "team": "Seattle",
-   "conf": "West Coast",
-   "w": 10,
-   "l": 3,
-   "pr": 7.56
-  },
-  {
-   "rk": 91,
    "team": "Georgetown",
    "conf": "Big East",
    "w": 9,
    "l": 5,
-   "pr": 7.44
+   "pr": 7.61
+  },
+  {
+   "rk": 91,
+   "team": "Seattle",
+   "conf": "West Coast",
+   "w": 10,
+   "l": 3,
+   "pr": 7.42
   },
   {
    "rk": 92,
@@ -738,7 +738,7 @@
    "conf": "Atlantic 10",
    "w": 12,
    "l": 2,
-   "pr": 7.28
+   "pr": 7.36
   },
   {
    "rk": 93,
@@ -746,7 +746,7 @@
    "conf": "ACC",
    "w": 7,
    "l": 7,
-   "pr": 6.99
+   "pr": 7.04
   },
   {
    "rk": 94,
@@ -758,43 +758,43 @@
   },
   {
    "rk": 95,
-   "team": "Washington",
-   "conf": "Big Ten",
-   "w": 6,
-   "l": 6,
-   "pr": 6.6
-  },
-  {
-   "rk": 96,
-   "team": "UC Santa Barbara",
-   "conf": "Big West",
-   "w": 8,
-   "l": 2,
-   "pr": 6.56
-  },
-  {
-   "rk": 97,
    "team": "South Florida",
    "conf": "American Athletic",
    "w": 9,
    "l": 5,
-   "pr": 6.5
+   "pr": 6.68
   },
   {
-   "rk": 98,
+   "rk": 96,
    "team": "Boston College",
    "conf": "ACC",
    "w": 11,
    "l": 3,
-   "pr": 6.43
+   "pr": 6.64
   },
   {
-   "rk": 99,
+   "rk": 97,
+   "team": "Washington",
+   "conf": "Big Ten",
+   "w": 6,
+   "l": 6,
+   "pr": 6.63
+  },
+  {
+   "rk": 98,
    "team": "George Mason",
    "conf": "Atlantic 10",
    "w": 11,
    "l": 2,
-   "pr": 6.42
+   "pr": 6.6
+  },
+  {
+   "rk": 99,
+   "team": "UC Santa Barbara",
+   "conf": "Big West",
+   "w": 8,
+   "l": 2,
+   "pr": 6.41
   },
   {
    "rk": 100,
@@ -802,7 +802,7 @@
    "conf": "Pac-12",
    "w": 9,
    "l": 5,
-   "pr": 6.02
+   "pr": 5.95
   },
   {
    "rk": 101,
@@ -810,39 +810,39 @@
    "conf": "Southern",
    "w": 9,
    "l": 3,
-   "pr": 5.38
+   "pr": 5.7
   },
   {
    "rk": 102,
-   "team": "UC Irvine",
-   "conf": "Big West",
-   "w": 7,
-   "l": 3,
-   "pr": 5.25
-  },
-  {
-   "rk": 103,
-   "team": "UNC Wilmington",
-   "conf": "Coastal Athletic",
-   "w": 10,
-   "l": 1,
-   "pr": 5.14
-  },
-  {
-   "rk": 104,
-   "team": "Western Kentucky",
-   "conf": "Conference USA",
-   "w": 7,
-   "l": 4,
-   "pr": 5.1
-  },
-  {
-   "rk": 105,
    "team": "Kansas St.",
    "conf": "Big 12",
    "w": 7,
    "l": 6,
-   "pr": 5.05
+   "pr": 5.14
+  },
+  {
+   "rk": 103,
+   "team": "UC Irvine",
+   "conf": "Big West",
+   "w": 7,
+   "l": 3,
+   "pr": 5.12
+  },
+  {
+   "rk": 104,
+   "team": "UNC Wilmington",
+   "conf": "Coastal Athletic",
+   "w": 10,
+   "l": 1,
+   "pr": 5.09
+  },
+  {
+   "rk": 105,
+   "team": "Western Kentucky",
+   "conf": "Conference USA",
+   "w": 7,
+   "l": 4,
+   "pr": 5.08
   },
   {
    "rk": 106,
@@ -850,7 +850,7 @@
    "conf": "Mid-American",
    "w": 6,
    "l": 3,
-   "pr": 5.01
+   "pr": 4.91
   },
   {
    "rk": 107,
@@ -858,7 +858,7 @@
    "conf": "American Athletic",
    "w": 11,
    "l": 2,
-   "pr": 4.83
+   "pr": 4.89
   },
   {
    "rk": 108,
@@ -866,7 +866,7 @@
    "conf": "Big Ten",
    "w": 9,
    "l": 5,
-   "pr": 4.59
+   "pr": 4.81
   },
   {
    "rk": 109,
@@ -874,10 +874,18 @@
    "conf": "Mid-American",
    "w": 9,
    "l": 2,
-   "pr": 4.45
+   "pr": 4.79
   },
   {
    "rk": 110,
+   "team": "UNLV",
+   "conf": "Mountain West",
+   "w": 7,
+   "l": 6,
+   "pr": 4.51
+  },
+  {
+   "rk": 111,
    "team": "Illinois St.",
    "conf": "Missouri Valley",
    "w": 6,
@@ -885,36 +893,28 @@
    "pr": 4.44
   },
   {
-   "rk": 111,
-   "team": "UNLV",
-   "conf": "Mountain West",
-   "w": 7,
-   "l": 6,
-   "pr": 4.41
-  },
-  {
    "rk": 112,
    "team": "Dayton",
    "conf": "Atlantic 10",
    "w": 7,
    "l": 7,
-   "pr": 4.41
+   "pr": 4.44
   },
   {
    "rk": 113,
-   "team": "McNeese",
-   "conf": "Southland",
-   "w": 9,
-   "l": 2,
-   "pr": 4.37
-  },
-  {
-   "rk": 114,
    "team": "Saint Joseph's",
    "conf": "Atlantic 10",
    "w": 10,
    "l": 2,
-   "pr": 4.22
+   "pr": 4.29
+  },
+  {
+   "rk": 114,
+   "team": "McNeese",
+   "conf": "Southland",
+   "w": 9,
+   "l": 2,
+   "pr": 4.18
   },
   {
    "rk": 115,
@@ -922,7 +922,7 @@
    "conf": "Sun Belt",
    "w": 9,
    "l": 4,
-   "pr": 3.46
+   "pr": 3.6
   },
   {
    "rk": 116,
@@ -930,7 +930,7 @@
    "conf": "Big Sky",
    "w": 4,
    "l": 6,
-   "pr": 3.45
+   "pr": 3.58
   },
   {
    "rk": 117,
@@ -938,7 +938,7 @@
    "conf": "Horizon League",
    "w": 7,
    "l": 5,
-   "pr": 3.41
+   "pr": 3.43
   },
   {
    "rk": 118,
@@ -946,7 +946,7 @@
    "conf": "Conference USA",
    "w": 7,
    "l": 5,
-   "pr": 3.29
+   "pr": 3.37
   },
   {
    "rk": 119,
@@ -954,18 +954,10 @@
    "conf": "Atlantic 10",
    "w": 7,
    "l": 5,
-   "pr": 3.16
+   "pr": 3.2
   },
   {
    "rk": 120,
-   "team": "Sam Houston St.",
-   "conf": "Conference USA",
-   "w": 5,
-   "l": 6,
-   "pr": 2.75
-  },
-  {
-   "rk": 121,
    "team": "San Diego",
    "conf": "West Coast",
    "w": 9,
@@ -973,52 +965,60 @@
    "pr": 2.74
   },
   {
-   "rk": 122,
+   "rk": 121,
    "team": "Richmond",
    "conf": "Atlantic 10",
    "w": 8,
    "l": 5,
-   "pr": 2.68
+   "pr": 2.69
   },
   {
-   "rk": 123,
-   "team": "Rhode Island",
-   "conf": "Atlantic 10",
-   "w": 10,
-   "l": 2,
-   "pr": 2.61
-  },
-  {
-   "rk": 124,
-   "team": "Illinois Chicago",
-   "conf": "Missouri Valley",
-   "w": 8,
-   "l": 4,
-   "pr": 2.58
-  },
-  {
-   "rk": 125,
-   "team": "Fordham",
-   "conf": "Atlantic 10",
-   "w": 10,
-   "l": 2,
-   "pr": 2.41
-  },
-  {
-   "rk": 126,
+   "rk": 122,
    "team": "Central Arkansas",
    "conf": "United Athletic",
    "w": 6,
    "l": 4,
-   "pr": 2.38
+   "pr": 2.65
   },
   {
-   "rk": 127,
+   "rk": 123,
+   "team": "Illinois Chicago",
+   "conf": "Missouri Valley",
+   "w": 8,
+   "l": 4,
+   "pr": 2.61
+  },
+  {
+   "rk": 124,
+   "team": "Rhode Island",
+   "conf": "Atlantic 10",
+   "w": 10,
+   "l": 2,
+   "pr": 2.5
+  },
+  {
+   "rk": 125,
+   "team": "Sam Houston St.",
+   "conf": "Conference USA",
+   "w": 5,
+   "l": 6,
+   "pr": 2.43
+  },
+  {
+   "rk": 126,
    "team": "Kennesaw St.",
    "conf": "Conference USA",
    "w": 7,
    "l": 3,
-   "pr": 2.33
+   "pr": 2.38
+  },
+  {
+   "rk": 127,
+   "team": "Fordham",
+   "conf": "Atlantic 10",
+   "w": 10,
+   "l": 2,
+   "pr": 2.37
   },
   {
    "rk": 128,
@@ -1026,7 +1026,7 @@
    "conf": "Big Ten",
    "w": 6,
    "l": 7,
-   "pr": 2.28
+   "pr": 2.23
   },
   {
    "rk": 129,
@@ -1042,7 +1042,7 @@
    "conf": "American Athletic",
    "w": 7,
    "l": 5,
-   "pr": 1.91
+   "pr": 1.99
   },
   {
    "rk": 131,
@@ -1050,26 +1050,18 @@
    "conf": "Southern",
    "w": 9,
    "l": 3,
-   "pr": 1.84
+   "pr": 1.74
   },
   {
    "rk": 132,
-   "team": "Kent St.",
-   "conf": "Mid-American",
-   "w": 8,
-   "l": 3,
-   "pr": 1.79
-  },
-  {
-   "rk": 133,
    "team": "Arkansas St.",
    "conf": "Sun Belt",
    "w": 10,
    "l": 3,
-   "pr": 1.74
+   "pr": 1.67
   },
   {
-   "rk": 134,
+   "rk": 133,
    "team": "Old Dominion",
    "conf": "Sun Belt",
    "w": 8,
@@ -1077,20 +1069,28 @@
    "pr": 1.62
   },
   {
-   "rk": 135,
-   "team": "Temple",
-   "conf": "American Athletic",
-   "w": 7,
-   "l": 6,
-   "pr": 1.52
-  },
-  {
-   "rk": 136,
+   "rk": 134,
    "team": "San Francisco",
    "conf": "West Coast",
    "w": 8,
    "l": 6,
-   "pr": 1.49
+   "pr": 1.59
+  },
+  {
+   "rk": 135,
+   "team": "Kent St.",
+   "conf": "Mid-American",
+   "w": 8,
+   "l": 3,
+   "pr": 1.58
+  },
+  {
+   "rk": 136,
+   "team": "Temple",
+   "conf": "American Athletic",
+   "w": 7,
+   "l": 6,
+   "pr": 1.56
   },
   {
    "rk": 137,
@@ -1098,7 +1098,7 @@
    "conf": "Sun Belt",
    "w": 7,
    "l": 5,
-   "pr": 1.32
+   "pr": 1.46
   },
   {
    "rk": 138,
@@ -1106,7 +1106,7 @@
    "conf": "West Coast",
    "w": 8,
    "l": 4,
-   "pr": 1.32
+   "pr": 1.34
   },
   {
    "rk": 139,
@@ -1114,7 +1114,7 @@
    "conf": "West Coast",
    "w": 8,
    "l": 5,
-   "pr": 1.1
+   "pr": 1.04
   },
   {
    "rk": 140,
@@ -1122,7 +1122,7 @@
    "conf": "Big West",
    "w": 6,
    "l": 4,
-   "pr": 0.86
+   "pr": 1.02
   },
   {
    "rk": 141,
@@ -1135,43 +1135,43 @@
   },
   {
    "rk": 142,
-   "team": "Penn",
-   "conf": "Ivy League",
-   "w": 8,
-   "l": 4,
-   "pr": 0.64
-  },
-  {
-   "rk": 143,
-   "team": "Belmont",
-   "conf": "Missouri Valley",
-   "w": 7,
-   "l": 5,
-   "pr": 0.6
-  },
-  {
-   "rk": 144,
    "team": "Portland St.",
    "conf": "Big Sky",
    "w": 5,
    "l": 5,
-   "pr": 0.53
+   "pr": 0.58
   },
   {
-   "rk": 145,
-   "team": "Drake",
-   "conf": "Missouri Valley",
-   "w": 7,
-   "l": 6,
-   "pr": 0.46
-  },
-  {
-   "rk": 146,
+   "rk": 143,
    "team": "Tennessee St.",
    "conf": "Ohio Valley",
    "w": 4,
    "l": 4,
-   "pr": 0.41
+   "pr": 0.57
+  },
+  {
+   "rk": 144,
+   "team": "Penn",
+   "conf": "Ivy League",
+   "w": 8,
+   "l": 4,
+   "pr": 0.55
+  },
+  {
+   "rk": 145,
+   "team": "Valparaiso",
+   "conf": "Missouri Valley",
+   "w": 7,
+   "l": 4,
+   "pr": 0.39
+  },
+  {
+   "rk": 146,
+   "team": "Drake",
+   "conf": "Missouri Valley",
+   "w": 7,
+   "l": 6,
+   "pr": 0.39
   },
   {
    "rk": 147,
@@ -1183,35 +1183,35 @@
   },
   {
    "rk": 148,
-   "team": "Valparaiso",
+   "team": "Belmont",
    "conf": "Missouri Valley",
    "w": 7,
-   "l": 4,
-   "pr": 0.34
+   "l": 5,
+   "pr": 0.38
   },
   {
    "rk": 149,
-   "team": "Georgia Tech",
-   "conf": "ACC",
-   "w": 8,
-   "l": 6,
-   "pr": 0.34
-  },
-  {
-   "rk": 150,
-   "team": "San Jose St.",
-   "conf": "Mountain West",
-   "w": 8,
-   "l": 5,
-   "pr": 0.33
-  },
-  {
-   "rk": 151,
    "team": "Marshall",
    "conf": "Sun Belt",
    "w": 6,
    "l": 6,
-   "pr": 0.32
+   "pr": 0.37
+  },
+  {
+   "rk": 150,
+   "team": "Georgia Tech",
+   "conf": "ACC",
+   "w": 8,
+   "l": 6,
+   "pr": 0.36
+  },
+  {
+   "rk": 151,
+   "team": "San Jose St.",
+   "conf": "Mountain West",
+   "w": 8,
+   "l": 5,
+   "pr": 0.24
   },
   {
    "rk": 152,
@@ -1219,39 +1219,39 @@
    "conf": "Summit League",
    "w": 7,
    "l": 8,
-   "pr": 0.26
+   "pr": 0.2
   },
   {
    "rk": 153,
-   "team": "Utah",
-   "conf": "Big 12",
-   "w": 7,
-   "l": 6,
-   "pr": 0.1
-  },
-  {
-   "rk": 154,
    "team": "Western Michigan",
    "conf": "Mid-American",
    "w": 6,
    "l": 4,
-   "pr": 0.04
+   "pr": -0.0
   },
   {
-   "rk": 155,
+   "rk": 154,
    "team": "Charleston",
    "conf": "Coastal Athletic",
    "w": 5,
    "l": 6,
-   "pr": 0.04
+   "pr": -0.01
+  },
+  {
+   "rk": 155,
+   "team": "Delaware",
+   "conf": "Conference USA",
+   "w": 6,
+   "l": 5,
+   "pr": -0.05
   },
   {
    "rk": 156,
-   "team": "Hawaii",
-   "conf": "Mountain West",
-   "w": 6,
-   "l": 4,
-   "pr": -0.06
+   "team": "Utah",
+   "conf": "Big 12",
+   "w": 7,
+   "l": 6,
+   "pr": -0.07
   },
   {
    "rk": 157,
@@ -1259,7 +1259,7 @@
    "conf": "Pac-12",
    "w": 5,
    "l": 9,
-   "pr": -0.07
+   "pr": -0.27
   },
   {
    "rk": 158,
@@ -1267,15 +1267,15 @@
    "conf": "Missouri Valley",
    "w": 6,
    "l": 6,
-   "pr": -0.22
+   "pr": -0.27
   },
   {
    "rk": 159,
-   "team": "Delaware",
-   "conf": "Conference USA",
+   "team": "Hawaii",
+   "conf": "Mountain West",
    "w": 6,
-   "l": 5,
-   "pr": -0.24
+   "l": 4,
+   "pr": -0.31
   },
   {
    "rk": 160,
@@ -1283,10 +1283,18 @@
    "conf": "Conference USA",
    "w": 7,
    "l": 4,
-   "pr": -0.49
+   "pr": -0.35
   },
   {
    "rk": 161,
+   "team": "Eastern Michigan",
+   "conf": "Mid-American",
+   "w": 6,
+   "l": 5,
+   "pr": -0.5
+  },
+  {
+   "rk": 162,
    "team": "Siena",
    "conf": "Metro Atlantic",
    "w": 10,
@@ -1294,44 +1302,36 @@
    "pr": -0.55
   },
   {
-   "rk": 162,
-   "team": "Eastern Michigan",
-   "conf": "Mid-American",
-   "w": 6,
-   "l": 5,
-   "pr": -0.61
-  },
-  {
    "rk": 163,
-   "team": "UTEP",
-   "conf": "Mountain West",
-   "w": 7,
-   "l": 4,
-   "pr": -0.77
-  },
-  {
-   "rk": 164,
-   "team": "Towson",
-   "conf": "Coastal Athletic",
-   "w": 6,
-   "l": 6,
-   "pr": -0.81
-  },
-  {
-   "rk": 165,
    "team": "Columbia",
    "conf": "Ivy League",
    "w": 8,
    "l": 4,
-   "pr": -0.83
+   "pr": -0.84
   },
   {
-   "rk": 166,
+   "rk": 164,
+   "team": "UTEP",
+   "conf": "Mountain West",
+   "w": 7,
+   "l": 4,
+   "pr": -0.88
+  },
+  {
+   "rk": 165,
    "team": "Massachusetts",
    "conf": "Mid-American",
    "w": 6,
    "l": 5,
-   "pr": -0.94
+   "pr": -0.89
+  },
+  {
+   "rk": 166,
+   "team": "Towson",
+   "conf": "Coastal Athletic",
+   "w": 6,
+   "l": 6,
+   "pr": -0.9
   },
   {
    "rk": 167,
@@ -1339,122 +1339,75 @@
    "conf": "Coastal Athletic",
    "w": 7,
    "l": 4,
-   "pr": -1.09
+   "pr": -1.0
   },
   {
    "rk": 168,
-   "team": "Middle Tennessee",
-   "conf": "Conference USA",
-   "w": 6,
-   "l": 5,
-   "pr": -1.17
-  },
-  {
-   "rk": 169,
-   "team": "Florida Atlantic",
-   "conf": "American Athletic",
-   "w": 5,
-   "l": 6,
-   "pr": -1.21
-  },
-  {
-   "rk": 170,
-   "team": "William & Mary",
-   "conf": "Coastal Athletic",
-   "w": 6,
-   "l": 5,
-   "pr": -1.26
-  },
-  {
-   "rk": 171,
-   "team": "Louisiana Tech",
-   "conf": "Sun Belt",
-   "w": 8,
-   "l": 5,
-   "pr": -1.4
-  },
-  {
-   "rk": 172,
-   "team": "Rice",
-   "conf": "American Athletic",
-   "w": 7,
-   "l": 5,
-   "pr": -1.45
-  },
-  {
-   "rk": 173,
    "team": "Tennessee Martin",
    "conf": "Ohio Valley",
    "w": 5,
    "l": 7,
-   "pr": -1.48
+   "pr": -1.23
   },
   {
-   "rk": 174,
+   "rk": 169,
+   "team": "Middle Tennessee",
+   "conf": "Conference USA",
+   "w": 6,
+   "l": 5,
+   "pr": -1.25
+  },
+  {
+   "rk": 170,
+   "team": "Louisiana Tech",
+   "conf": "Sun Belt",
+   "w": 8,
+   "l": 5,
+   "pr": -1.41
+  },
+  {
+   "rk": 171,
    "team": "Northern Illinois",
    "conf": "Horizon League",
    "w": 8,
+   "l": 5,
+   "pr": -1.45
+  },
+  {
+   "rk": 172,
+   "team": "Florida Atlantic",
+   "conf": "American Athletic",
+   "w": 5,
+   "l": 6,
+   "pr": -1.49
+  },
+  {
+   "rk": 173,
+   "team": "Rice",
+   "conf": "American Athletic",
+   "w": 7,
+   "l": 5,
+   "pr": -1.52
+  },
+  {
+   "rk": 174,
+   "team": "William & Mary",
+   "conf": "Coastal Athletic",
+   "w": 6,
    "l": 5,
    "pr": -1.52
   },
   {
    "rk": 175,
-   "team": "Princeton",
-   "conf": "Ivy League",
-   "w": 6,
-   "l": 6,
-   "pr": -1.58
+   "team": "East Tennessee St.",
+   "short": "E. Tenn. St.",
+   "conf": "Southern",
+   "w": 8,
+   "l": 5,
+   "pr": -1.7
   },
   {
    "rk": 176,
-   "team": "Duquesne",
-   "conf": "Atlantic 10",
-   "w": 7,
-   "l": 5,
-   "pr": -1.61
-  },
-  {
-   "rk": 177,
-   "team": "Toledo",
-   "conf": "Mid-American",
-   "w": 6,
-   "l": 6,
-   "pr": -1.61
-  },
-  {
-   "rk": 178,
-   "team": "Yale",
-   "conf": "Ivy League",
-   "w": 5,
-   "l": 6,
-   "pr": -1.65
-  },
-  {
-   "rk": 179,
-   "team": "Loyola Marymount",
-   "conf": "West Coast",
-   "w": 6,
-   "l": 8,
-   "pr": -1.66
-  },
-  {
-   "rk": 180,
-   "team": "Utah Valley",
-   "conf": "Big West",
-   "w": 5,
-   "l": 5,
-   "pr": -1.68
-  },
-  {
-   "rk": 181,
-   "team": "New Mexico St.",
-   "conf": "Conference USA",
-   "w": 2,
-   "l": 8,
-   "pr": -1.69
-  },
-  {
-   "rk": 182,
    "team": "Colgate",
    "conf": "Patriot League",
    "w": 5,
@@ -1462,56 +1415,87 @@
    "pr": -1.71
   },
   {
-   "rk": 183,
-   "team": "East Tennessee St.",
-   "short": "E. Tenn. St.",
-   "conf": "Southern",
-   "w": 8,
-   "l": 5,
-   "pr": -1.72
+   "rk": 177,
+   "team": "New Mexico St.",
+   "conf": "Conference USA",
+   "w": 2,
+   "l": 8,
+   "pr": -1.75
   },
   {
-   "rk": 184,
-   "team": "South Dakota St.",
-   "conf": "Summit League",
-   "w": 8,
-   "l": 4,
-   "pr": -1.78
+   "rk": 178,
+   "team": "Princeton",
+   "conf": "Ivy League",
+   "w": 6,
+   "l": 6,
+   "pr": -1.75
   },
   {
-   "rk": 185,
-   "team": "Boston University",
-   "conf": "Patriot League",
-   "w": 8,
-   "l": 4,
-   "pr": -1.86
+   "rk": 179,
+   "team": "Toledo",
+   "conf": "Mid-American",
+   "w": 6,
+   "l": 6,
+   "pr": -1.75
   },
   {
-   "rk": 186,
+   "rk": 180,
    "team": "Lamar",
    "conf": "Southland",
    "w": 5,
    "l": 6,
-   "pr": -1.88
+   "pr": -1.8
   },
   {
-   "rk": 187,
+   "rk": 181,
+   "team": "Loyola Marymount",
+   "conf": "West Coast",
+   "w": 6,
+   "l": 8,
+   "pr": -1.82
+  },
+  {
+   "rk": 182,
+   "team": "Boston University",
+   "conf": "Patriot League",
+   "w": 8,
+   "l": 4,
+   "pr": -1.82
+  },
+  {
+   "rk": 183,
    "team": "Bethune Cookman",
    "conf": "SWAC",
    "w": 1,
    "l": 11,
-   "pr": -1.94
+   "pr": -1.83
   },
   {
-   "rk": 188,
-   "team": "Queens",
-   "conf": "ASUN",
+   "rk": 184,
+   "team": "Yale",
+   "conf": "Ivy League",
+   "w": 5,
+   "l": 6,
+   "pr": -1.85
+  },
+  {
+   "rk": 185,
+   "team": "South Dakota St.",
+   "conf": "Summit League",
    "w": 8,
-   "l": 8,
-   "pr": -1.99
+   "l": 4,
+   "pr": -1.91
   },
   {
-   "rk": 189,
+   "rk": 186,
+   "team": "Utah Valley",
+   "conf": "Big West",
+   "w": 5,
+   "l": 5,
+   "pr": -1.96
+  },
+  {
+   "rk": 187,
    "team": "Campbell",
    "conf": "Coastal Athletic",
    "w": 6,
@@ -1519,12 +1503,28 @@
    "pr": -2.01
   },
   {
+   "rk": 188,
+   "team": "Duquesne",
+   "conf": "Atlantic 10",
+   "w": 7,
+   "l": 5,
+   "pr": -2.04
+  },
+  {
+   "rk": 189,
+   "team": "Queens",
+   "conf": "ASUN",
+   "w": 8,
+   "l": 8,
+   "pr": -2.05
+  },
+  {
    "rk": 190,
-   "team": "Bowling Green",
-   "conf": "Mid-American",
-   "w": 5,
+   "team": "Oral Roberts",
+   "conf": "Summit League",
+   "w": 4,
    "l": 6,
-   "pr": -2.21
+   "pr": -2.22
   },
   {
    "rk": 191,
@@ -1532,7 +1532,7 @@
    "conf": "Big West",
    "w": 5,
    "l": 5,
-   "pr": -2.24
+   "pr": -2.27
   },
   {
    "rk": 192,
@@ -1540,23 +1540,23 @@
    "conf": "American Athletic",
    "w": 6,
    "l": 7,
-   "pr": -2.26
+   "pr": -2.47
   },
   {
    "rk": 193,
+   "team": "Houston Christian",
+   "conf": "Southland",
+   "w": 7,
+   "l": 4,
+   "pr": -2.48
+  },
+  {
+   "rk": 194,
    "team": "Fresno St.",
    "conf": "Pac-12",
    "w": 8,
    "l": 5,
-   "pr": -2.28
-  },
-  {
-   "rk": 194,
-   "team": "Oral Roberts",
-   "conf": "Summit League",
-   "w": 4,
-   "l": 6,
-   "pr": -2.34
+   "pr": -2.52
   },
   {
    "rk": 195,
@@ -1565,23 +1565,23 @@
    "conf": "Southland",
    "w": 5,
    "l": 6,
-   "pr": -2.53
-  },
-  {
-   "rk": 196,
-   "team": "Houston Christian",
-   "conf": "Southland",
-   "w": 7,
-   "l": 4,
    "pr": -2.58
   },
   {
-   "rk": 197,
-   "team": "Cornell",
-   "conf": "Ivy League",
+   "rk": 196,
+   "team": "Bowling Green",
+   "conf": "Mid-American",
    "w": 5,
-   "l": 5,
-   "pr": -2.88
+   "l": 6,
+   "pr": -2.66
+  },
+  {
+   "rk": 197,
+   "team": "Western Carolina",
+   "conf": "Southern",
+   "w": 3,
+   "l": 7,
+   "pr": -2.93
   },
   {
    "rk": 198,
@@ -1589,7 +1589,7 @@
    "conf": "Sun Belt",
    "w": 4,
    "l": 9,
-   "pr": -2.96
+   "pr": -2.99
   },
   {
    "rk": 199,
@@ -1597,7 +1597,7 @@
    "conf": "Patriot League",
    "w": 6,
    "l": 7,
-   "pr": -2.98
+   "pr": -3.03
   },
   {
    "rk": 200,
@@ -1605,15 +1605,15 @@
    "conf": "Conference USA",
    "w": 6,
    "l": 6,
-   "pr": -3.0
+   "pr": -3.07
   },
   {
    "rk": 201,
-   "team": "Western Carolina",
-   "conf": "Southern",
-   "w": 3,
-   "l": 7,
-   "pr": -3.0
+   "team": "Cornell",
+   "conf": "Ivy League",
+   "w": 5,
+   "l": 5,
+   "pr": -3.16
   },
   {
    "rk": 202,
@@ -1621,73 +1621,73 @@
    "conf": "American Athletic",
    "w": 6,
    "l": 7,
-   "pr": -3.14
+   "pr": -3.18
   },
   {
    "rk": 203,
+   "team": "Buffalo",
+   "conf": "Mid-American",
+   "w": 3,
+   "l": 8,
+   "pr": -3.18
+  },
+  {
+   "rk": 204,
    "team": "Cal St. Bakersfield",
    "short": "CS Bakersfield",
    "conf": "Big West",
    "w": 5,
    "l": 5,
-   "pr": -3.17
+   "pr": -3.28
   },
   {
-   "rk": 204,
+   "rk": 205,
    "team": "Mercer",
    "conf": "Southern",
    "w": 5,
    "l": 8,
-   "pr": -3.19
-  },
-  {
-   "rk": 205,
-   "team": "UC Davis",
-   "conf": "Mountain West",
-   "w": 7,
-   "l": 5,
-   "pr": -3.2
+   "pr": -3.33
   },
   {
    "rk": 206,
-   "team": "Buffalo",
-   "conf": "Mid-American",
-   "w": 3,
-   "l": 8,
-   "pr": -3.25
-  },
-  {
-   "rk": 207,
    "team": "Portland",
    "conf": "West Coast",
    "w": 5,
    "l": 8,
-   "pr": -3.42
+   "pr": -3.48
+  },
+  {
+   "rk": 207,
+   "team": "UC Davis",
+   "conf": "Mountain West",
+   "w": 7,
+   "l": 5,
+   "pr": -3.51
   },
   {
    "rk": 208,
+   "team": "Merrimack",
+   "conf": "Metro Atlantic",
+   "w": 5,
+   "l": 8,
+   "pr": -3.61
+  },
+  {
+   "rk": 209,
    "team": "Florida Gulf Coast",
    "short": "Fla. Gulf Coast",
    "conf": "ASUN",
    "w": 4,
    "l": 8,
-   "pr": -3.56
-  },
-  {
-   "rk": 209,
-   "team": "Merrimack",
-   "conf": "Metro Atlantic",
-   "w": 5,
-   "l": 8,
-   "pr": -3.58
+   "pr": -3.62
   },
   {
    "rk": 210,
-   "team": "Samford",
-   "conf": "Southern",
+   "team": "Elon",
+   "conf": "Coastal Athletic",
    "w": 5,
-   "l": 5,
-   "pr": -3.67
+   "l": 7,
+   "pr": -3.72
   },
   {
    "rk": 211,
@@ -1695,23 +1695,23 @@
    "conf": "Big Sky",
    "w": 2,
    "l": 8,
-   "pr": -3.7
+   "pr": -3.77
   },
   {
    "rk": 212,
-   "team": "Elon",
-   "conf": "Coastal Athletic",
+   "team": "Samford",
+   "conf": "Southern",
    "w": 5,
-   "l": 7,
-   "pr": -3.71
+   "l": 5,
+   "pr": -3.84
   },
   {
    "rk": 213,
-   "team": "Northern Iowa",
-   "conf": "Missouri Valley",
+   "team": "Northwestern St.",
+   "conf": "Southland",
    "w": 4,
-   "l": 8,
-   "pr": -3.8
+   "l": 7,
+   "pr": -3.88
   },
   {
    "rk": 214,
@@ -1720,95 +1720,95 @@
    "conf": "Southland",
    "w": 5,
    "l": 6,
-   "pr": -3.87
+   "pr": -3.95
   },
   {
    "rk": 215,
-   "team": "Northwestern St.",
-   "conf": "Southland",
+   "team": "Northern Iowa",
+   "conf": "Missouri Valley",
    "w": 4,
-   "l": 7,
-   "pr": -3.9
+   "l": 8,
+   "pr": -4.1
   },
   {
    "rk": 216,
-   "team": "Hofstra",
-   "conf": "Coastal Athletic",
-   "w": 3,
-   "l": 9,
-   "pr": -4.13
-  },
-  {
-   "rk": 217,
    "team": "Chattanooga",
    "conf": "Southern",
    "w": 5,
    "l": 6,
-   "pr": -4.14
+   "pr": -4.11
   },
   {
-   "rk": 218,
+   "rk": 217,
    "team": "Northeastern",
    "conf": "Coastal Athletic",
    "w": 5,
    "l": 9,
-   "pr": -4.16
+   "pr": -4.15
+  },
+  {
+   "rk": 218,
+   "team": "Hofstra",
+   "conf": "Coastal Athletic",
+   "w": 3,
+   "l": 9,
+   "pr": -4.27
   },
   {
    "rk": 219,
-   "team": "Cal Poly",
-   "conf": "Big West",
-   "w": 2,
-   "l": 8,
-   "pr": -4.26
-  },
-  {
-   "rk": 220,
-   "team": "Howard",
-   "conf": "MEAC",
-   "w": 7,
-   "l": 7,
-   "pr": -4.43
-  },
-  {
-   "rk": 221,
    "team": "Evansville",
    "conf": "Missouri Valley",
    "w": 5,
    "l": 6,
-   "pr": -4.49
+   "pr": -4.44
   },
   {
-   "rk": 222,
-   "team": "Denver",
-   "conf": "West Coast",
-   "w": 4,
-   "l": 9,
-   "pr": -4.56
+   "rk": 220,
+   "team": "Cal Poly",
+   "conf": "Big West",
+   "w": 2,
+   "l": 8,
+   "pr": -4.47
   },
   {
-   "rk": 223,
+   "rk": 221,
    "team": "Presbyterian",
    "conf": "Big South",
    "w": 4,
    "l": 8,
-   "pr": -4.62
+   "pr": -4.51
   },
   {
-   "rk": 224,
-   "team": "La Salle",
-   "conf": "Atlantic 10",
-   "w": 6,
-   "l": 6,
-   "pr": -4.62
-  },
-  {
-   "rk": 225,
+   "rk": 222,
    "team": "Radford",
    "conf": "Big South",
    "w": 4,
    "l": 8,
-   "pr": -4.63
+   "pr": -4.55
+  },
+  {
+   "rk": 223,
+   "team": "Denver",
+   "conf": "West Coast",
+   "w": 4,
+   "l": 9,
+   "pr": -4.62
+  },
+  {
+   "rk": 224,
+   "team": "Howard",
+   "conf": "MEAC",
+   "w": 7,
+   "l": 7,
+   "pr": -4.69
+  },
+  {
+   "rk": 225,
+   "team": "La Salle",
+   "conf": "Atlantic 10",
+   "w": 6,
+   "l": 6,
+   "pr": -4.72
   },
   {
    "rk": 226,
@@ -1816,7 +1816,7 @@
    "conf": "America East",
    "w": 4,
    "l": 10,
-   "pr": -4.82
+   "pr": -4.94
   },
   {
    "rk": 227,
@@ -1824,7 +1824,7 @@
    "conf": "Big Sky",
    "w": 3,
    "l": 7,
-   "pr": -4.86
+   "pr": -4.97
   },
   {
    "rk": 228,
@@ -1832,7 +1832,7 @@
    "conf": "Big Sky",
    "w": 2,
    "l": 8,
-   "pr": -4.87
+   "pr": -4.99
   },
   {
    "rk": 229,
@@ -1840,72 +1840,72 @@
    "conf": "Sun Belt",
    "w": 6,
    "l": 7,
-   "pr": -4.93
+   "pr": -5.01
   },
   {
    "rk": 230,
-   "team": "UC San Diego",
-   "conf": "Big West",
-   "w": 3,
-   "l": 7,
-   "pr": -5.2
+   "team": "Youngstown St.",
+   "conf": "Horizon League",
+   "w": 5,
+   "l": 6,
+   "pr": -5.38
   },
   {
    "rk": 231,
+   "team": "Utah Tech",
+   "conf": "Big Sky",
+   "w": 4,
+   "l": 7,
+   "pr": -5.38
+  },
+  {
+   "rk": 232,
+   "team": "Longwood",
+   "conf": "Big South",
+   "w": 6,
+   "l": 7,
+   "pr": -5.39
+  },
+  {
+   "rk": 233,
+   "team": "Iona",
+   "conf": "Metro Atlantic",
+   "w": 6,
+   "l": 8,
+   "pr": -5.43
+  },
+  {
+   "rk": 234,
+   "team": "Louisiana",
+   "conf": "Sun Belt",
+   "w": 2,
+   "l": 9,
+   "pr": -5.52
+  },
+  {
+   "rk": 235,
+   "team": "Green Bay",
+   "conf": "Horizon League",
+   "w": 4,
+   "l": 8,
+   "pr": -5.55
+  },
+  {
+   "rk": 236,
+   "team": "UC Riverside",
+   "conf": "Big West",
+   "w": 2,
+   "l": 8,
+   "pr": -5.56
+  },
+  {
+   "rk": 237,
    "team": "Eastern Washington",
    "short": "E. Washington",
    "conf": "Big Sky",
    "w": 2,
    "l": 9,
-   "pr": -5.23
-  },
-  {
-   "rk": 232,
-   "team": "Iona",
-   "conf": "Metro Atlantic",
-   "w": 6,
-   "l": 8,
-   "pr": -5.25
-  },
-  {
-   "rk": 233,
-   "team": "Longwood",
-   "conf": "Big South",
-   "w": 6,
-   "l": 7,
-   "pr": -5.29
-  },
-  {
-   "rk": 234,
-   "team": "Utah Tech",
-   "conf": "Big Sky",
-   "w": 4,
-   "l": 7,
-   "pr": -5.29
-  },
-  {
-   "rk": 235,
-   "team": "Youngstown St.",
-   "conf": "Horizon League",
-   "w": 5,
-   "l": 6,
-   "pr": -5.31
-  },
-  {
-   "rk": 236,
-   "team": "Green Bay",
-   "conf": "Horizon League",
-   "w": 4,
-   "l": 8,
-   "pr": -5.42
-  },
-  {
-   "rk": 237,
-   "team": "UC Riverside",
-   "conf": "Big West",
-   "w": 2,
-   "l": 8,
-   "pr": -5.44
+   "pr": -5.59
   },
   {
    "rk": 238,
@@ -1913,82 +1913,58 @@
    "conf": "Coastal Athletic",
    "w": 7,
    "l": 6,
-   "pr": -5.44
+   "pr": -5.6
   },
   {
    "rk": 239,
-   "team": "UT Arlington",
-   "conf": "United Athletic",
-   "w": 4,
-   "l": 6,
-   "pr": -5.49
-  },
-  {
-   "rk": 240,
-   "team": "Louisiana",
-   "conf": "Sun Belt",
-   "w": 2,
-   "l": 9,
-   "pr": -5.56
-  },
-  {
-   "rk": 241,
-   "team": "Abilene Christian",
-   "conf": "United Athletic",
-   "w": 4,
-   "l": 6,
-   "pr": -5.7
-  },
-  {
-   "rk": 242,
    "team": "UMass Lowell",
    "conf": "America East",
    "w": 6,
    "l": 7,
-   "pr": -5.72
+   "pr": -5.61
+  },
+  {
+   "rk": 240,
+   "team": "UC San Diego",
+   "conf": "Big West",
+   "w": 3,
+   "l": 7,
+   "pr": -5.63
+  },
+  {
+   "rk": 241,
+   "team": "UT Arlington",
+   "conf": "United Athletic",
+   "w": 4,
+   "l": 6,
+   "pr": -5.67
+  },
+  {
+   "rk": 242,
+   "team": "Abilene Christian",
+   "conf": "United Athletic",
+   "w": 4,
+   "l": 6,
+   "pr": -5.88
   },
   {
    "rk": 243,
-   "team": "North Dakota St.",
-   "conf": "Summit League",
-   "w": 3,
-   "l": 12,
-   "pr": -5.72
-  },
-  {
-   "rk": 244,
-   "team": "Harvard",
-   "conf": "Ivy League",
-   "w": 1,
-   "l": 10,
-   "pr": -5.77
-  },
-  {
-   "rk": 245,
-   "team": "South Dakota",
-   "conf": "Summit League",
-   "w": 5,
-   "l": 8,
-   "pr": -5.95
-  },
-  {
-   "rk": 246,
-   "team": "Sacramento St.",
-   "conf": "Big West",
-   "w": 1,
-   "l": 8,
-   "pr": -5.95
-  },
-  {
-   "rk": 247,
    "team": "Indiana St.",
    "conf": "Missouri Valley",
    "w": 3,
    "l": 9,
-   "pr": -5.96
+   "pr": -5.89
   },
   {
-   "rk": 248,
+   "rk": 244,
+   "team": "North Dakota St.",
+   "conf": "Summit League",
+   "w": 3,
+   "l": 12,
+   "pr": -6.0
+  },
+  {
+   "rk": 245,
    "team": "Long Beach St.",
    "conf": "Big West",
    "w": 4,
@@ -1996,47 +1972,55 @@
    "pr": -6.03
   },
   {
-   "rk": 249,
-   "team": "Tarleton St.",
-   "conf": "United Athletic",
+   "rk": 246,
+   "team": "Harvard",
+   "conf": "Ivy League",
+   "w": 1,
+   "l": 10,
+   "pr": -6.04
+  },
+  {
+   "rk": 247,
+   "team": "South Dakota",
+   "conf": "Summit League",
    "w": 5,
-   "l": 5,
-   "pr": -6.04
-  },
-  {
-   "rk": 250,
-   "team": "Austin Peay",
-   "conf": "United Athletic",
-   "w": 2,
    "l": 8,
-   "pr": -6.04
+   "pr": -6.05
   },
   {
-   "rk": 251,
-   "team": "Bellarmine",
-   "conf": "ASUN",
-   "w": 6,
-   "l": 7,
-   "pr": -6.08
-  },
-  {
-   "rk": 252,
+   "rk": 248,
    "team": "Dartmouth",
    "conf": "Ivy League",
    "w": 4,
    "l": 6,
+   "pr": -6.05
+  },
+  {
+   "rk": 249,
+   "team": "Bellarmine",
+   "conf": "ASUN",
+   "w": 6,
+   "l": 7,
    "pr": -6.09
   },
   {
-   "rk": 253,
+   "rk": 250,
+   "team": "Sacramento St.",
+   "conf": "Big West",
+   "w": 1,
+   "l": 8,
+   "pr": -6.1
+  },
+  {
+   "rk": 251,
    "team": "IU Indy",
    "conf": "Horizon League",
    "w": 6,
    "l": 6,
-   "pr": -6.16
+   "pr": -6.13
   },
   {
-   "rk": 254,
+   "rk": 252,
    "team": "North Florida",
    "conf": "ASUN",
    "w": 6,
@@ -2044,36 +2028,52 @@
    "pr": -6.18
   },
   {
-   "rk": 255,
+   "rk": 253,
    "team": "South Alabama",
    "conf": "Sun Belt",
    "w": 6,
    "l": 7,
-   "pr": -6.2
+   "pr": -6.3
   },
   {
-   "rk": 256,
-   "team": "Fairfield",
-   "conf": "Metro Atlantic",
-   "w": 8,
-   "l": 4,
-   "pr": -6.25
-  },
-  {
-   "rk": 257,
+   "rk": 254,
    "team": "Wofford",
    "conf": "Southern",
    "w": 4,
    "l": 8,
-   "pr": -6.3
+   "pr": -6.32
+  },
+  {
+   "rk": 255,
+   "team": "Austin Peay",
+   "conf": "United Athletic",
+   "w": 2,
+   "l": 8,
+   "pr": -6.38
+  },
+  {
+   "rk": 256,
+   "team": "Tarleton St.",
+   "conf": "United Athletic",
+   "w": 5,
+   "l": 5,
+   "pr": -6.42
+  },
+  {
+   "rk": 257,
+   "team": "Grambling St.",
+   "conf": "SWAC",
+   "w": 5,
+   "l": 6,
+   "pr": -6.42
   },
   {
    "rk": 258,
-   "team": "Northern Colorado",
-   "conf": "Big Sky",
-   "w": 3,
-   "l": 7,
-   "pr": -6.32
+   "team": "Fairfield",
+   "conf": "Metro Atlantic",
+   "w": 8,
+   "l": 4,
+   "pr": -6.44
   },
   {
    "rk": 259,
@@ -2081,47 +2081,47 @@
    "conf": "American Athletic",
    "w": 4,
    "l": 8,
-   "pr": -6.41
+   "pr": -6.5
   },
   {
    "rk": 260,
-   "team": "Kansas City",
-   "conf": "Summit League",
-   "w": 7,
+   "team": "Northern Colorado",
+   "conf": "Big Sky",
+   "w": 3,
    "l": 7,
-   "pr": -6.56
-  },
-  {
-   "rk": 261,
-   "team": "Grambling St.",
-   "conf": "SWAC",
-   "w": 5,
-   "l": 6,
    "pr": -6.57
   },
   {
-   "rk": 262,
-   "team": "Troy",
-   "conf": "Sun Belt",
-   "w": 4,
-   "l": 8,
-   "pr": -6.64
-  },
-  {
-   "rk": 263,
+   "rk": 261,
    "team": "Jacksonville",
    "conf": "ASUN",
    "w": 1,
    "l": 10,
-   "pr": -6.68
+   "pr": -6.6
   },
   {
-   "rk": 264,
+   "rk": 262,
+   "team": "Kansas City",
+   "conf": "Summit League",
+   "w": 7,
+   "l": 7,
+   "pr": -6.71
+  },
+  {
+   "rk": 263,
    "team": "Air Force",
    "conf": "Mountain West",
    "w": 7,
    "l": 5,
-   "pr": -6.78
+   "pr": -6.77
+  },
+  {
+   "rk": 264,
+   "team": "Troy",
+   "conf": "Sun Belt",
+   "w": 4,
+   "l": 8,
+   "pr": -6.97
   },
   {
    "rk": 265,
@@ -2129,7 +2129,7 @@
    "conf": "United Athletic",
    "w": 3,
    "l": 9,
-   "pr": -6.91
+   "pr": -7.05
   },
   {
    "rk": 266,
@@ -2137,7 +2137,7 @@
    "conf": "Horizon League",
    "w": 1,
    "l": 12,
-   "pr": -7.07
+   "pr": -7.06
   },
   {
    "rk": 267,
@@ -2145,7 +2145,7 @@
    "conf": "Mid-American",
    "w": 3,
    "l": 8,
-   "pr": -7.1
+   "pr": -7.21
   },
   {
    "rk": 268,
@@ -2153,31 +2153,31 @@
    "conf": "Coastal Athletic",
    "w": 2,
    "l": 12,
-   "pr": -7.29
+   "pr": -7.47
   },
   {
    "rk": 269,
-   "team": "Northern Kentucky",
-   "conf": "Horizon League",
-   "w": 6,
-   "l": 6,
-   "pr": -7.3
-  },
-  {
-   "rk": 270,
-   "team": "Bradley",
-   "conf": "Missouri Valley",
-   "w": 2,
-   "l": 9,
-   "pr": -7.42
-  },
-  {
-   "rk": 271,
    "team": "SIUE",
    "conf": "Ohio Valley",
    "w": 3,
    "l": 8,
-   "pr": -7.45
+   "pr": -7.48
+  },
+  {
+   "rk": 270,
+   "team": "Northern Kentucky",
+   "conf": "Horizon League",
+   "w": 6,
+   "l": 6,
+   "pr": -7.58
+  },
+  {
+   "rk": 271,
+   "team": "Bradley",
+   "conf": "Missouri Valley",
+   "w": 2,
+   "l": 9,
+   "pr": -7.62
   },
   {
    "rk": 272,
@@ -2185,7 +2185,7 @@
    "conf": "Sun Belt",
    "w": 4,
    "l": 9,
-   "pr": -7.52
+   "pr": -7.66
   },
   {
    "rk": 273,
@@ -2194,23 +2194,23 @@
    "conf": "Northeast",
    "w": 6,
    "l": 6,
-   "pr": -7.77
+   "pr": -7.73
   },
   {
    "rk": 274,
-   "team": "Oakland",
-   "conf": "Horizon League",
-   "w": 1,
-   "l": 13,
-   "pr": -7.78
+   "team": "Morehead St.",
+   "conf": "Ohio Valley",
+   "w": 4,
+   "l": 8,
+   "pr": -7.81
   },
   {
    "rk": 275,
-   "team": "Nebraska Omaha",
-   "conf": "Summit League",
-   "w": 3,
-   "l": 9,
-   "pr": -7.78
+   "team": "Lehigh",
+   "conf": "Patriot League",
+   "w": 4,
+   "l": 7,
+   "pr": -7.94
   },
   {
    "rk": 276,
@@ -2218,23 +2218,23 @@
    "conf": "Southern",
    "w": 2,
    "l": 9,
-   "pr": -7.81
+   "pr": -7.95
   },
   {
    "rk": 277,
-   "team": "Cal Baptist",
-   "conf": "Big West",
-   "w": 5,
-   "l": 7,
-   "pr": -7.83
+   "team": "Oakland",
+   "conf": "Horizon League",
+   "w": 1,
+   "l": 13,
+   "pr": -7.98
   },
   {
    "rk": 278,
-   "team": "Morehead St.",
+   "team": "Lindenwood",
    "conf": "Ohio Valley",
-   "w": 4,
-   "l": 8,
-   "pr": -7.85
+   "w": 2,
+   "l": 9,
+   "pr": -8.02
   },
   {
    "rk": 279,
@@ -2243,31 +2243,31 @@
    "conf": "Southland",
    "w": 6,
    "l": 9,
-   "pr": -7.87
+   "pr": -8.02
   },
   {
    "rk": 280,
+   "team": "Nebraska Omaha",
+   "conf": "Summit League",
+   "w": 3,
+   "l": 9,
+   "pr": -8.05
+  },
+  {
+   "rk": 281,
+   "team": "Cal Baptist",
+   "conf": "Big West",
+   "w": 5,
+   "l": 7,
+   "pr": -8.12
+  },
+  {
+   "rk": 282,
    "team": "Lipscomb",
    "conf": "ASUN",
    "w": 3,
    "l": 11,
-   "pr": -7.9
-  },
-  {
-   "rk": 281,
-   "team": "Lehigh",
-   "conf": "Patriot League",
-   "w": 4,
-   "l": 7,
-   "pr": -7.91
-  },
-  {
-   "rk": 282,
-   "team": "Lindenwood",
-   "conf": "Ohio Valley",
-   "w": 2,
-   "l": 9,
-   "pr": -8.17
+   "pr": -8.18
   },
   {
    "rk": 283,
@@ -2276,23 +2276,23 @@
    "conf": "Big South",
    "w": 4,
    "l": 8,
-   "pr": -8.18
+   "pr": -8.2
   },
   {
    "rk": 284,
-   "team": "Winthrop",
-   "conf": "Big South",
-   "w": 1,
-   "l": 11,
-   "pr": -8.37
-  },
-  {
-   "rk": 285,
    "team": "Ball St.",
    "conf": "Mid-American",
    "w": 2,
    "l": 8,
-   "pr": -8.4
+   "pr": -8.46
+  },
+  {
+   "rk": 285,
+   "team": "Winthrop",
+   "conf": "Big South",
+   "w": 1,
+   "l": 11,
+   "pr": -8.48
   },
   {
    "rk": 286,
@@ -2300,7 +2300,7 @@
    "conf": "Ivy League",
    "w": 4,
    "l": 8,
-   "pr": -8.47
+   "pr": -8.61
   },
   {
    "rk": 287,
@@ -2308,31 +2308,31 @@
    "conf": "United Athletic",
    "w": 2,
    "l": 8,
-   "pr": -8.63
+   "pr": -8.73
   },
   {
    "rk": 288,
-   "team": "Bryant",
-   "conf": "America East",
-   "w": 4,
-   "l": 9,
-   "pr": -8.69
-  },
-  {
-   "rk": 289,
    "team": "Georgia Southern",
    "conf": "Sun Belt",
    "w": 4,
    "l": 10,
-   "pr": -8.7
+   "pr": -8.76
+  },
+  {
+   "rk": 289,
+   "team": "Lafayette",
+   "conf": "Patriot League",
+   "w": 3,
+   "l": 9,
+   "pr": -8.84
   },
   {
    "rk": 290,
-   "team": "Missouri St.",
-   "conf": "Conference USA",
-   "w": 2,
-   "l": 7,
-   "pr": -8.83
+   "team": "Bryant",
+   "conf": "America East",
+   "w": 4,
+   "l": 9,
+   "pr": -8.87
   },
   {
    "rk": 291,
@@ -2340,23 +2340,23 @@
    "conf": "Southern",
    "w": 4,
    "l": 6,
-   "pr": -8.9
+   "pr": -8.89
   },
   {
    "rk": 292,
-   "team": "Lafayette",
-   "conf": "Patriot League",
-   "w": 3,
-   "l": 9,
-   "pr": -8.92
-  },
-  {
-   "rk": 293,
    "team": "UTSA",
    "conf": "American Athletic",
    "w": 4,
    "l": 7,
-   "pr": -8.95
+   "pr": -9.06
+  },
+  {
+   "rk": 293,
+   "team": "Missouri St.",
+   "conf": "Conference USA",
+   "w": 2,
+   "l": 7,
+   "pr": -9.16
   },
   {
    "rk": 294,
@@ -2365,7 +2365,7 @@
    "conf": "Coastal Athletic",
    "w": 4,
    "l": 6,
-   "pr": -9.03
+   "pr": -9.24
   },
   {
    "rk": 295,
@@ -2373,40 +2373,40 @@
    "conf": "Summit League",
    "w": 6,
    "l": 8,
-   "pr": -9.11
+   "pr": -9.28
   },
   {
    "rk": 296,
-   "team": "LIU",
-   "conf": "Northeast",
-   "w": 2,
-   "l": 12,
-   "pr": -9.13
-  },
-  {
-   "rk": 297,
    "team": "Marist",
    "conf": "Metro Atlantic",
    "w": 3,
    "l": 8,
-   "pr": -9.14
+   "pr": -9.31
+  },
+  {
+   "rk": 297,
+   "team": "LIU",
+   "conf": "Northeast",
+   "w": 2,
+   "l": 12,
+   "pr": -9.32
   },
   {
    "rk": 298,
+   "team": "Southern Utah",
+   "conf": "Big Sky",
+   "w": 0,
+   "l": 11,
+   "pr": -9.34
+  },
+  {
+   "rk": 299,
    "team": "Southeast Missouri",
    "short": "SE Missouri",
    "conf": "Ohio Valley",
    "w": 3,
    "l": 8,
-   "pr": -9.17
-  },
-  {
-   "rk": 299,
-   "team": "Southern Utah",
-   "conf": "Big Sky",
-   "w": 0,
-   "l": 11,
-   "pr": -9.4
+   "pr": -9.45
   },
   {
    "rk": 300,
@@ -2414,7 +2414,7 @@
    "conf": "ASUN",
    "w": 1,
    "l": 10,
-   "pr": -9.45
+   "pr": -9.53
   },
   {
    "rk": 301,
@@ -2422,7 +2422,7 @@
    "conf": "Southland",
    "w": 3,
    "l": 9,
-   "pr": -9.77
+   "pr": -9.82
   },
   {
    "rk": 302,
@@ -2430,47 +2430,47 @@
    "conf": "Northeast",
    "w": 5,
    "l": 8,
-   "pr": -9.82
+   "pr": -9.84
   },
   {
    "rk": 303,
-   "team": "UNC Asheville",
-   "conf": "Big South",
-   "w": 3,
-   "l": 10,
-   "pr": -9.87
-  },
-  {
-   "rk": 304,
-   "team": "Purdue Fort Wayne",
-   "conf": "Horizon League",
-   "w": 4,
-   "l": 7,
-   "pr": -9.88
-  },
-  {
-   "rk": 305,
-   "team": "North Alabama",
-   "conf": "United Athletic",
-   "w": 3,
-   "l": 7,
-   "pr": -9.91
-  },
-  {
-   "rk": 306,
    "team": "Bucknell",
    "conf": "Patriot League",
    "w": 4,
    "l": 9,
-   "pr": -9.92
+   "pr": -9.89
   },
   {
-   "rk": 307,
+   "rk": 304,
    "team": "Stonehill",
    "conf": "Northeast",
    "w": 3,
    "l": 8,
-   "pr": -10.07
+   "pr": -9.95
+  },
+  {
+   "rk": 305,
+   "team": "UNC Asheville",
+   "conf": "Big South",
+   "w": 3,
+   "l": 10,
+   "pr": -10.03
+  },
+  {
+   "rk": 306,
+   "team": "Purdue Fort Wayne",
+   "conf": "Horizon League",
+   "w": 4,
+   "l": 7,
+   "pr": -10.09
+  },
+  {
+   "rk": 307,
+   "team": "The Citadel",
+   "conf": "Southern",
+   "w": 3,
+   "l": 8,
+   "pr": -10.15
   },
   {
    "rk": 308,
@@ -2478,58 +2478,50 @@
    "conf": "Metro Atlantic",
    "w": 6,
    "l": 7,
-   "pr": -10.1
+   "pr": -10.15
   },
   {
    "rk": 309,
-   "team": "The Citadel",
-   "conf": "Southern",
+   "team": "North Alabama",
+   "conf": "United Athletic",
    "w": 3,
-   "l": 8,
-   "pr": -10.18
+   "l": 7,
+   "pr": -10.16
   },
   {
    "rk": 310,
-   "team": "Weber St.",
-   "conf": "Big Sky",
-   "w": 3,
-   "l": 9,
-   "pr": -10.21
-  },
-  {
-   "rk": 311,
    "team": "Southern Indiana",
    "conf": "Ohio Valley",
    "w": 2,
    "l": 9,
-   "pr": -10.27
+   "pr": -10.24
   },
   {
-   "rk": 312,
-   "team": "Idaho St.",
+   "rk": 311,
+   "team": "Weber St.",
    "conf": "Big Sky",
-   "w": 2,
-   "l": 9,
-   "pr": -10.37
-  },
-  {
-   "rk": 313,
-   "team": "Southern",
-   "conf": "SWAC",
-   "w": 0,
-   "l": 11,
-   "pr": -10.41
-  },
-  {
-   "rk": 314,
-   "team": "Quinnipiac",
-   "conf": "Metro Atlantic",
    "w": 3,
    "l": 9,
    "pr": -10.52
   },
   {
-   "rk": 315,
+   "rk": 312,
+   "team": "Southern",
+   "conf": "SWAC",
+   "w": 0,
+   "l": 11,
+   "pr": -10.53
+  },
+  {
+   "rk": 313,
+   "team": "Idaho St.",
+   "conf": "Big Sky",
+   "w": 2,
+   "l": 9,
+   "pr": -10.56
+  },
+  {
+   "rk": 314,
    "team": "New Hampshire",
    "conf": "America East",
    "w": 5,
@@ -2537,214 +2529,222 @@
    "pr": -10.59
   },
   {
-   "rk": 316,
-   "team": "Alabama A&M",
-   "conf": "SWAC",
-   "w": 3,
-   "l": 7,
-   "pr": -10.61
-  },
-  {
-   "rk": 317,
-   "team": "West Georgia",
-   "conf": "United Athletic",
-   "w": 3,
-   "l": 8,
-   "pr": -10.63
-  },
-  {
-   "rk": 318,
+   "rk": 315,
    "team": "Wagner",
    "conf": "Northeast",
    "w": 2,
    "l": 9,
-   "pr": -10.75
+   "pr": -10.6
+  },
+  {
+   "rk": 316,
+   "team": "West Georgia",
+   "conf": "United Athletic",
+   "w": 3,
+   "l": 8,
+   "pr": -10.69
+  },
+  {
+   "rk": 317,
+   "team": "Alabama A&M",
+   "conf": "SWAC",
+   "w": 3,
+   "l": 7,
+   "pr": -10.69
+  },
+  {
+   "rk": 318,
+   "team": "Quinnipiac",
+   "conf": "Metro Atlantic",
+   "w": 3,
+   "l": 9,
+   "pr": -10.81
   },
   {
    "rk": 319,
-   "team": "Robert Morris",
-   "conf": "Horizon League",
-   "w": 2,
-   "l": 11,
-   "pr": -10.75
-  },
-  {
-   "rk": 320,
    "team": "Le Moyne",
    "conf": "Northeast",
    "w": 3,
    "l": 10,
-   "pr": -10.84
+   "pr": -10.9
+  },
+  {
+   "rk": 320,
+   "team": "Robert Morris",
+   "conf": "Horizon League",
+   "w": 2,
+   "l": 11,
+   "pr": -11.08
   },
   {
    "rk": 321,
-   "team": "UMBC",
-   "conf": "America East",
-   "w": 4,
-   "l": 9,
-   "pr": -11.13
-  },
-  {
-   "rk": 322,
-   "team": "Prairie View A&M",
-   "conf": "SWAC",
-   "w": 0,
-   "l": 9,
-   "pr": -11.23
-  },
-  {
-   "rk": 323,
-   "team": "Sacred Heart",
-   "conf": "Metro Atlantic",
-   "w": 3,
-   "l": 10,
-   "pr": -11.25
-  },
-  {
-   "rk": 324,
-   "team": "LSU New Orleans",
-   "conf": "Southland",
-   "w": 1,
-   "l": 10,
-   "pr": -11.26
-  },
-  {
-   "rk": 325,
    "team": "Army",
    "conf": "Patriot League",
    "w": 4,
    "l": 8,
-   "pr": -11.27
+   "pr": -11.24
   },
   {
-   "rk": 326,
-   "team": "Cleveland St.",
-   "conf": "Horizon League",
+   "rk": 322,
+   "team": "Sacred Heart",
+   "conf": "Metro Atlantic",
    "w": 3,
-   "l": 7,
-   "pr": -11.3
+   "l": 10,
+   "pr": -11.29
   },
   {
-   "rk": 327,
+   "rk": 323,
+   "team": "Prairie View A&M",
+   "conf": "SWAC",
+   "w": 0,
+   "l": 9,
+   "pr": -11.34
+  },
+  {
+   "rk": 324,
+   "team": "UMBC",
+   "conf": "America East",
+   "w": 4,
+   "l": 9,
+   "pr": -11.36
+  },
+  {
+   "rk": 325,
    "team": "Incarnate Word",
    "conf": "Southland",
    "w": 1,
    "l": 12,
-   "pr": -11.35
+   "pr": -11.44
   },
   {
-   "rk": 328,
-   "team": "Hampton",
-   "conf": "Coastal Athletic",
-   "w": 2,
-   "l": 9,
-   "pr": -11.37
-  },
-  {
-   "rk": 329,
-   "team": "Jackson St.",
-   "conf": "SWAC",
-   "w": 2,
-   "l": 11,
-   "pr": -11.53
-  },
-  {
-   "rk": 330,
-   "team": "Nicholls",
+   "rk": 326,
+   "team": "LSU New Orleans",
    "conf": "Southland",
-   "w": 2,
+   "w": 1,
    "l": 10,
-   "pr": -11.53
+   "pr": -11.48
   },
   {
-   "rk": 331,
+   "rk": 327,
    "team": "Louisiana Monroe",
    "conf": "Sun Belt",
    "w": 1,
    "l": 11,
-   "pr": -11.55
+   "pr": -11.49
+  },
+  {
+   "rk": 328,
+   "team": "Cleveland St.",
+   "conf": "Horizon League",
+   "w": 3,
+   "l": 7,
+   "pr": -11.62
+  },
+  {
+   "rk": 329,
+   "team": "Hampton",
+   "conf": "Coastal Athletic",
+   "w": 2,
+   "l": 9,
+   "pr": -11.62
+  },
+  {
+   "rk": 330,
+   "team": "Jackson St.",
+   "conf": "SWAC",
+   "w": 2,
+   "l": 11,
+   "pr": -11.63
+  },
+  {
+   "rk": 331,
+   "team": "Nicholls",
+   "conf": "Southland",
+   "w": 2,
+   "l": 10,
+   "pr": -11.66
   },
   {
    "rk": 332,
-   "team": "Binghamton",
-   "conf": "America East",
-   "w": 6,
-   "l": 6,
-   "pr": -11.64
-  },
-  {
-   "rk": 333,
    "team": "Saint Peter's",
    "conf": "Metro Atlantic",
    "w": 2,
    "l": 9,
-   "pr": -11.72
+   "pr": -11.88
   },
   {
-   "rk": 334,
+   "rk": 333,
    "team": "Chicago St.",
    "conf": "Northeast",
    "w": 4,
    "l": 11,
-   "pr": -11.86
+   "pr": -11.92
+  },
+  {
+   "rk": 334,
+   "team": "Binghamton",
+   "conf": "America East",
+   "w": 6,
+   "l": 6,
+   "pr": -11.92
   },
   {
    "rk": 335,
+   "team": "West Florida",
+   "conf": "ASUN",
+   "w": 1,
+   "l": 11,
+   "pr": -12.19
+  },
+  {
+   "rk": 336,
    "team": "Texas Southern",
    "conf": "SWAC",
    "w": 1,
    "l": 11,
-   "pr": -12.13
+   "pr": -12.37
   },
   {
-   "rk": 336,
+   "rk": 337,
    "team": "Navy",
    "conf": "Patriot League",
    "w": 5,
    "l": 7,
-   "pr": -12.2
+   "pr": -12.38
   },
   {
-   "rk": 337,
+   "rk": 338,
    "team": "South Carolina St.",
    "short": "So. Carolina St.",
    "conf": "MEAC",
    "w": 3,
    "l": 10,
-   "pr": -12.37
+   "pr": -12.44
   },
   {
-   "rk": 338,
+   "rk": 339,
    "team": "Central Connecticut",
    "short": "Central Conn.",
    "conf": "Northeast",
    "w": 4,
    "l": 7,
-   "pr": -12.43
-  },
-  {
-   "rk": 339,
-   "team": "West Florida",
-   "conf": "ASUN",
-   "w": 1,
-   "l": 11,
-   "pr": -12.48
+   "pr": -12.54
   },
   {
    "rk": 340,
+   "team": "Western Illinois",
+   "conf": "Ohio Valley",
+   "w": 1,
+   "l": 11,
+   "pr": -13.14
+  },
+  {
+   "rk": 341,
    "team": "Niagara",
    "conf": "Metro Atlantic",
    "w": 5,
    "l": 7,
-   "pr": -12.98
-  },
-  {
-   "rk": 341,
-   "team": "Maine",
-   "conf": "America East",
-   "w": 4,
-   "l": 10,
-   "pr": -13.15
+   "pr": -13.24
   },
   {
    "rk": 342,
@@ -2752,47 +2752,47 @@
    "conf": "Big South",
    "w": 3,
    "l": 10,
-   "pr": -13.17
+   "pr": -13.26
   },
   {
    "rk": 343,
-   "team": "Norfolk St.",
-   "conf": "MEAC",
-   "w": 1,
-   "l": 12,
-   "pr": -13.19
-  },
-  {
-   "rk": 344,
-   "team": "Western Illinois",
-   "conf": "Ohio Valley",
-   "w": 1,
-   "l": 11,
-   "pr": -13.28
-  },
-  {
-   "rk": 345,
-   "team": "Delaware St.",
-   "conf": "MEAC",
-   "w": 3,
-   "l": 8,
+   "team": "Maine",
+   "conf": "America East",
+   "w": 4,
+   "l": 10,
    "pr": -13.29
   },
   {
-   "rk": 346,
-   "team": "Detroit Mercy",
-   "conf": "Horizon League",
-   "w": 1,
-   "l": 9,
-   "pr": -13.3
-  },
-  {
-   "rk": 347,
+   "rk": 344,
    "team": "Coppin St.",
    "conf": "MEAC",
    "w": 1,
    "l": 13,
-   "pr": -13.48
+   "pr": -13.34
+  },
+  {
+   "rk": 345,
+   "team": "Norfolk St.",
+   "conf": "MEAC",
+   "w": 1,
+   "l": 12,
+   "pr": -13.43
+  },
+  {
+   "rk": 346,
+   "team": "Delaware St.",
+   "conf": "MEAC",
+   "w": 3,
+   "l": 8,
+   "pr": -13.53
+  },
+  {
+   "rk": 347,
+   "team": "Eastern Illinois",
+   "conf": "Ohio Valley",
+   "w": 1,
+   "l": 11,
+   "pr": -13.6
   },
   {
    "rk": 348,
@@ -2800,15 +2800,15 @@
    "conf": "Big South",
    "w": 1,
    "l": 10,
-   "pr": -13.53
+   "pr": -13.64
   },
   {
    "rk": 349,
-   "team": "Eastern Illinois",
-   "conf": "Ohio Valley",
+   "team": "Detroit Mercy",
+   "conf": "Horizon League",
    "w": 1,
-   "l": 11,
-   "pr": -13.72
+   "l": 9,
+   "pr": -13.69
   },
   {
    "rk": 350,
@@ -2816,65 +2816,65 @@
    "conf": "Metro Atlantic",
    "w": 3,
    "l": 9,
-   "pr": -13.94
+   "pr": -13.98
   },
   {
    "rk": 351,
-   "team": "Alabama St.",
-   "conf": "SWAC",
-   "w": 2,
-   "l": 9,
-   "pr": -14.14
-  },
-  {
-   "rk": 352,
-   "team": "Albany",
-   "conf": "America East",
-   "w": 3,
-   "l": 11,
-   "pr": -14.17
-  },
-  {
-   "rk": 353,
-   "team": "NJIT",
-   "conf": "America East",
-   "w": 3,
-   "l": 12,
-   "pr": -14.28
-  },
-  {
-   "rk": 354,
    "team": "Mississippi Valley St.",
    "short": "Miss. Valley St.",
    "conf": "SWAC",
    "w": 0,
    "l": 12,
-   "pr": -14.29
+   "pr": -14.12
   },
   {
-   "rk": 355,
+   "rk": 352,
+   "team": "NJIT",
+   "conf": "America East",
+   "w": 3,
+   "l": 12,
+   "pr": -14.36
+  },
+  {
+   "rk": 353,
+   "team": "Albany",
+   "conf": "America East",
+   "w": 3,
+   "l": 11,
+   "pr": -14.38
+  },
+  {
+   "rk": 354,
    "team": "New Haven",
    "conf": "Northeast",
    "w": 3,
    "l": 8,
-   "pr": -14.65
+   "pr": -14.58
+  },
+  {
+   "rk": 355,
+   "team": "Alabama St.",
+   "conf": "SWAC",
+   "w": 2,
+   "l": 9,
+   "pr": -14.72
   },
   {
    "rk": 356,
-   "team": "Loyola MD",
-   "conf": "Patriot League",
-   "w": 2,
-   "l": 9,
-   "pr": -14.83
-  },
-  {
-   "rk": 357,
    "team": "North Carolina Central",
    "short": "NC Central",
    "conf": "MEAC",
    "w": 0,
    "l": 12,
-   "pr": -14.98
+   "pr": -14.91
+  },
+  {
+   "rk": 357,
+   "team": "Loyola MD",
+   "conf": "Patriot League",
+   "w": 2,
+   "l": 9,
+   "pr": -15.0
   },
   {
    "rk": 358,
@@ -2882,7 +2882,7 @@
    "conf": "Patriot League",
    "w": 1,
    "l": 11,
-   "pr": -15.54
+   "pr": -15.58
   },
   {
    "rk": 359,
@@ -2890,7 +2890,7 @@
    "conf": "Metro Atlantic",
    "w": 2,
    "l": 10,
-   "pr": -16.62
+   "pr": -16.87
   },
   {
    "rk": 360,
@@ -2898,7 +2898,7 @@
    "conf": "MEAC",
    "w": 2,
    "l": 10,
-   "pr": -17.3
+   "pr": -17.53
   },
   {
    "rk": 361,
@@ -2906,7 +2906,7 @@
    "conf": "Metro Atlantic",
    "w": 3,
    "l": 10,
-   "pr": -17.85
+   "pr": -18.05
   },
   {
    "rk": 362,
@@ -2914,24 +2914,24 @@
    "conf": "SWAC",
    "w": 0,
    "l": 13,
-   "pr": -19.26
+   "pr": -19.76
   },
   {
    "rk": 363,
-   "team": "Florida A&M",
-   "conf": "SWAC",
-   "w": 0,
-   "l": 12,
-   "pr": -21.06
-  },
-  {
-   "rk": 364,
    "team": "Maryland Eastern Shore",
    "short": "Md. Eastern Shore",
    "conf": "MEAC",
    "w": 0,
    "l": 15,
-   "pr": -21.19
+   "pr": -21.41
+  },
+  {
+   "rk": 364,
+   "team": "Florida A&M",
+   "conf": "SWAC",
+   "w": 0,
+   "l": 12,
+   "pr": -21.7
   },
   {
    "rk": 365,
@@ -2940,7 +2940,7 @@
    "conf": "SWAC",
    "w": 0,
    "l": 12,
-   "pr": -22.7
+   "pr": -22.96
   }
  ]
 }
